@@ -37,11 +37,6 @@ export const profiles = sqliteTable('profiles', {
   plates_lb: text(),
   // When the user agreed to their data going to OpenAI for the coach (at sign-up).
   coach_consent_at: text(),
-  // The day's targets a dot set from the user's answers; null until then.
-  kcal_target: integer(),
-  protein_target_g: integer(),
-  carbs_target_g: integer(),
-  fat_target_g: integer(),
   // The dot (a coach of the Coach tab) the Action button opens.
   default_dot_id: text(),
   onboarded_at: text(),

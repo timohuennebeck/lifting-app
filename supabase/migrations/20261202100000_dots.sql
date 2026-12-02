@@ -4,14 +4,8 @@
 -- ("every day at 20:00 my calorie recap") and checks in by itself after a day of silence. Only
 -- the dots-chat and dots-tick Edge Functions write messages, routines and food entries.
 
--- The user's daily targets, set by a dot from the user's answers, and the dot the Action
--- button opens.
-alter table public.profiles
-  add column kcal_target int check (kcal_target between 800 and 8000),
-  add column protein_target_g int check (protein_target_g between 0 and 600),
-  add column carbs_target_g int check (carbs_target_g between 0 and 1200),
-  add column fat_target_g int check (fat_target_g between 0 and 400),
-  add column default_dot_id uuid;
+-- The dot the Action button opens.
+alter table public.profiles add column default_dot_id uuid;
 
 create table public.dots (
   id uuid primary key default gen_random_uuid(),
@@ -146,6 +140,24 @@ create table public.food_entries (
 
 create index on public.food_entries (user_id, date);
 
+-- The user's daily targets as a dot worked them out, one row per change: the newest that applies
+-- on a day is that day's, so a look back at an earlier day is measured against the targets of
+-- then.
+create table public.food_targets (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  dot_id uuid references public.dots (id) on delete set null,
+  -- The user's calendar day they apply from.
+  date date not null,
+  kcal int not null check (kcal between 800 and 8000),
+  protein_g int not null check (protein_g between 0 and 600),
+  carbs_g int not null check (carbs_g between 0 and 1200),
+  fat_g int not null check (fat_g between 0 and 400),
+  created_at timestamptz not null default now()
+);
+
+create index on public.food_targets (user_id, date, created_at);
+
 -- One per message to a dot and per message a dot wrote by itself, server-only: the chat's
 -- limits count them, and they record what each answer cost.
 create table public.dot_runs (
@@ -214,6 +226,7 @@ alter table public.dots enable row level security;
 alter table public.dot_messages enable row level security;
 alter table public.dot_routines enable row level security;
 alter table public.food_entries enable row level security;
+alter table public.food_targets enable row level security;
 alter table public.push_tokens enable row level security;
 -- No policies: the app can neither read nor write them.
 alter table public.dot_state enable row level security;
@@ -229,6 +242,8 @@ create policy "switch own dot routines" on public.dot_routines
   for update to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "read own food entries" on public.food_entries
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "read own food targets" on public.food_targets
   for select to authenticated using ((select auth.uid()) = user_id);
 -- The app registers a token with register_push_token and deletes it when signing out.
 create policy "read own push tokens" on public.push_tokens
@@ -312,7 +327,7 @@ $$;
 --   p_answer    {id, content, origin, meta}
 --   p_events    [{id, meta}] in order
 --   p_food_add  [{id, date, time, name, amount, kcal, protein_g, carbs_g, fat_g}]
---   p_targets   {kcal, protein_g, carbs_g, fat_g} or null
+--   p_targets   {date, kcal, protein_g, carbs_g, fat_g} or null: new targets from that day on
 --   p_routines  [{op: "create" | "update" | "delete", id, title, instruction, time, weekdays,
 --               time_zone, next_run_at}]
 create function public.save_dot_reply(
@@ -390,12 +405,12 @@ begin
   from jsonb_array_elements(coalesce(p_food_add, '[]'::jsonb)) f;
 
   if p_targets is not null then
-    update public.profiles set
-      kcal_target = (p_targets ->> 'kcal')::int,
-      protein_target_g = (p_targets ->> 'protein_g')::int,
-      carbs_target_g = (p_targets ->> 'carbs_g')::int,
-      fat_target_g = (p_targets ->> 'fat_g')::int
-    where id = p_user_id;
+    insert into public.food_targets (user_id, dot_id, date, kcal, protein_g, carbs_g, fat_g)
+    values (
+      p_user_id, p_dot_id, (p_targets ->> 'date')::date, (p_targets ->> 'kcal')::int,
+      (p_targets ->> 'protein_g')::int, (p_targets ->> 'carbs_g')::int,
+      (p_targets ->> 'fat_g')::int
+    );
   end if;
 
   for item in select * from jsonb_array_elements(coalesce(p_routines, '[]'::jsonb)) loop

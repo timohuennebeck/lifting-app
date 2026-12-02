@@ -46,6 +46,10 @@ function session(extra: Partial<DotSession> = {}): DotSession {
     dot: { id: 'dot-1', name: 'Kalorien' },
     purpose: null,
     targets: { kcal: 2400, protein: 160, carbs: 260, fat: 70 },
+    targetHistory: [
+      { date: '2026-11-01', targets: { kcal: 2800, protein: 150, carbs: 340, fat: 80 } },
+      { date: '2026-12-01', targets: { kcal: 2400, protein: 160, carbs: 260, fat: 70 } },
+    ],
     routines: [],
     days: new Map([['2026-12-02', [entry('e1', '08:10', 'Haferflocken', 400, 20)]]]),
     loadDay: () => Promise.resolve([]),
@@ -135,7 +139,7 @@ Deno.test('log_food: mistakes come back as errors and log nothing', async () => 
 });
 
 Deno.test('log_food: without targets it logs, and no block is shown', async () => {
-  const s = session({ targets: null });
+  const s = session({ targets: null, targetHistory: [] });
   const result = await runDotTool('log_food', { items: [CHICKEN], date: null, time: '12:30' }, s);
   assertEquals(result.remaining, null);
   assertEquals(s.added[0].time, '12:30');
@@ -170,7 +174,7 @@ Deno.test('food_day: a list, or the recap once there are targets', async () => {
   await runDotTool('food_day', { date: null, show: 'summary' }, s);
   assertEquals(s.shown?.type, 'recap');
 
-  const none = session({ targets: null });
+  const none = session({ targets: null, targetHistory: [] });
   const result = await runDotTool('food_day', { date: null, show: 'summary' }, none);
   assertEquals(none.shown?.type, 'entries');
   assert(typeof result.note === 'string');
@@ -192,8 +196,26 @@ Deno.test('food_day: a list, or the recap once there are targets', async () => {
   assertEquals(blocksOf(other), []);
 });
 
+Deno.test('targets: a day is measured against the targets it had', async () => {
+  const s = session({
+    loadDay: (date) => Promise.resolve([{ ...entry('n1', '19:00', 'Pizza', 900, 35), date }]),
+  });
+  const november = await runDotTool('food_day', { date: '2026-11-20', show: 'summary' }, s);
+  assertEquals((november.targets as { kcal: number }).kcal, 2800);
+  assertEquals(s.shown?.type === 'recap' && s.shown.targets.kcal, 2800);
+  // Before the first targets: the first ones.
+  const october = await runDotTool('food_day', { date: '2026-10-05', show: 'none' }, s);
+  assertEquals((october.targets as { kcal: number }).kcal, 2800);
+  // New targets count from today; yesterday keeps its own.
+  await runDotTool('set_targets', { kcal: 2000, protein_g: 170, carbs_g: 200, fat_g: 60 }, s);
+  const today = await runDotTool('food_day', { date: null, show: 'none' }, s);
+  const yesterday = await runDotTool('food_day', { date: '2026-12-01', show: 'none' }, s);
+  assertEquals((today.targets as { kcal: number }).kcal, 2000);
+  assertEquals((yesterday.targets as { kcal: number }).kcal, 2400);
+});
+
 Deno.test('set_targets: within sensible bounds, with one line under the answer', async () => {
-  const s = session({ targets: null });
+  const s = session({ targets: null, targetHistory: [] });
   assert(
     'error' in
       (await runDotTool('set_targets', { kcal: 900, protein_g: 150, carbs_g: 80, fat_g: 40 }, s)),

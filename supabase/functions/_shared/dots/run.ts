@@ -74,16 +74,11 @@ interface DotProfileRow extends ProfileRow {
   sex: string | null;
   height_cm: number | null;
   language: string | null;
-  kcal_target: number | null;
-  protein_target_g: number | null;
-  carbs_target_g: number | null;
-  fat_target_g: number | null;
 }
 
 const PROFILE_COLUMNS =
   'first_name, sex, birth_date, height_cm, unit_preference, goal, experience, focus, equipment, ' +
-  'home_equipment, active_plan_id, coach_consent_at, language, kcal_target, protein_target_g, ' +
-  'carbs_target_g, fat_target_g';
+  'home_equipment, active_plan_id, coach_consent_at, language';
 
 interface RoutineDbRow {
   id: string;
@@ -94,6 +89,14 @@ interface RoutineDbRow {
   time_zone: string;
   enabled: boolean;
   next_run_at: string;
+}
+
+interface TargetRow {
+  date: string;
+  kcal: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
 }
 
 interface MessageRow {
@@ -118,16 +121,6 @@ export async function finishRun(runId: string, status: 'failed' | 'refused') {
 
 /** Gives the slot back: nothing reached OpenAI's model. */
 export const giveBack = (runId: string) => admin.from('dot_runs').delete().eq('id', runId);
-
-const targetsOf = (p: DotProfileRow): Macros | null =>
-  p.kcal_target && p.protein_target_g != null && p.carbs_target_g != null && p.fat_target_g != null
-    ? {
-        kcal: p.kcal_target,
-        protein: p.protein_target_g,
-        carbs: p.carbs_target_g,
-        fat: p.fat_target_g,
-      }
-    : null;
 
 async function loadDay(userId: string, date: string) {
   const { data, error } = await admin
@@ -207,48 +200,56 @@ function appNote(turn: DotTurn, silentDays: number) {
 export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   const { userId, dotId } = turn;
   const now = new Date();
-  const [dot, state, profileRow, weight, routineRows, recent, workouts] = await Promise.all([
-    admin
-      .from('dots')
-      .select('id, name, created_at')
-      .eq('id', dotId)
-      .eq('user_id', userId)
-      .maybeSingle(),
-    admin
-      .from('dot_state')
-      .select('purpose, time_zone, last_user_message_at')
-      .eq('dot_id', dotId)
-      .maybeSingle(),
-    admin.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle<DotProfileRow>(),
-    admin
-      .from('weight_entries')
-      .select('date, weight_kg')
-      .eq('user_id', userId)
-      .order('date', { ascending: false })
-      .limit(1),
-    admin
-      .from('dot_routines')
-      .select('id, title, instruction, time, weekdays, time_zone, enabled, next_run_at')
-      .eq('dot_id', dotId)
-      .order('created_at'),
-    admin
-      .from('dot_messages')
-      .select('role, content, attachments')
-      .eq('dot_id', dotId)
-      .eq('kind', 'message')
-      .order('created_at', { ascending: false })
-      .limit(HISTORY_MESSAGES),
-    admin
-      .from('workout_entries')
-      .select('name, started_at')
-      .eq('user_id', userId)
-      .not('finished_at', 'is', null)
-      .gte('started_at', new Date(now.getTime() - RECENT_DAYS * 86_400_000).toISOString())
-      .order('started_at'),
-  ]);
+  const [targetRows, dot, state, profileRow, weight, routineRows, recent, workouts] =
+    await Promise.all([
+      admin
+        .from('food_targets')
+        .select('date, kcal, protein_g, carbs_g, fat_g')
+        .eq('user_id', userId)
+        .order('date')
+        .order('created_at'),
+      admin
+        .from('dots')
+        .select('id, name, created_at')
+        .eq('id', dotId)
+        .eq('user_id', userId)
+        .maybeSingle(),
+      admin
+        .from('dot_state')
+        .select('purpose, time_zone, last_user_message_at')
+        .eq('dot_id', dotId)
+        .maybeSingle(),
+      admin.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle<DotProfileRow>(),
+      admin
+        .from('weight_entries')
+        .select('date, weight_kg')
+        .eq('user_id', userId)
+        .order('date', { ascending: false })
+        .limit(1),
+      admin
+        .from('dot_routines')
+        .select('id, title, instruction, time, weekdays, time_zone, enabled, next_run_at')
+        .eq('dot_id', dotId)
+        .order('created_at'),
+      admin
+        .from('dot_messages')
+        .select('role, content, attachments')
+        .eq('dot_id', dotId)
+        .eq('kind', 'message')
+        .order('created_at', { ascending: false })
+        .limit(HISTORY_MESSAGES),
+      admin
+        .from('workout_entries')
+        .select('name, started_at')
+        .eq('user_id', userId)
+        .not('finished_at', 'is', null)
+        .gte('started_at', new Date(now.getTime() - RECENT_DAYS * 86_400_000).toISOString())
+        .order('started_at'),
+    ]);
   if (!dot.data) return { ok: false, error: 'dot_not_found', billed: false };
   const profile = profileRow.data;
-  const failure = routineRows.error ?? recent.error ?? workouts.error ?? weight.error;
+  const failure =
+    routineRows.error ?? recent.error ?? workouts.error ?? weight.error ?? targetRows.error;
   if (!profile || failure) {
     console.error('Reading the dot data failed', failure ?? 'no profile');
     return { ok: false, error: 'failed', billed: false };
@@ -267,13 +268,19 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
     language,
   };
 
+  // Oldest first: the last is what applies now.
+  const targetHistory = ((targetRows.data ?? []) as TargetRow[]).map((row) => ({
+    date: row.date,
+    targets: { kcal: row.kcal, protein: row.protein_g, carbs: row.carbs_g, fat: row.fat_g },
+  }));
   let training: Promise<{ data: CoachData; overview: string }> | null = null;
   const session: DotSession = {
     user,
     now,
     dot: { id: dotId, name: dot.data.name },
     purpose: state.data?.purpose ?? null,
-    targets: targetsOf(profile),
+    targets: targetHistory.at(-1)?.targets ?? null,
+    targetHistory,
     routines: ((routineRows.data ?? []) as RoutineDbRow[]).map((r): RoutineState => ({
       id: r.id,
       title: r.title,
@@ -433,6 +440,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
     p_food_remove: session.removed,
     p_targets: session.newTargets
       ? {
+          date: user.today,
           kcal: session.newTargets.kcal,
           protein_g: session.newTargets.protein,
           carbs_g: session.newTargets.carbs,

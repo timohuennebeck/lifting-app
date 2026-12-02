@@ -47,6 +47,8 @@ export interface DotSession {
   /** As saved before this run. */
   purpose: string | null;
   targets: Macros | null;
+  /** Every set of targets so far with the day it applies from, oldest first. */
+  targetHistory: { date: string; targets: Macros }[];
   /** The dot's routines with this run's changes. */
   routines: RoutineState[];
   /** The entries of the days looked at, with this run's changes. */
@@ -176,7 +178,7 @@ export const DOT_TOOLS = [
   tool(
     'set_targets',
     "Sets the user's daily targets once you know enough to work them out, or when they ask to " +
-      'change them.',
+      'change them. They apply from today on; earlier days keep the targets they had.',
     {
       kcal: { type: 'integer' },
       protein_g: { type: 'integer' },
@@ -235,6 +237,17 @@ function numberIn(value: unknown, min: number, max: number) {
 
 export const targetsOf = (session: DotSession) => session.newTargets ?? session.targets;
 
+/**
+ * The targets a day is measured against: the newest set that applied on it, this run's from
+ * today on. A day before the first targets takes the first, so a new user can look back too.
+ */
+export function targetsOn(session: DotSession, date: string): Macros | null {
+  const sets = session.newTargets
+    ? [...session.targetHistory, { date: session.user.today, targets: session.newTargets }]
+    : session.targetHistory;
+  return (sets.findLast((set) => set.date <= date) ?? sets.at(0))?.targets ?? null;
+}
+
 const byTime = (a: FoodEntry, b: FoodEntry) => a.time.localeCompare(b.time);
 
 /** A day's entries as they are in this run; read once. */
@@ -256,9 +269,9 @@ const shownMacros = (m: Macros) => ({
 });
 
 /** A day's total and, with targets, what is left of them. */
-function dayNumbers(session: DotSession, entries: FoodEntry[]) {
+function dayNumbers(session: DotSession, entries: FoodEntry[], date: string) {
   const total = totalsOf(entries);
-  const targets = targetsOf(session);
+  const targets = targetsOn(session, date);
   return {
     day_total: shownMacros(total),
     targets: targets ? shownMacros(targets) : null,
@@ -313,7 +326,7 @@ async function logFood(args: Args, session: DotSession): Promise<Result> {
   return {
     logged: entries.map((e) => ({ id: e.id, name: e.name, kcal: e.kcal })),
     date,
-    ...dayNumbers(session, day),
+    ...dayNumbers(session, day, date),
   };
 }
 
@@ -338,7 +351,7 @@ function removeFood(args: Args, session: DotSession): Result {
     if (entry.date === session.user.today) session.todayChanged = true;
   }
   const today = session.days.get(session.user.today) ?? [];
-  return { removed: ids.length, today: dayNumbers(session, today) };
+  return { removed: ids.length, today: dayNumbers(session, today, session.user.today) };
 }
 
 async function foodDay(args: Args, session: DotSession): Promise<Result> {
@@ -346,7 +359,7 @@ async function foodDay(args: Args, session: DotSession): Promise<Result> {
   if (typeof date !== 'string') return date;
   const entries = await dayOf(session, date);
   const total = totalsOf(entries);
-  const targets = targetsOf(session);
+  const targets = targetsOn(session, date);
   if (args.show === 'summary' && targets) {
     session.shown = { type: 'recap', date, eaten: total, targets };
   } else if (args.show === 'list' || args.show === 'summary') {
@@ -366,7 +379,7 @@ async function foodDay(args: Args, session: DotSession): Promise<Result> {
       amount: e.amount,
       ...shownMacros(e),
     })),
-    ...dayNumbers(session, entries),
+    ...dayNumbers(session, entries, date),
     ...(args.show === 'summary' && !targets
       ? { note: 'No targets are set yet, so the app shows the entries as a list.' }
       : {}),
