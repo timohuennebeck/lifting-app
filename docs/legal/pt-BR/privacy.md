@@ -1,8 +1,8 @@
 # Política de Privacidade
 
-Versão: 1.6
+Versão: 1.7
 
-Última atualização: 6 de novembro de 2026
+Última atualização: 2 de dezembro de 2026
 
 Esta é uma tradução. A versão em alemão é a juridicamente vinculante.
 
@@ -12,8 +12,9 @@ Aqui você fica sabendo quais dados pessoais tratamos quando você usa o app Loq
 
 - O Loqqa salva seus planos e treinos primeiro no seu dispositivo e os sincroniza com a sua conta assim que você estiver on-line. Nosso banco de dados fica em Frankfurt am Main.
 - Outros usuários não podem ver seu perfil, seus treinos nem suas fotos.
-- Tratamos seu peso, sua altura e as fotos do seu check corporal como dados de saúde. Só os tratamos com o seu consentimento expresso.
-- Para a criação de plano, a importação dos seus treinos, a entrada por voz, o check corporal, o coach e a tradução das mensagens de suporte, usamos um modelo de IA da OpenAI. Para isso, transferimos os dados necessários à OpenAI, que os trata nos EUA.
+- Tratamos seu peso, sua altura, as fotos do seu check corporal e o que seus próprios coaches registram sobre a sua alimentação como dados de saúde. Só os tratamos com o seu consentimento expresso.
+- Para a criação de plano, a importação dos seus treinos, a entrada por voz, o check corporal, o coach Kai, seus próprios coaches e a tradução das mensagens de suporte, usamos um modelo de IA da OpenAI. Para isso, transferimos os dados necessários à OpenAI, que os trata nos EUA.
+- Coaches próprios também escrevem para você por iniciativa própria, por exemplo um resumo do dia. Para isso, seus dados vão para a OpenAI, mesmo quando o app está fechado. Você só recebe notificações no seu dispositivo se as permitir.
 - Para melhorar o app, medimos com o PostHog como ele é usado. Dados de saúde e fotos não vão para o PostHog. O app não contém publicidade.
 - Você pode excluir sua conta a qualquer momento no app. Com isso, excluímos também suas fotos e todos os dados da sua conta.
 
@@ -33,7 +34,7 @@ Não nomeamos um encarregado de proteção de dados, porque não somos obrigados
 
 ## 3. Como o Loqqa funciona
 
-O Loqqa é um app de treino. Você pode pedir que um plano de treino seja criado para você ou importar seu plano e seus treinos anteriores de outro app ou de uma planilha, registrar seus treinos e seu peso corporal, fazer perguntas ao coach sobre o seu treino e, a partir dos 18 anos, fazer checks corporais com fotos.
+O Loqqa é um app de treino. Você pode pedir que um plano de treino seja criado para você ou importar seu plano e seus treinos anteriores de outro app ou de uma planilha, registrar seus treinos e seu peso corporal, fazer perguntas ao coach sobre o seu treino, criar seus próprios coaches, que, por exemplo, registram a sua alimentação e falam com você por iniciativa própria, e, a partir dos 18 anos, fazer checks corporais com fotos.
 
 O app funciona no modo “offline first”: seus dados ficam em um banco de dados no seu dispositivo, para que você possa treinar também sem internet. Se você estiver logado e on-line, o app sincroniza esses dados com a sua conta nos nossos servidores. Assim, seu plano e seu histórico ficam protegidos e disponíveis em todos os seus dispositivos. Para os servidores, usamos prestadores de serviços (seção 7).
 
@@ -89,14 +90,16 @@ Algumas informações podem permitir conclusões sobre a sua saúde. Por isso, n
 
 - **Medidas corporais:** seu peso corporal, seus registros de peso e sua altura (seções 4.3 e 4.5).
 - **Check corporal:** as fotos do seu check corporal e os valores que resultam delas, por exemplo um percentual de gordura corporal estimado (seção 4.6).
+- **Alimentação:** o que você escreve, diz ou envia como foto aos seus próprios coaches sobre o que você come e bebe, os valores estimados a partir disso e suas metas diárias (seção 4.15).
 
 Só tratamos esses dados com o seu consentimento expresso (art. 9(2)(a) em conjunto com o art. 6(1)(a) do RGPD):
 
 - **Medidas corporais:** ao criar sua conta e aceitar esta Política de Privacidade, você consente expressamente que tratemos seus dados corporais para adaptar seu treino. Antes disso, peso e altura ficam no seu dispositivo.
 - **Check corporal:** para a avaliação, nosso servidor transfere as fotos do seu check corporal e seus dados corporais à OpenAI, nos EUA (seção 4.6). Ao criar sua conta e aceitar esta Política de Privacidade, você consente com isso. Só transferimos esses dados quando você pede a avaliação de um check corporal.
 - **Coach:** para as respostas dele, o coach também usa seus registros de peso e os valores gerais dos seus checks corporais, e nosso servidor transfere para isso seus dados de treino e corporais à OpenAI, nos EUA (seção 4.8). Ao criar sua conta e aceitar esta Política de Privacidade, você consente com isso. Salvamos a data e a hora do seu consentimento. Só transferimos esses dados quando você faz uma pergunta ao coach.
+- **Coaches próprios:** para as mensagens deles, seus próprios coaches usam seus registros de alimentação e suas metas diárias, informações do seu perfil, seu peso corporal e seus treinos, e nosso servidor transfere para isso esses dados à OpenAI, nos EUA (seção 4.15). Ao criar sua conta e aceitar esta Política de Privacidade, você consente com isso. Transferimos esses dados quando você escreve para um coach e, além disso, quando um coach escreve para você por iniciativa própria: em uma rotina que você combinou com ele ou quando ele faz uma pergunta de acompanhamento, porque você não escreveu para ele durante um dia. Enquanto você não tiver criado um coach próprio, não transferimos nada para isso.
 
-O check corporal e o coach são opcionais. Você pode revogar seus consentimentos a qualquer momento, com efeito para o futuro (seção 12).
+O check corporal, o coach e os coaches próprios são opcionais. Você pode revogar seus consentimentos a qualquer momento, com efeito para o futuro (seção 12).
 
 ### 4.5 Dados de treino e peso corporal
 
@@ -258,7 +261,7 @@ Base legal: art. 6(1)(f) do RGPD; nosso legítimo interesse é um funcionamento 
 
 Para entender como o Loqqa é usado e para encontrar erros, usamos o PostHog. Para isso, o app envia:
 
-- **Eventos de uso:** quais telas você abre e determinadas etapas, por exemplo início da configuração inicial, planos criados ou importados, históricos de treinos importados (apenas o tamanho deles, nunca o conteúdo), acessos à página do Loqqa Pro, compras, cadastro e login, início, fim ou interrupção de um treino, o fato de você ter feito uma pergunta ao coach e de ele ter respondido ou não (nunca o texto), a avaliação de um check corporal (nunca os valores), o salvamento de um registro de peso (nunca o peso), exercícios adicionados por voz, pedidos de avaliação na loja, cada um com data e hora e métricas como número de exercícios ou séries, duração ou código de erro
+- **Eventos de uso:** quais telas você abre e determinadas etapas, por exemplo início da configuração inicial, planos criados ou importados, históricos de treinos importados (apenas o tamanho deles, nunca o conteúdo), acessos à página do Loqqa Pro, compras, cadastro e login, início, fim ou interrupção de um treino, o fato de você ter feito uma pergunta ao coach e de ele ter respondido ou não (nunca o texto), o fato de você ter criado um coach próprio ou escrito para ele e de ele ter respondido ou não (nunca o nome dele nem o texto), sua resposta à pergunta sobre notificações, a avaliação de um check corporal (nunca os valores), o salvamento de um registro de peso (nunca o peso), exercícios adicionados por voz, pedidos de avaliação na loja, cada um com data e hora e métricas como número de exercícios ou séries, duração ou código de erro
 - **Eventos de assinatura:** períodos de teste iniciados ou convertidos, renovações e cancelamentos com a respectiva receita, enviados pela RevenueCat (seção 4.12)
 - **Eventos do app:** abertura e fechamento do app, versão do app, tipo de dispositivo, sistema operacional e idioma
 - **Relatórios de erro:** mensagens de falha e de erro com detalhes técnicos

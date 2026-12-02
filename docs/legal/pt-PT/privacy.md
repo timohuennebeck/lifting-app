@@ -1,8 +1,8 @@
 # Política de Privacidade
 
-Versão: 1.6
+Versão: 1.7
 
-Última atualização: 6 de novembro de 2026
+Última atualização: 2 de dezembro de 2026
 
 Esta é uma tradução. A versão alemã é a juridicamente vinculativa.
 
@@ -12,8 +12,9 @@ Aqui ficas a saber que dados pessoais tratamos quando utilizas a app Loqqa, para
 
 - O Loqqa guarda os teus planos e treinos primeiro no teu dispositivo e sincroniza-os com a tua conta assim que estiveres online. A nossa base de dados está em Frankfurt am Main.
 - Os outros utilizadores não podem ver o teu perfil, os teus treinos nem as tuas fotos.
-- Tratamos o teu peso, a tua altura e as fotos do teu check corporal como dados de saúde. Só os tratamos com o teu consentimento explícito.
-- Para a criação de planos, a importação dos teus treinos, a introdução por voz, o check corporal, o coach e a tradução das mensagens de suporte, utilizamos um modelo de IA da OpenAI. Para isso, transmitimos os dados necessários à OpenAI, que os trata nos EUA.
+- Tratamos o teu peso, a tua altura, as fotos do teu check corporal e o que os teus próprios coaches registam sobre a tua alimentação como dados de saúde. Só os tratamos com o teu consentimento explícito.
+- Para a criação de planos, a importação dos teus treinos, a introdução por voz, o check corporal, o coach Kai, os teus próprios coaches e a tradução das mensagens de suporte, utilizamos um modelo de IA da OpenAI. Para isso, transmitimos os dados necessários à OpenAI, que os trata nos EUA.
+- Os coaches próprios também te escrevem por sua iniciativa, por exemplo um resumo do dia. Para isso, os teus dados são enviados à OpenAI, mesmo quando a app está fechada. Só recebes notificações no teu dispositivo se as permitires.
 - Para melhorar a app, medimos com o PostHog a forma como é utilizada. Os dados de saúde e as fotos não são enviados ao PostHog. A app não contém publicidade.
 - Podes eliminar a tua conta na app a qualquer momento. Ao fazê-lo, eliminamos também as tuas fotos e todos os dados da tua conta.
 
@@ -33,7 +34,7 @@ Não designámos um encarregado da proteção de dados, porque não somos obriga
 
 ## 3. Como funciona o Loqqa
 
-O Loqqa é uma app de treino. Podes pedir que te seja criado um plano de treino ou importar o teu plano e os teus treinos anteriores de outra app ou de uma folha de cálculo, registar os teus treinos e o teu peso corporal, fazer perguntas ao coach sobre o teu treino e, a partir dos 18 anos, fazer checks corporais com fotos.
+O Loqqa é uma app de treino. Podes pedir que te seja criado um plano de treino ou importar o teu plano e os teus treinos anteriores de outra app ou de uma folha de cálculo, registar os teus treinos e o teu peso corporal, fazer perguntas ao coach sobre o teu treino, criar os teus próprios coaches, que, por exemplo, registam a tua alimentação e te contactam por sua iniciativa, e, a partir dos 18 anos, fazer checks corporais com fotos.
 
 A app funciona segundo o princípio “offline first”: os teus dados ficam numa base de dados no teu dispositivo, para que possas treinar mesmo sem internet. Se tiveres sessão iniciada e estiveres online, a app sincroniza esses dados com a tua conta nos nossos servidores. Assim, o teu plano e o teu histórico ficam salvaguardados e disponíveis em todos os teus dispositivos. Para os servidores, recorremos a prestadores de serviços (secção 7).
 
@@ -89,14 +90,16 @@ Alguns dados podem permitir tirar conclusões sobre a tua saúde. Por isso, trat
 
 - **Medidas corporais:** o teu peso corporal, os teus registos de peso e a tua altura (secções 4.3 e 4.5).
 - **Check corporal:** as fotos do teu check corporal e os valores que delas resultam, por exemplo uma percentagem estimada de gordura corporal (secção 4.6).
+- **Alimentação:** o que escreves, dizes ou envias como foto aos teus próprios coaches sobre o que comes e bebes, os valores estimados a partir daí e os teus objetivos diários (secção 4.15).
 
 Só tratamos estes dados com o teu consentimento explícito (art. 9.º, n.º 2, alínea a), em conjugação com o art. 6.º, n.º 1, alínea a), do RGPD):
 
 - **Medidas corporais:** ao criares a tua conta e aceitares esta Política de Privacidade, consentes explicitamente que tratemos os teus dados corporais para adaptar o teu treino. Até lá, o peso e a altura ficam no teu dispositivo.
 - **Check corporal:** para a avaliação, o nosso servidor transmite as fotos do teu check corporal e os teus dados corporais à OpenAI, nos EUA (secção 4.6). Ao criares a tua conta e aceitares esta Política de Privacidade, dás o teu consentimento para isso. Só transmitimos estes dados quando pedes a avaliação de um check corporal.
 - **Coach:** para as suas respostas, o coach utiliza também os teus registos de peso e os valores globais dos teus checks corporais, e o nosso servidor transmite para isso os teus dados de treino e corporais à OpenAI, nos EUA (secção 4.8). Ao criares a tua conta e aceitares esta Política de Privacidade, dás o teu consentimento para isso. Guardamos a data e hora do teu consentimento. Só transmitimos estes dados quando fazes uma pergunta ao coach.
+- **Coaches próprios:** para as suas mensagens, os teus próprios coaches utilizam os teus registos alimentares e objetivos diários, dados do teu perfil, o teu peso corporal e os teus treinos, e o nosso servidor transmite para isso estes dados à OpenAI, nos EUA (secção 4.15). Ao criares a tua conta e aceitares esta Política de Privacidade, dás o teu consentimento para isso. Transmitimos estes dados quando escreves a um coach e, além disso, quando um coach te escreve por sua iniciativa: para uma rotina que combinaste com ele, ou quando te envia uma mensagem de seguimento porque não lhe escreveste durante um dia. Enquanto não tiveres criado um coach próprio, não transmitimos nada para esse efeito.
 
-O check corporal e o coach são facultativos. Podes retirar os teus consentimentos a qualquer momento, com efeitos para o futuro (secção 12).
+O check corporal, o coach e os coaches próprios são facultativos. Podes retirar os teus consentimentos a qualquer momento, com efeitos para o futuro (secção 12).
 
 ### 4.5 Dados de treino e peso corporal
 
@@ -258,7 +261,7 @@ Fundamento jurídico: art. 6.º, n.º 1, alínea f), do RGPD; o nosso interesse 
 
 Para compreender como o Loqqa é utilizado e para encontrar erros, utilizamos o PostHog. Para isso, a app envia:
 
-- **Eventos de utilização:** que ecrãs abres e determinados passos, por exemplo o início da configuração inicial, planos criados ou importados, históricos de treinos importados (apenas a respetiva dimensão, nunca o conteúdo), visitas à página do Loqqa Pro, compras, registo e início de sessão, início, fim ou interrupção de um treino, o facto de teres feito uma pergunta ao coach e de ele ter respondido ou não (nunca o texto), a avaliação de um check corporal (nunca os valores), a gravação de um registo de peso (nunca o peso), exercícios adicionados por voz, pedidos de avaliação na loja, cada um com a data e hora e indicadores como o número de exercícios ou séries, a duração ou o código de erro
+- **Eventos de utilização:** que ecrãs abres e determinados passos, por exemplo o início da configuração inicial, planos criados ou importados, históricos de treinos importados (apenas a respetiva dimensão, nunca o conteúdo), visitas à página do Loqqa Pro, compras, registo e início de sessão, início, fim ou interrupção de um treino, o facto de teres feito uma pergunta ao coach e de ele ter respondido ou não (nunca o texto), o facto de teres criado um coach próprio ou de lhe teres escrito e de ele ter respondido ou não (nunca o nome dele nem o texto), a tua resposta à pergunta sobre as notificações, a avaliação de um check corporal (nunca os valores), a gravação de um registo de peso (nunca o peso), exercícios adicionados por voz, pedidos de avaliação na loja, cada um com a data e hora e indicadores como o número de exercícios ou séries, a duração ou o código de erro
 - **Eventos de subscrição:** períodos experimentais iniciados ou convertidos, renovações e cancelamentos com a respetiva receita, enviados pela RevenueCat (secção 4.12)
 - **Eventos da app:** abertura e fecho da app, versão da app, tipo de dispositivo, sistema operativo e idioma
 - **Relatórios de erros:** mensagens de falhas e de erros com detalhes técnicos
