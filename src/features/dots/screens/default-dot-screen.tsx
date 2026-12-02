@@ -6,9 +6,9 @@ import { Screen } from '@/shared/ui/screen';
 import { useDots } from '../data/dots';
 
 /**
- * Where the "Ask coach" App Shortcut (the Action button) lands: on to the default dot's chat
+ * Where the "Ask Dot" App Shortcut (the Action button) lands: on to the default dot's chat
  * with voice input recording. Without a default it is the dot last written with; without any
- * dot, the Coach tab, which offers to make one.
+ * dot, the Dots tab, which offers to make one.
  */
 export function DefaultDotScreen() {
   const { profile, isLoading } = useProfile();

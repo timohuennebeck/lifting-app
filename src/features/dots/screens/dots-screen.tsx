@@ -21,7 +21,7 @@ import { forgetDot } from '../stores/thread-store';
 
 type DotAction = 'default' | 'edit' | 'delete';
 
-/** The default dot is what the "Ask coach" App Shortcut opens, which only iOS has. */
+/** The default dot is what the "Ask Dot" App Shortcut opens, which only iOS has. */
 const HAS_DEFAULT = Platform.OS === 'ios';
 
 const newDot = () => router.push('/dots/new');
@@ -46,7 +46,7 @@ function NoDots() {
 }
 
 /**
- * The Coach tab (design "Dots"): the user's dots as faces and as a list with what was last
+ * The Dots tab (design "Dots"): the user's dots as faces and as a list with what was last
  * written. A long press on one makes it the default (the Action button opens it), edits or
  * deletes it.
  */

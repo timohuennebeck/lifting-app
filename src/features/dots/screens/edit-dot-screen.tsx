@@ -50,7 +50,7 @@ function EditForm({ dot, isDefault, userId }: EditFormProps) {
 
   function remove() {
     setDeleteOpen(false);
-    // The Coach tab once the sheet has gone: the chat under this screen is the deleted dot's.
+    // The Dots tab once the sheet has gone: the chat under this screen is the deleted dot's.
     afterSheetClose(() => {
       forgetDot(dot.id);
       void deleteDot(userId, dot.id, isDefault).then(

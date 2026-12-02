@@ -15,8 +15,8 @@ the production app (`APP_VARIANT=production`, `eas.json`), whose values live in 
   screen from `src/features/<feature>/screens/`, `_layout.tsx` files set up the navigators. Tab
   routes wrap theirs in `withQueryFocus`, so a hidden tab's queries pause. The plan flow is
   mounted twice: `(onboarding)/` and `(app)/plan/`. `features/coach` is Kai (the Training tab's
-  card). The coaches the user makes in the Coach tab are "dots" in code (`features/dots`, the
-  `dots` and `dot_*` tables, `dots-chat`, `dots-tick`); only what the user reads says "Coach".
+  card). The coaches the user makes in the Dots tab are "dots" in code (`features/dots`, the
+  `dots` and `dot_*` tables, `dots-chat`, `dots-tick`); the tab is called "Dots", its screens say "Coach".
 - `src/features/<feature>/{components,screens,data,hooks,lib,stores}`: code one feature uses.
 - `src/shared/`: code several features use. `ui` holds presentational primitives, `components`
   app-level composed pieces, `data` the shared data layer; then `hooks`, `lib`, `stores`, `i18n`,
@@ -24,7 +24,7 @@ the production app (`APP_VARIANT=production`, `eas.json`), whose values live in 
 - `supabase/`: migrations and Edge Functions (Deno, shared code in `functions/_shared/`, outside
   tsc and ESLint). `powersync/`: the service config and what syncs.
 - `plugins/`: local config plugins for native code, e.g. `weight-shortcut/` (the "Log weight" and
-  "Ask coach" App Shortcuts: Swift in the app target, their texts per language). Native changes
+  "Ask Dot" App Shortcuts: Swift in the app target, their texts per language). Native changes
   need a new build.
 
 ## Data

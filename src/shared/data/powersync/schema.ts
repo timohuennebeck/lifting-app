@@ -37,7 +37,7 @@ export const profiles = sqliteTable('profiles', {
   plates_lb: text(),
   // When the user agreed to their data going to OpenAI for the coach (at sign-up).
   coach_consent_at: text(),
-  // The dot (a coach of the Coach tab) the Action button opens.
+  // The dot (a coach of the Dots tab) the Action button opens.
   default_dot_id: text(),
   onboarded_at: text(),
   created_at: text().notNull(),
@@ -344,7 +344,7 @@ export const coachMessages = sqliteTable(
   (t) => [index('chat').on(t.chat_id, t.created_at)],
 );
 
-// The dots the user made in the Coach tab (README, "Dots"). The app writes them; their
+// The dots the user made in the Dots tab (README, "Dots"). The app writes them; their
 // messages and routines only the dots-chat and dots-tick Edge Functions.
 export const dots = sqliteTable(
   'dots',

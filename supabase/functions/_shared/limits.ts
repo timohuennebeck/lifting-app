@@ -24,7 +24,7 @@ export const COACH_ANSWER_MAX = 2000;
 
 // Dots (README, "Dots").
 
-/** A dot's name, and how many dots (the coaches of the Coach tab) a user has at most. */
+/** A dot's name, and how many dots (the coaches of the Dots tab) a user has at most. */
 export const DOT_NAME_MAX = 24;
 export const DOTS_MAX = 10;
 /** A message to a dot, and an answer as it is stored. */

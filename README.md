@@ -84,7 +84,7 @@ powersync/             self-hosted service config, sync streams, docker compose
 scripts/               React Compiler check, plan import and generation tests, muscle artwork, Apple IDs,
                        legal texts migration
 locales/               iOS permission texts per language (app.json `locales`)
-plugins/               local config plugins: the iOS App Shortcuts "Log weight" and "Ask coach" (Swift, texts)
+plugins/               local config plugins: the iOS App Shortcuts "Log weight" and "Ask Dot" (Swift, texts)
 docs/legal/            the legal texts per language and what is still open about them
 ```
 
@@ -520,8 +520,8 @@ over the tabs from the Training tab's card, which a flash runs across.
 
 ## Dots
 
-A **dot** is a coach of the Coach tab. Code, tables and functions say "dot" so they don't collide
-with Kai (`coach`); the user only ever reads "Coach". The Coach tab holds coaches the user makes
+A **dot** is a coach of the Dots tab. Code, tables and functions say "dot" so they don't collide
+with Kai (`coach`). The tab is called "Dots"; its screens call a dot a "Coach". The Dots tab holds coaches the user makes
 themselves: a name, one of two shapes and one of
 twelve colours (`src/features/dots`, design "Dots"). The list starts empty. Each coach has one
 ongoing chat; what it is for comes from its name ("Kalorien"), and a coach whose name doesn't say
@@ -570,7 +570,7 @@ How it runs:
   notification opens the coach's chat; while that chat is on screen its notifications stay quiet.
   iOS needs the push capability on both app IDs, Android an FCM key in EAS
   (`google-services.json`); neither is set up yet.
-- **Default coach:** a long press on a coach makes it the default (iOS). The "Ask coach" App
+- **Default coach:** a long press on a coach makes it the default (iOS). The "Ask Dot" App
   Shortcut (Action button, Siri, Spotlight; `plugins/weight-shortcut`) opens `dots/default`,
   which leads to that coach's chat with voice input recording.
 - **Tables:** `dots` (written by the app), `dot_messages` and `dot_routines`

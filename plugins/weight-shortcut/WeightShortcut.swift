@@ -21,11 +21,11 @@ struct LogWeightIntent: AppIntent {
   }
 }
 
-/// "Ask coach": opens the chat of the user's default coach (the Coach tab) with voice input
+/// "Ask Dot": opens the chat of the user's default dot (the Dots tab) with voice input
 /// already recording, so a meal can be said right from the Action button.
 struct AskDotIntent: AppIntent {
-  static let title: LocalizedStringResource = "Ask coach"
-  static let description = IntentDescription("Opens your default coach and starts voice input.")
+  static let title: LocalizedStringResource = "Ask Dot"
+  static let description = IntentDescription("Opens your default Dot and starts voice input.")
   static let openAppWhenRun = true
 
   @MainActor
@@ -55,10 +55,10 @@ struct LoqqaShortcuts: AppShortcutsProvider {
     AppShortcut(
       intent: AskDotIntent(),
       phrases: [
-        "Ask coach in \(.applicationName)",
-        "Ask my coach in \(.applicationName)",
+        "Ask Dot in \(.applicationName)",
+        "Ask my Dot in \(.applicationName)",
       ],
-      shortTitle: "Ask coach",
+      shortTitle: "Ask Dot",
       systemImageName: "mic"
     )
   }

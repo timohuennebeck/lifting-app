@@ -16,7 +16,7 @@ export interface Dot extends DotLook {
   createdAt: string;
 }
 
-/** A dot in the Coach tab, with what was last written in its chat. */
+/** A dot in the Dots tab, with what was last written in its chat. */
 export interface DotSummary extends Dot {
   last: {
     /** The message's text; empty when the user only sent photos. */
@@ -80,7 +80,7 @@ const toSummaries = (rows: RowOf<typeof dotsQuery>[]): DotSummary[] =>
     }))
     .sort((a, b) => (b.last?.at ?? b.createdAt).localeCompare(a.last?.at ?? a.createdAt));
 
-/** The user's dots for the Coach tab. */
+/** The user's dots for the Dots tab. */
 export function useDots() {
   return useDrizzleQuery({
     queryKey: dotsKeys.list.queryKey,

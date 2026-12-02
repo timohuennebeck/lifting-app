@@ -48,7 +48,7 @@ export function NewDotScreen() {
       return;
     }
     track('dots:dot_create', { dot_count: count + 1 });
-    // Its chat takes this screen's place: back leads to the Coach tab.
+    // Its chat takes this screen's place: back leads to the Dots tab.
     router.replace(`/dots/${id}?created=1`);
   }
 

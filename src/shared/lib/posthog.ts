@@ -97,7 +97,7 @@ export interface AnalyticsEvents {
   'coach:answer_complete': { is_new_chat: boolean; has_chart: boolean; duration_ms: number };
   /** No answer; `is_cancelled` when the user stopped it. */
   'coach:answer_fail': { is_new_chat: boolean; error_code: string; is_cancelled: boolean };
-  /** A dot (a coach of the Coach tab) made (never its name). */
+  /** A dot (a coach of the Dots tab) made (never its name). */
   'dots:dot_create': { dot_count: number };
   /** A message to one of the user's dots sent, or a new dot's first message asked for. */
   'dots:message_submit': { kind: 'chat' | 'intro'; photo_count: number };

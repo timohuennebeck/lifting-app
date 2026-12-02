@@ -3,84 +3,84 @@
     "Localizable.strings": {
       "Log weight": "Gewicht eintragen",
       "Opens today's weight entry.": "Öffnet den Gewichtseintrag für heute.",
-      "Ask coach": "Coach fragen",
-      "Opens your default coach and starts voice input.": "Öffnet deinen Standard-Coach und startet die Spracheingabe."
+      "Ask Dot": "Dot nachfragen",
+      "Opens your default Dot and starts voice input.": "Öffnet deinen Standard-Dot und startet die Spracheingabe."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Gewicht in ${applicationName} eintragen",
       "Log my weight in ${applicationName}": "Mein Gewicht in ${applicationName} eintragen",
-      "Ask coach in ${applicationName}": "Coach in ${applicationName} fragen",
-      "Ask my coach in ${applicationName}": "Meinen Coach in ${applicationName} fragen"
+      "Ask Dot in ${applicationName}": "Bei Dot in ${applicationName} nachfragen",
+      "Ask my Dot in ${applicationName}": "Bei meinem Dot in ${applicationName} nachfragen"
     }
   },
   "pt-PT": {
     "Localizable.strings": {
       "Log weight": "Registar peso",
       "Opens today's weight entry.": "Abre o registo de peso de hoje.",
-      "Ask coach": "Perguntar ao coach",
-      "Opens your default coach and starts voice input.": "Abre o teu coach predefinido e inicia a entrada por voz."
+      "Ask Dot": "Perguntar ao Dot",
+      "Opens your default Dot and starts voice input.": "Abre o teu Dot predefinido e inicia a entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registar peso no ${applicationName}",
       "Log my weight in ${applicationName}": "Registar o meu peso no ${applicationName}",
-      "Ask coach in ${applicationName}": "Perguntar ao coach no ${applicationName}",
-      "Ask my coach in ${applicationName}": "Perguntar ao meu coach no ${applicationName}"
+      "Ask Dot in ${applicationName}": "Perguntar ao Dot no ${applicationName}",
+      "Ask my Dot in ${applicationName}": "Perguntar ao meu Dot no ${applicationName}"
     }
   },
   "pt-BR": {
     "Localizable.strings": {
       "Log weight": "Registrar peso",
       "Opens today's weight entry.": "Abre o registro de peso de hoje.",
-      "Ask coach": "Perguntar ao coach",
-      "Opens your default coach and starts voice input.": "Abre seu coach padrão e inicia a entrada por voz."
+      "Ask Dot": "Perguntar ao Dot",
+      "Opens your default Dot and starts voice input.": "Abre seu Dot padrão e inicia a entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registrar peso no ${applicationName}",
       "Log my weight in ${applicationName}": "Registrar meu peso no ${applicationName}",
-      "Ask coach in ${applicationName}": "Perguntar ao coach no ${applicationName}",
-      "Ask my coach in ${applicationName}": "Perguntar ao meu coach no ${applicationName}"
+      "Ask Dot in ${applicationName}": "Perguntar ao Dot no ${applicationName}",
+      "Ask my Dot in ${applicationName}": "Perguntar ao meu Dot no ${applicationName}"
     }
   },
   "ko": {
     "Localizable.strings": {
       "Log weight": "체중 기록",
       "Opens today's weight entry.": "오늘의 체중 기록을 엽니다.",
-      "Ask coach": "코치에게 묻기",
-      "Opens your default coach and starts voice input.": "기본 코치를 열고 음성 입력을 시작합니다."
+      "Ask Dot": "Dot에게 묻기",
+      "Opens your default Dot and starts voice input.": "기본 Dot을 열고 음성 입력을 시작합니다."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "${applicationName}에 체중 기록",
       "Log my weight in ${applicationName}": "${applicationName}에 내 체중 기록",
-      "Ask coach in ${applicationName}": "${applicationName}에서 코치에게 묻기",
-      "Ask my coach in ${applicationName}": "${applicationName}에서 내 코치에게 묻기"
+      "Ask Dot in ${applicationName}": "${applicationName}에서 Dot에게 묻기",
+      "Ask my Dot in ${applicationName}": "${applicationName}에서 내 Dot에게 묻기"
     }
   },
   "es": {
     "Localizable.strings": {
       "Log weight": "Registrar peso",
       "Opens today's weight entry.": "Abre el registro de peso de hoy.",
-      "Ask coach": "Preguntar al coach",
-      "Opens your default coach and starts voice input.": "Abre tu coach predeterminado e inicia la entrada por voz."
+      "Ask Dot": "Preguntar a Dot",
+      "Opens your default Dot and starts voice input.": "Abre tu Dot predeterminado e inicia la entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registrar peso en ${applicationName}",
       "Log my weight in ${applicationName}": "Registrar mi peso en ${applicationName}",
-      "Ask coach in ${applicationName}": "Preguntar al coach en ${applicationName}",
-      "Ask my coach in ${applicationName}": "Preguntar a mi coach en ${applicationName}"
+      "Ask Dot in ${applicationName}": "Preguntar a Dot en ${applicationName}",
+      "Ask my Dot in ${applicationName}": "Preguntar a mi Dot en ${applicationName}"
     }
   },
   "fr": {
     "Localizable.strings": {
       "Log weight": "Enregistrer le poids",
       "Opens today's weight entry.": "Ouvre la saisie du poids du jour.",
-      "Ask coach": "Demander au coach",
-      "Opens your default coach and starts voice input.": "Ouvre ton coach par défaut et lance la saisie vocale."
+      "Ask Dot": "Demander à Dot",
+      "Opens your default Dot and starts voice input.": "Ouvre ton Dot par défaut et lance la saisie vocale."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Enregistrer le poids dans ${applicationName}",
       "Log my weight in ${applicationName}": "Enregistrer mon poids dans ${applicationName}",
-      "Ask coach in ${applicationName}": "Demander au coach dans ${applicationName}",
-      "Ask my coach in ${applicationName}": "Demander à mon coach dans ${applicationName}"
+      "Ask Dot in ${applicationName}": "Demander à Dot dans ${applicationName}",
+      "Ask my Dot in ${applicationName}": "Demander à mon Dot dans ${applicationName}"
     }
   }
 }

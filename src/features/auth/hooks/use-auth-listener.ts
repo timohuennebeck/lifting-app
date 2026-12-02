@@ -82,7 +82,7 @@ export function useAuthListener() {
         useCompareStore.getState().reset();
         // An answer from Kai still coming in, and the chat it shows.
         resetCoach();
-        // The same for the user's dots (the Coach tab), with their marks and photo copies.
+        // The same for the user's dots (the Dots tab), with their marks and photo copies.
         resetThreads();
         resetDotSeen();
         clearLocalDotPhotos();

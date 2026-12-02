@@ -1,4 +1,4 @@
--- Dots (README, "Dots"): AI helpers the user makes in the Coach tab, each with a name, a
+-- Dots (README, "Dots"): AI helpers the user makes in the Dots tab, each with a name, a
 -- shape and a colour and one ongoing chat. What a dot is for comes from its name or from the
 -- user's first answer. A dot logs what the user ate (text, voice or photos), keeps routines
 -- ("every day at 20:00 my calorie recap") and checks in by itself after a day of silence. Only
