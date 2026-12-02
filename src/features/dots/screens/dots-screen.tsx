@@ -66,8 +66,12 @@ export function DotsScreen() {
     });
   }
 
+  // The built-in dot is the default whenever no other is, so while it is, there is nothing to
+  // take away from it.
+  const fixedDefault = !!picked?.builtin && pickedIsDefault;
+  const offersDefault = HAS_DEFAULT && !fixedDefault;
   const actions: ActionSheetItem<DotAction>[] = [
-    ...(HAS_DEFAULT
+    ...(offersDefault
       ? [
           {
             action: 'default' as const,
@@ -96,7 +100,9 @@ export function DotsScreen() {
     >
       {dots?.length ? (
         <>
-          <View className={`flex-row flex-wrap gap-y-5 pt-4.5 pb-5 ${many ? 'px-6' : 'px-12'}`}>
+          <View
+            className={`flex-row flex-wrap justify-center gap-y-5 pt-4.5 pb-5 ${many ? 'px-6' : 'px-12'}`}
+          >
             {dots.map((dot) => (
               <View key={dot.id} className={many ? 'w-1/3 px-1' : 'w-1/2 px-1'}>
                 <DotTile
