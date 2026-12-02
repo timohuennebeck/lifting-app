@@ -14,7 +14,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSMicrophoneUsageDescription": "Loqqa uses the microphone so you can say your training plan, your questions to Kai and your messages to support instead of typing them.",
+        "NSMicrophoneUsageDescription": "Loqqa uses the microphone so you can say your training plan, your questions to Kai and your messages to your coaches and to support instead of typing them.",
         "NSSpeechRecognitionUsageDescription": "Loqqa turns the training plan you say into text to create your plan from it.",
         "UIBackgroundModes": ["audio"]
       },
@@ -62,20 +62,27 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Loqqa uses the camera to take your body check photos and your profile photo.",
+          "cameraPermission": "Loqqa uses the camera to take your body check photos, your profile photo and photos for your coaches.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Loqqa lets you attach screenshots to support tickets and pick a profile photo."
+          "photosPermission": "Loqqa lets you attach screenshots to support tickets, pick a profile photo and send photos to your coaches."
         }
       ],
       "expo-document-picker",
       "expo-video",
       "expo-apple-authentication",
       "expo-speech-recognition",
+      [
+        "expo-notifications",
+        {
+          "color": "#DFFF1F",
+          "defaultChannel": "coaches"
+        }
+      ],
       [
         "expo-widgets",
         {

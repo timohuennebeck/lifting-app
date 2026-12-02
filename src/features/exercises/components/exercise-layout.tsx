@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SwipeTabs } from '@/shared/components/swipe-tabs';
 import { archiveCustomExercise } from '@/shared/data/custom-exercises';
 import {
   type Exercise,
@@ -23,7 +24,6 @@ import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 
 import { ExerciseThumb } from './exercise-thumb';
-import { SwipeTabs } from './swipe-tabs';
 
 /** Shades the status bar and blends the photo's foot into the page. */
 const HERO_FADE: GradientStop[] = [

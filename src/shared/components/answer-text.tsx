@@ -1,8 +1,7 @@
+import { boldParts } from '@/shared/lib/answer-text';
 import { Text } from '@/shared/ui/text';
 
-import { boldParts } from '../lib/answer-text';
-
-/** The coach's answer: 15pt, with its key numbers in bold. Both texts avoid a lone last word. */
+/** A coach's answer: 15pt, with its key numbers in bold. Both texts avoid a lone last word. */
 export function AnswerText({ text }: { text: string }) {
   return (
     <Text

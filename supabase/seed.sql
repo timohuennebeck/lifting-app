@@ -5,3 +5,7 @@
 -- container, and the secret it sends (TRANSLATION_WEBHOOK_SECRET in supabase/functions/.env).
 select vault.create_secret('http://host.docker.internal:55321', 'project_url');
 select vault.create_secret('local-translation-secret', 'translation_webhook_secret');
+
+-- Coaches (README, "Coaches"): the secret the database sends when it calls coaches-tick
+-- (COACHES_TICK_SECRET in supabase/functions/.env).
+select vault.create_secret('local-coaches-secret', 'coaches_tick_secret');

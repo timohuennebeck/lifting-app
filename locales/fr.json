@@ -1,8 +1,8 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Loqqa utilise l'appareil photo pour prendre les photos de ton bilan corporel et ta photo de profil.",
-    "NSPhotoLibraryUsageDescription": "Loqqa te permet de joindre des captures d'écran à des tickets d'assistance et de choisir une photo de profil.",
-    "NSMicrophoneUsageDescription": "Loqqa utilise le micro pour que tu puisses dicter ton programme d'entraînement, tes questions à Kai et tes messages à l'assistance au lieu de les taper.",
+    "NSCameraUsageDescription": "Loqqa utilise l'appareil photo pour prendre les photos de ton bilan corporel, ta photo de profil et des photos pour tes coachs.",
+    "NSPhotoLibraryUsageDescription": "Loqqa te permet de joindre des captures d'écran à des tickets d'assistance, de choisir une photo de profil et d'envoyer des photos à tes coachs.",
+    "NSMicrophoneUsageDescription": "Loqqa utilise le micro pour que tu puisses dicter ton programme d'entraînement, tes questions à Kai et tes messages à tes coachs et à l'assistance au lieu de les taper.",
     "NSSpeechRecognitionUsageDescription": "Loqqa convertit en texte le programme d'entraînement que tu dictes, afin de le créer dans l'app."
   }
 }

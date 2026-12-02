@@ -6,6 +6,7 @@ import { KeyboardChatScrollView, KeyboardStickyView } from 'react-native-keyboar
 import type Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { DayDivider, SystemLine } from '@/shared/components/chat-event';
 import { useProfile } from '@/shared/data/profile';
 import { useFooterInset } from '@/shared/hooks/use-footer-inset';
 import { useNow } from '@/shared/hooks/use-now';
@@ -15,7 +16,7 @@ import { ScreenHeader } from '@/shared/ui/screen-header';
 import { Text } from '@/shared/ui/text';
 
 import { ChatComposer } from '../components/chat-composer';
-import { DayDivider, DoneLine, SystemLine } from '../components/chat-event';
+import { DoneLine } from '../components/chat-event';
 import { ChatMessage } from '../components/chat-message';
 import { ClosedBanner } from '../components/closed-banner';
 import { FeedbackSheet } from '../components/feedback-sheet';

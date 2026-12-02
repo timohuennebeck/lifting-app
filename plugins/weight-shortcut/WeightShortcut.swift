@@ -21,9 +21,25 @@ struct LogWeightIntent: AppIntent {
   }
 }
 
-/// Lists "Log weight" under the app in Shortcuts, Spotlight and the Action button settings, no
-/// setup needed. Those list a shortcut only with a short title and a symbol, which need iOS 17,
-/// as the Action button does.
+/// "Ask coach": opens the chat of the user's default coach (the Coach tab) with voice input
+/// already recording, so a meal can be said right from the Action button.
+struct AskCoachIntent: AppIntent {
+  static let title: LocalizedStringResource = "Ask coach"
+  static let description = IntentDescription("Opens your default coach and starts voice input.")
+  static let openAppWhenRun = true
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    if let url = URL(string: "\(appScheme)://coaches/default?voice=1") {
+      _ = await UIApplication.shared.open(url)
+    }
+    return .result()
+  }
+}
+
+/// Lists both under the app in Shortcuts, Spotlight and the Action button settings, no setup
+/// needed. Those list a shortcut only with a short title and a symbol, which need iOS 17, as the
+/// Action button does.
 @available(iOS 17.0, *)
 struct LoqqaShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
@@ -35,6 +51,15 @@ struct LoqqaShortcuts: AppShortcutsProvider {
       ],
       shortTitle: "Log weight",
       systemImageName: "scalemass"
+    )
+    AppShortcut(
+      intent: AskCoachIntent(),
+      phrases: [
+        "Ask coach in \(.applicationName)",
+        "Ask my coach in \(.applicationName)",
+      ],
+      shortTitle: "Ask coach",
+      systemImageName: "mic"
     )
   }
 }

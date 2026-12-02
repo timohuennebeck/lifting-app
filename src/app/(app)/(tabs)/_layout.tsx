@@ -6,6 +6,11 @@ import { Platform } from 'react-native';
 import { CreateSheet } from '@/features/training/components/create-sheet';
 import { colors } from '@/shared/lib/theme';
 
+const COACH_ICON = {
+  default: require('@/assets/images/tabs/coach.png'),
+  selected: require('@/assets/images/tabs/coach-fill.png'),
+};
+
 /**
  * iOS 26 draws the "search" item apart from the bar, on the right; earlier iOS would label it
  * "Search", so there "+" is a plain last item, as on Android.
@@ -25,16 +30,14 @@ export default function TabsLayout() {
           <NativeTabs.Trigger.Label>{t('tabs.training')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="dumbbell.fill" md="fitness_center" />
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="sets" disableAutomaticContentInsets>
-          <NativeTabs.Trigger.Label>{t('tabs.sets')}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon
-            sf={{ default: 'chart.bar', selected: 'chart.bar.fill' }}
-            md="leaderboard"
-          />
-        </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="body" disableAutomaticContentInsets>
-          <NativeTabs.Trigger.Label>{t('tabs.body')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger name="progress" disableAutomaticContentInsets>
+          <NativeTabs.Trigger.Label>{t('tabs.progress')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="figure.stand" md="accessibility_new" />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="coaches" disableAutomaticContentInsets>
+          <NativeTabs.Trigger.Label>{t('tabs.coach')}</NativeTabs.Trigger.Label>
+          {/* The coaches' own mark, as a template image: an outline, filled while selected. */}
+          <NativeTabs.Trigger.Icon src={COACH_ICON} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="profile" disableAutomaticContentInsets>
           <NativeTabs.Trigger.Label>{t('tabs.profile')}</NativeTabs.Trigger.Label>

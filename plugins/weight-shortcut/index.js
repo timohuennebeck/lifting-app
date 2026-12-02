@@ -13,9 +13,10 @@ const stringsFile = (entries) =>
     .join('\n') + '\n';
 
 /**
- * The "Log weight" App Shortcut (iOS): copies WeightShortcut.swift into the app target, with the
- * build's link scheme (app.config.ts), and writes its translations next to Expo's
- * InfoPlist.strings, one `<lang>.lproj` per language. The intent opens <scheme>://body-weight/today.
+ * The app's App Shortcuts (iOS), "Log weight" and "Ask coach": copies WeightShortcut.swift into
+ * the app target, with the build's link scheme (app.config.ts), and writes their translations
+ * next to Expo's InfoPlist.strings, one `<lang>.lproj` per language. The intents open
+ * <scheme>://body-weight/today and <scheme>://coaches/default?voice=1.
  * Localizable.strings is written here, so the app's `locales` must not add one of their own.
  */
 const withWeightShortcut = (config) =>

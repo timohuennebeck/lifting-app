@@ -12,7 +12,7 @@ import { useUploadQueueStore } from '@/features/support/stores/upload-queue-stor
 import { ProfileAvatar } from '@/shared/components/profile-avatar';
 import { db } from '@/shared/data/powersync/database';
 import { saveProfile, useProfile, useUnits } from '@/shared/data/profile';
-import { supabase } from '@/shared/data/supabase';
+import { signOut } from '@/shared/data/sign-out';
 import { useAppLanguage } from '@/shared/hooks/use-app-language';
 import { LANGUAGE_NAMES } from '@/shared/i18n/resources';
 import { haptics } from '@/shared/lib/haptics';
@@ -62,9 +62,9 @@ export function SettingsScreen() {
   const units = useUnits();
   const close = () => setSheet(null);
 
-  const signOut = () => {
+  const confirmSignOut = () => {
     haptics.warning();
-    void supabase.auth.signOut();
+    void signOut();
   };
 
   // Signing out clears the local database and files, including anything not uploaded yet
@@ -189,7 +189,7 @@ export function SettingsScreen() {
         unsynced={unsynced}
         onSignOut={() => {
           close();
-          afterSheetClose(signOut);
+          afterSheetClose(confirmSignOut);
         }}
       />
       <DeleteSheet

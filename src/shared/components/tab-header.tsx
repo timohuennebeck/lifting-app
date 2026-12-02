@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -17,13 +18,15 @@ export interface TabHeaderProps {
   greeting?: boolean;
   /** Settings after search: only the profile tab, which the avatar on the others leads to. */
   settings?: boolean;
+  /** A button of the tab's own after search, e.g. "+" for a new coach. */
+  action?: ReactNode;
 }
 
 /**
  * Header shared by all tabs: avatar, today's date and greeting, then the weight calendar, the
  * weight history and search (exercises and their records), always in the same place.
  */
-export function TabHeader({ greeting = true, settings = false }: TabHeaderProps) {
+export function TabHeader({ greeting = true, settings = false, action }: TabHeaderProps) {
   const { t } = useTranslation(['common', 'weight']);
   const { profile } = useProfile();
   // Changes at midnight (checked every minute and when the app returns). The React Compiler puts
@@ -81,6 +84,7 @@ export function TabHeader({ greeting = true, settings = false }: TabHeaderProps)
             onPress={() => router.navigate('/settings')}
           />
         ) : null}
+        {action}
       </View>
     </View>
   );

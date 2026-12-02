@@ -38,6 +38,8 @@
   },
   "tabs": {
     "training": "Séances",
+    "progress": "Progrès",
+    "coach": "Coach",
     "sets": "Séries",
     "body": "Corps",
     "profile": "Profil",

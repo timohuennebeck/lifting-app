@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { KeyboardChatScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
 import type Animated from 'react-native-reanimated';
 
+import { QuestionBubble } from '@/shared/components/answer-text';
 import { useFooterInset } from '@/shared/hooks/use-footer-inset';
 import { ChatHeaderTitle } from '@/shared/ui/chat-header-title';
 import { CoachMark } from '@/shared/ui/coach-mark';
@@ -13,7 +14,6 @@ import { ScreenHeader } from '@/shared/ui/screen-header';
 
 import type { CoachChart } from '../lib/charts';
 import type { PendingAnswer } from '../stores/coach-store';
-import { QuestionBubble } from './answer-text';
 import { AnswerThinking } from './answer-thinking';
 import { CoachAnswer } from './coach-answer';
 import { CoachComposer, type CoachComposerProps } from './coach-composer';

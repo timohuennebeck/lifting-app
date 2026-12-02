@@ -2,61 +2,85 @@
   "de": {
     "Localizable.strings": {
       "Log weight": "Gewicht eintragen",
-      "Opens today's weight entry.": "Öffnet den Gewichtseintrag für heute."
+      "Opens today's weight entry.": "Öffnet den Gewichtseintrag für heute.",
+      "Ask coach": "Coach fragen",
+      "Opens your default coach and starts voice input.": "Öffnet deinen Standard-Coach und startet die Spracheingabe."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Gewicht in ${applicationName} eintragen",
-      "Log my weight in ${applicationName}": "Mein Gewicht in ${applicationName} eintragen"
+      "Log my weight in ${applicationName}": "Mein Gewicht in ${applicationName} eintragen",
+      "Ask coach in ${applicationName}": "Coach in ${applicationName} fragen",
+      "Ask my coach in ${applicationName}": "Meinen Coach in ${applicationName} fragen"
     }
   },
   "pt-PT": {
     "Localizable.strings": {
       "Log weight": "Registar peso",
-      "Opens today's weight entry.": "Abre o registo de peso de hoje."
+      "Opens today's weight entry.": "Abre o registo de peso de hoje.",
+      "Ask coach": "Perguntar ao coach",
+      "Opens your default coach and starts voice input.": "Abre o teu coach predefinido e inicia a entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registar peso no ${applicationName}",
-      "Log my weight in ${applicationName}": "Registar o meu peso no ${applicationName}"
+      "Log my weight in ${applicationName}": "Registar o meu peso no ${applicationName}",
+      "Ask coach in ${applicationName}": "Perguntar ao coach no ${applicationName}",
+      "Ask my coach in ${applicationName}": "Perguntar ao meu coach no ${applicationName}"
     }
   },
   "pt-BR": {
     "Localizable.strings": {
       "Log weight": "Registrar peso",
-      "Opens today's weight entry.": "Abre o registro de peso de hoje."
+      "Opens today's weight entry.": "Abre o registro de peso de hoje.",
+      "Ask coach": "Perguntar ao coach",
+      "Opens your default coach and starts voice input.": "Abre seu coach padrão e inicia a entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registrar peso no ${applicationName}",
-      "Log my weight in ${applicationName}": "Registrar meu peso no ${applicationName}"
+      "Log my weight in ${applicationName}": "Registrar meu peso no ${applicationName}",
+      "Ask coach in ${applicationName}": "Perguntar ao coach no ${applicationName}",
+      "Ask my coach in ${applicationName}": "Perguntar ao meu coach no ${applicationName}"
     }
   },
   "ko": {
     "Localizable.strings": {
       "Log weight": "체중 기록",
-      "Opens today's weight entry.": "오늘의 체중 기록을 엽니다."
+      "Opens today's weight entry.": "오늘의 체중 기록을 엽니다.",
+      "Ask coach": "코치에게 묻기",
+      "Opens your default coach and starts voice input.": "기본 코치를 열고 음성 입력을 시작합니다."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "${applicationName}에 체중 기록",
-      "Log my weight in ${applicationName}": "${applicationName}에 내 체중 기록"
+      "Log my weight in ${applicationName}": "${applicationName}에 내 체중 기록",
+      "Ask coach in ${applicationName}": "${applicationName}에서 코치에게 묻기",
+      "Ask my coach in ${applicationName}": "${applicationName}에서 내 코치에게 묻기"
     }
   },
   "es": {
     "Localizable.strings": {
       "Log weight": "Registrar peso",
-      "Opens today's weight entry.": "Abre el registro de peso de hoy."
+      "Opens today's weight entry.": "Abre el registro de peso de hoy.",
+      "Ask coach": "Preguntar al coach",
+      "Opens your default coach and starts voice input.": "Abre tu coach predeterminado e inicia la entrada por voz."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Registrar peso en ${applicationName}",
-      "Log my weight in ${applicationName}": "Registrar mi peso en ${applicationName}"
+      "Log my weight in ${applicationName}": "Registrar mi peso en ${applicationName}",
+      "Ask coach in ${applicationName}": "Preguntar al coach en ${applicationName}",
+      "Ask my coach in ${applicationName}": "Preguntar a mi coach en ${applicationName}"
     }
   },
   "fr": {
     "Localizable.strings": {
       "Log weight": "Enregistrer le poids",
-      "Opens today's weight entry.": "Ouvre la saisie du poids du jour."
+      "Opens today's weight entry.": "Ouvre la saisie du poids du jour.",
+      "Ask coach": "Demander au coach",
+      "Opens your default coach and starts voice input.": "Ouvre ton coach par défaut et lance la saisie vocale."
     },
     "AppShortcuts.strings": {
       "Log weight in ${applicationName}": "Enregistrer le poids dans ${applicationName}",
-      "Log my weight in ${applicationName}": "Enregistrer mon poids dans ${applicationName}"
+      "Log my weight in ${applicationName}": "Enregistrer mon poids dans ${applicationName}",
+      "Ask coach in ${applicationName}": "Demander au coach dans ${applicationName}",
+      "Ask my coach in ${applicationName}": "Demander à mon coach dans ${applicationName}"
     }
   }
 }

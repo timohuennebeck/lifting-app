@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Animated, { FadeIn, LayoutAnimationConfig } from 'react-native-reanimated';
 
+import { AnswerText } from '@/shared/components/answer-text';
 import { CoachMark } from '@/shared/ui/coach-mark';
 import { type CardChart, type CoachChart, isCardChart } from '../lib/charts';
-import { AnswerText } from './answer-text';
 import { CalendarChart } from './charts/calendar-chart';
 import { CompareChart } from './charts/compare-chart';
 import { DistributionChart } from './charts/distribution-chart';

@@ -14,15 +14,17 @@ the production app (`APP_VARIANT=production`, `eas.json`), whose values live in 
 - `src/app/**`: Expo Router routes only (typed routes, NativeTabs); screen files re-export a
   screen from `src/features/<feature>/screens/`, `_layout.tsx` files set up the navigators. Tab
   routes wrap theirs in `withQueryFocus`, so a hidden tab's queries pause. The plan flow is
-  mounted twice: `(onboarding)/` and `(app)/plan/`.
+  mounted twice: `(onboarding)/` and `(app)/plan/`. `features/coach` is Kai (the Training tab's
+  card), `features/coaches` the coaches the user makes in the Coach tab.
 - `src/features/<feature>/{components,screens,data,hooks,lib,stores}`: code one feature uses.
 - `src/shared/`: code several features use. `ui` holds presentational primitives, `components`
   app-level composed pieces, `data` the shared data layer; then `hooks`, `lib`, `stores`, `i18n`,
   `config`. Code only one feature uses belongs in that feature.
 - `supabase/`: migrations and Edge Functions (Deno, shared code in `functions/_shared/`, outside
   tsc and ESLint). `powersync/`: the service config and what syncs.
-- `plugins/`: local config plugins for native code, e.g. `weight-shortcut/` (the "Log weight" App
-  Shortcut: Swift in the app target, its texts per language). Native changes need a new build.
+- `plugins/`: local config plugins for native code, e.g. `weight-shortcut/` (the "Log weight" and
+  "Ask coach" App Shortcuts: Swift in the app target, their texts per language). Native changes
+  need a new build.
 
 ## Data
 

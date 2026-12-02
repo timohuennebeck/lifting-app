@@ -164,7 +164,7 @@ function NoChecks({ allowed, birthDate, onStart }: NoChecksProps) {
   );
 }
 
-/** Körper tab: the body score, before/after photos and the check history. */
+/** Körper, the second page of the Fortschritt tab: the body score, before/after photos and the check history. */
 export function BodyScreen() {
   const { t } = useTranslation(['body', 'progressCheck']);
   const camera = useCameraAccess(openCamera);
@@ -196,7 +196,7 @@ export function BodyScreen() {
   const weightOf = (check: ProgressCheck) => checkWeightLabel(entries, check.createdAt, units);
 
   return (
-    <TabScreen>
+    <TabScreen header={false}>
       {loading ? null : (
         // A check starts from the next check's card or row whenever the user wants; the first from
         // the empty state. Under-18s get no new checks.

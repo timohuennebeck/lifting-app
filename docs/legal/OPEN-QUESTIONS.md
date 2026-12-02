@@ -25,6 +25,16 @@ drops the separate consent screens: creating the account covers body measurement
 check, without re-acceptance.
 German is the binding version; `en`, `pt-PT`, `pt-BR`, `ko`, `es` and `fr` are translations.
 
+**Not written yet: the coaches of the Coach tab** (README, "Coaches"). Before they are released,
+the privacy policy needs a new version, with re-acceptance to be decided, that covers: food
+entries and daily targets (what the user says, types or photographs, estimated by OpenAI and
+saved with the account); meal photos (the private `coach-photos` bucket, sent to OpenAI); that
+routines and check-ins send the user's data to OpenAI without a question being asked (DS §4.3
+says "only when you ask the coach a question", which is no longer true); push notifications
+(the Expo push token, Expo's push service, Apple's and Google's, the message text in the
+notification); the limits of 60 and 1000 messages; and what deleting a coach deletes and keeps.
+The terms should name the coaches next to Kai.
+
 The texts are not legal advice. A lawyer should review them, above all the health data, body
 photos and AI parts.
 

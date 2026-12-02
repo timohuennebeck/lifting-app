@@ -169,6 +169,23 @@ const ICONS = {
       </>
     ),
   },
+  // An alarm clock: what a coach does by itself at a set time (its routines).
+  alarm: {
+    viewBox: '0 0 16 16',
+    render: (c) => (
+      <>
+        <Circle cx={8} cy={8.8} r={5.4} stroke={c} strokeWidth={1.6} fill="none" />
+        <Path
+          d="M8 6.2v2.6l1.8 1.1M2.4 3.6l2-1.7M13.6 3.6l-2-1.7M4.4 13.5l-1 1.2M11.6 13.5l1 1.2"
+          stroke={c}
+          strokeWidth={1.6}
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </>
+    ),
+  },
   search: {
     viewBox: '0 0 16 16',
     render: (c) => (

@@ -97,6 +97,14 @@ export interface AnalyticsEvents {
   'coach:answer_complete': { is_new_chat: boolean; has_chart: boolean; duration_ms: number };
   /** No answer; `is_cancelled` when the user stopped it. */
   'coach:answer_fail': { is_new_chat: boolean; error_code: string; is_cancelled: boolean };
+  /** A coach made in the Coach tab (never its name). */
+  'coaches:coach_create': { coach_count: number };
+  /** A message to one of the user's coaches sent, or a new coach's first message asked for. */
+  'coaches:message_submit': { kind: 'chat' | 'intro'; photo_count: number };
+  'coaches:answer_complete': { kind: 'chat' | 'intro'; duration_ms: number };
+  'coaches:answer_fail': { kind: 'chat' | 'intro'; error_code: string; is_cancelled: boolean };
+  /** The answer to "Mitteilungen erlauben?" after a coach is made. */
+  'coaches:push_permission': { is_granted: boolean };
   /** The photos scored (never the scores). */
   'progress_check:assess_complete': { duration_ms: number };
   /** The photos couldn't be judged and go back to the camera. */

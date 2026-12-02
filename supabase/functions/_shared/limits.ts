@@ -22,6 +22,27 @@ export const TICKET_SUBJECT_MAX = 120;
 export const COACH_QUESTION_MAX = 500;
 export const COACH_ANSWER_MAX = 2000;
 
+// Coaches (README, "Coaches").
+
+/** A coach's name, and how many coaches a user has at most. */
+export const COACH_NAME_MAX = 24;
+export const COACHES_MAX = 10;
+/** A message to a coach, and an answer as it is stored. */
+export const COACH_THREAD_MESSAGE_MAX = 500;
+export const COACH_THREAD_ANSWER_MAX = 2000;
+/** Photos with one message. */
+export const COACH_PHOTOS_MAX = 4;
+/** Routines a coach keeps; their title and what they say to write. */
+export const COACH_ROUTINES_MAX = 5;
+export const ROUTINE_TITLE_MAX = 40;
+export const ROUTINE_INSTRUCTION_MAX = 300;
+/** What a coach is for, in a few words. */
+export const COACH_PURPOSE_MAX = 200;
+/** A food's name and amount in an entry, and the foods logged with one message. */
+export const FOOD_NAME_MAX = 120;
+export const FOOD_AMOUNT_MAX = 60;
+export const FOOD_ITEMS_MAX = 20;
+
 // A set: its targets in a routine or a plan, and what is logged. The database takes targets up
 // to 600 for reps and seconds alike; the app's editor, the AI and the coach keep reps to 60.
 

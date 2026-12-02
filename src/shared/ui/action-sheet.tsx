@@ -22,6 +22,9 @@ export interface ActionSheetProps<T extends string> {
   items: ActionSheetItem<T>[];
   onAction: (action: T) => void;
   iconSize?: number;
+  /** Above the rows: what the actions are for, with a line about it. */
+  title?: string;
+  subtitle?: string;
 }
 
 /** Sheet with one row per action, its icon in a circle in front (exercise "⋯", profile photo). */
@@ -31,9 +34,11 @@ export function ActionSheet<T extends string>({
   items,
   onAction,
   iconSize = 14,
+  title,
+  subtitle,
 }: ActionSheetProps<T>) {
   return (
-    <Sheet visible={visible} onClose={onClose}>
+    <Sheet visible={visible} onClose={onClose} title={title} subtitle={subtitle}>
       <View className="gap-1">
         {items.map(({ action, label, icon }) => (
           <PressableScale

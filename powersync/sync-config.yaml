@@ -27,3 +27,6 @@ streams:
       - SELECT * FROM legal_acceptances WHERE profile_id = auth.user_id()
       - SELECT * FROM coach_chats WHERE user_id = auth.user_id()
       - SELECT * FROM coach_messages WHERE user_id = auth.user_id()
+      - SELECT * FROM coaches WHERE user_id = auth.user_id()
+      - SELECT * FROM coach_thread_messages WHERE user_id = auth.user_id()
+      - SELECT * FROM coach_routines WHERE user_id = auth.user_id()

@@ -37,6 +37,13 @@ export const profiles = sqliteTable('profiles', {
   plates_lb: text(),
   // When the user agreed to their data going to OpenAI for the coach (at sign-up).
   coach_consent_at: text(),
+  // The day's targets a coach set from the user's answers; null until then.
+  kcal_target: integer(),
+  protein_target_g: integer(),
+  carbs_target_g: integer(),
+  fat_target_g: integer(),
+  // The coach the Action button opens.
+  default_coach_id: text(),
   onboarded_at: text(),
   created_at: text().notNull(),
   updated_at: text().notNull(),
@@ -342,6 +349,67 @@ export const coachMessages = sqliteTable(
   (t) => [index('chat').on(t.chat_id, t.created_at)],
 );
 
+// The coaches the user made in the Coach tab (README, "Coaches"). The app writes them; their
+// messages and routines only the coaches-chat and coaches-tick Edge Functions.
+export const coaches = sqliteTable(
+  'coaches',
+  {
+    id: text().primaryKey(),
+    user_id: text().notNull(),
+    name: text().notNull(),
+    // 'squircle' or 'flower', and one of COACH_COLORS (features/coaches/lib/looks.ts).
+    shape: text().notNull(),
+    color: text().notNull(),
+    created_at: text().notNull(),
+    updated_at: text().notNull(),
+  },
+  (t) => [index('created').on(t.created_at)],
+);
+
+export const coachThreadMessages = sqliteTable(
+  'coach_thread_messages',
+  {
+    id: text().primaryKey(),
+    coach_id: text().notNull(),
+    user_id: text().notNull(),
+    // 'user', or 'coach' (an answer with **bold** parts).
+    role: text().notNull(),
+    // 'message', or 'event': a line such as "Routine angelegt", its data in meta.
+    kind: text().notNull(),
+    // Why the coach wrote: 'chat', 'intro', 'routine' or 'checkin'.
+    origin: text().notNull(),
+    content: text().notNull(),
+    // JSON list of photo paths in the coach-photos bucket.
+    attachments: text(),
+    // JSON: the blocks under an answer, or an event's data (features/coaches/lib/blocks.ts).
+    meta: text(),
+    created_at: text().notNull(),
+  },
+  (t) => [index('coach').on(t.coach_id, t.created_at)],
+);
+
+// A message a coach sends at a set time. Of these the app only changes `enabled`.
+export const coachRoutines = sqliteTable(
+  'coach_routines',
+  {
+    id: text().primaryKey(),
+    coach_id: text().notNull(),
+    user_id: text().notNull(),
+    title: text().notNull(),
+    instruction: text().notNull(),
+    // "20:00" in `time_zone`; `weekdays` as ISO digits ("135"), null: every day.
+    time: text().notNull(),
+    weekdays: text(),
+    time_zone: text().notNull(),
+    // Postgres boolean, synced as 0/1.
+    enabled: integer({ mode: 'boolean' }).notNull(),
+    next_run_at: text().notNull(),
+    last_run_at: text(),
+    created_at: text().notNull(),
+  },
+  (t) => [index('coach').on(t.coach_id, t.created_at)],
+);
+
 // Relations power nested reads such as `drizzle.query.routines.findMany({ with: … })`; Drizzle
 // finds them through `drizzleSchema`. Each `many` needs the `one` pointing back.
 const routinesRelations = relations(routines, ({ many }) => ({
@@ -400,6 +468,9 @@ export const drizzleSchema = {
   exerciseSettings,
   coachChats,
   coachMessages,
+  coaches,
+  coachThreadMessages,
+  coachRoutines,
   routinesRelations,
   routineExercisesRelations,
   routineSetsRelations,

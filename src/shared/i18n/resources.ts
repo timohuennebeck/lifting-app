@@ -1,6 +1,7 @@
 import deAuth from './locales/de/auth.json';
 import deBody from './locales/de/body.json';
 import deCoach from './locales/de/coach.json';
+import deCoaches from './locales/de/coaches.json';
 import deCommon from './locales/de/common.json';
 import deExercises from './locales/de/exercises.json';
 import deMuscles from './locales/de/muscles.json';
@@ -19,6 +20,7 @@ import deWorkoutImport from './locales/de/workoutImport.json';
 import enAuth from './locales/en/auth.json';
 import enBody from './locales/en/body.json';
 import enCoach from './locales/en/coach.json';
+import enCoaches from './locales/en/coaches.json';
 import enCommon from './locales/en/common.json';
 import enExercises from './locales/en/exercises.json';
 import enMuscles from './locales/en/muscles.json';
@@ -37,6 +39,7 @@ import enWorkoutImport from './locales/en/workoutImport.json';
 import esAuth from './locales/es/auth.json';
 import esBody from './locales/es/body.json';
 import esCoach from './locales/es/coach.json';
+import esCoaches from './locales/es/coaches.json';
 import esCommon from './locales/es/common.json';
 import esExercises from './locales/es/exercises.json';
 import esMuscles from './locales/es/muscles.json';
@@ -55,6 +58,7 @@ import esWorkoutImport from './locales/es/workoutImport.json';
 import frAuth from './locales/fr/auth.json';
 import frBody from './locales/fr/body.json';
 import frCoach from './locales/fr/coach.json';
+import frCoaches from './locales/fr/coaches.json';
 import frCommon from './locales/fr/common.json';
 import frExercises from './locales/fr/exercises.json';
 import frMuscles from './locales/fr/muscles.json';
@@ -73,6 +77,7 @@ import frWorkoutImport from './locales/fr/workoutImport.json';
 import koAuth from './locales/ko/auth.json';
 import koBody from './locales/ko/body.json';
 import koCoach from './locales/ko/coach.json';
+import koCoaches from './locales/ko/coaches.json';
 import koCommon from './locales/ko/common.json';
 import koExercises from './locales/ko/exercises.json';
 import koMuscles from './locales/ko/muscles.json';
@@ -91,6 +96,7 @@ import koWorkoutImport from './locales/ko/workoutImport.json';
 import ptBRAuth from './locales/pt-BR/auth.json';
 import ptBRBody from './locales/pt-BR/body.json';
 import ptBRCoach from './locales/pt-BR/coach.json';
+import ptBRCoaches from './locales/pt-BR/coaches.json';
 import ptBRCommon from './locales/pt-BR/common.json';
 import ptBRExercises from './locales/pt-BR/exercises.json';
 import ptBRMuscles from './locales/pt-BR/muscles.json';
@@ -109,6 +115,7 @@ import ptBRWorkoutImport from './locales/pt-BR/workoutImport.json';
 import ptPTAuth from './locales/pt-PT/auth.json';
 import ptPTBody from './locales/pt-PT/body.json';
 import ptPTCoach from './locales/pt-PT/coach.json';
+import ptPTCoaches from './locales/pt-PT/coaches.json';
 import ptPTCommon from './locales/pt-PT/common.json';
 import ptPTExercises from './locales/pt-PT/exercises.json';
 import ptPTMuscles from './locales/pt-PT/muscles.json';
@@ -143,6 +150,7 @@ export const resources = {
     muscles: enMuscles,
     body: enBody,
     coach: enCoach,
+    coaches: enCoaches,
     profile: enProfile,
     exercises: enExercises,
     weight: enWeight,
@@ -163,6 +171,7 @@ export const resources = {
     muscles: deMuscles,
     body: deBody,
     coach: deCoach,
+    coaches: deCoaches,
     profile: deProfile,
     exercises: deExercises,
     weight: deWeight,
@@ -183,6 +192,7 @@ export const resources = {
     muscles: ptPTMuscles,
     body: ptPTBody,
     coach: ptPTCoach,
+    coaches: ptPTCoaches,
     profile: ptPTProfile,
     exercises: ptPTExercises,
     weight: ptPTWeight,
@@ -203,6 +213,7 @@ export const resources = {
     muscles: ptBRMuscles,
     body: ptBRBody,
     coach: ptBRCoach,
+    coaches: ptBRCoaches,
     profile: ptBRProfile,
     exercises: ptBRExercises,
     weight: ptBRWeight,
@@ -223,6 +234,7 @@ export const resources = {
     muscles: koMuscles,
     body: koBody,
     coach: koCoach,
+    coaches: koCoaches,
     profile: koProfile,
     exercises: koExercises,
     weight: koWeight,
@@ -243,6 +255,7 @@ export const resources = {
     muscles: esMuscles,
     body: esBody,
     coach: esCoach,
+    coaches: esCoaches,
     profile: esProfile,
     exercises: esExercises,
     weight: esWeight,
@@ -263,6 +276,7 @@ export const resources = {
     muscles: frMuscles,
     body: frBody,
     coach: frCoach,
+    coaches: frCoaches,
     profile: frProfile,
     exercises: frExercises,
     weight: frWeight,

@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { attempt } from '@/shared/lib/async';
-import { supabase } from '@/shared/data/supabase';
+import { signOut } from '@/shared/data/sign-out';
 import { useActiveWorkout } from '@/shared/data/workouts';
 import { useFooterInset } from '@/shared/hooks/use-footer-inset';
 import { useHardwareBack } from '@/shared/hooks/use-hardware-back';
@@ -135,11 +135,7 @@ export function LegalUpdateGate() {
       </ScrollView>
       <View className="gap-1 px-4 pt-2">
         <Button label={t('legal.update.accept')} loading={busy} onPress={accept} />
-        <TextButton
-          label={t('legal.update.signOut')}
-          tone="muted"
-          onPress={() => void supabase.auth.signOut()}
-        />
+        <TextButton label={t('legal.update.signOut')} tone="muted" onPress={() => void signOut()} />
       </View>
     </View>
   );

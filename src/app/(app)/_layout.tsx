@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 
 import { useAnalyticsPerson } from '@/features/auth/hooks/use-analytics-person';
+import { useCoachNotifications } from '@/features/coaches/hooks/use-coach-notifications';
 import { LegalUpdateGate } from '@/features/legal/components/legal-update-gate';
 import { useSubscriptionGate } from '@/features/paywall/hooks/use-subscription-gate';
 import { useAttachmentUploadQueue } from '@/features/support/hooks/use-attachment-upload-queue';
@@ -9,7 +10,8 @@ import { useSendPendingHistory } from '@/features/workout-import/hooks/use-send-
 import { useSyncAccountLanguage } from '@/shared/hooks/use-sync-account-language';
 import { colors } from '@/shared/lib/theme';
 
-// A link into the app (the weight shortcut) opens over the tabs, so going back leads there.
+// A link into the app (the App Shortcuts, a notification) opens over the tabs, so going back
+// leads there.
 export const unstable_settings = { initialRouteName: '(tabs)' };
 
 export default function AppLayout() {
@@ -24,6 +26,8 @@ export default function AppLayout() {
   useEndWorkoutActivity();
   // A workout history imported in onboarding goes to the account after sign-up.
   useSendPendingHistory();
+  // The coaches' push notifications: this phone's token, and a tap opens the coach's chat.
+  useCoachNotifications();
 
   return (
     <>
@@ -45,6 +49,8 @@ export default function AppLayout() {
         <Stack.Screen name="pro" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="support" />
         <Stack.Screen name="search" options={{ animation: 'slide_from_right' }} />
+        {/* A tapped photo of a coach's chat fades in instead of sliding. */}
+        <Stack.Screen name="coaches/photo" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
       {/* Above every screen while a new legal version needs the user's consent. */}
       <LegalUpdateGate />

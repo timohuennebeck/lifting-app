@@ -10,12 +10,13 @@ import { useAppLanguage } from '@/shared/hooks/use-app-language';
 import { useVoiceInput, withSpoken } from '@/shared/hooks/use-voice-input';
 import { COACH_QUESTION_MAX } from '@/shared/lib/limits';
 import { colors } from '@/shared/lib/theme';
+import { timeZone } from '@/shared/lib/time-zone';
 import { CoachMark } from '@/shared/ui/coach-mark';
 import { IconButton } from '@/shared/ui/icon-button';
 import { PressableScale } from '@/shared/ui/pressable-scale';
 import { Text } from '@/shared/ui/text';
 
-import { CoachError, timeZone } from '../lib/coach-client';
+import { CoachError } from '../lib/coach-client';
 import { showCoachError } from '../lib/coach-errors';
 import { openAnswer } from '../lib/open-coach';
 import { ask, isAnswering, stopAnswer, useCoachStore } from '../stores/coach-store';

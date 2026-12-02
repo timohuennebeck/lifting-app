@@ -30,7 +30,7 @@ function LegendItem({ label, primary }: { label: string; primary: boolean }) {
 }
 
 /**
- * Sätze tab: how many sets each muscle got in the last 7 to 90 days, on the body map (primary
+ * Sätze, the first page of the Fortschritt tab: how many sets each muscle got in the last 7 to 90 days, on the body map (primary
  * in neon, only secondary in grey) and as a list, most sets first. A set counts in full for
  * every muscle it works. Untrained muscles follow in grey with 0; neck and shins only once they
  * have sets. A row opens the muscle's page.
@@ -56,7 +56,7 @@ export function SetsScreen() {
   );
 
   return (
-    <TabScreen>
+    <TabScreen header={false}>
       <BodyMaps selected={primary} secondary={secondary} />
       <RangeTabs value={range} onChange={choose} className="mx-4 mt-1" />
       {isLoading ? null : (

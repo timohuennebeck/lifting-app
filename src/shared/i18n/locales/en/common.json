@@ -38,6 +38,8 @@
   },
   "tabs": {
     "training": "Training",
+    "progress": "Progress",
+    "coach": "Coach",
     "sets": "Sets",
     "body": "Body",
     "profile": "Profile",

@@ -1,11 +1,11 @@
 import type { TFunction } from 'i18next';
 
+import { plainText } from '@/shared/lib/answer-text';
 import { isSameDay, startOfWeek } from '@/shared/lib/date';
 import { formatMonthYear, formatTime } from '@/shared/lib/format';
 
 import type { ChatSection } from '../components/coach-history-view';
 import type { CoachChatSummary } from '../data/coach-chats';
-import { plainText } from './answer-text';
 import { dateLabel } from './charts';
 
 /**

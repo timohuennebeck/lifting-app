@@ -5,11 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { useExerciseName } from '@/shared/data/exercises';
 import { QueryFocus } from '@/shared/data/query-focus';
 import { useAppLanguage } from '@/shared/hooks/use-app-language';
+import { timeZone } from '@/shared/lib/time-zone';
 
 import { CoachChatView } from '../components/coach-chat-view';
 import { useCoachMessages } from '../data/coach-chats';
 import { chartTopic } from '../lib/charts';
-import { CoachError, timeZone } from '../lib/coach-client';
+import { CoachError } from '../lib/coach-client';
 import { showCoachError } from '../lib/coach-errors';
 import { ask, isAnswering, stopAnswer, useCoachStore } from '../stores/coach-store';
 

@@ -21,6 +21,10 @@ export interface TabScreenProps {
   greeting?: boolean;
   /** Shows settings after search in the header (profile tab). */
   settings?: boolean;
+  /** A button of the tab's own at the end of the header. */
+  action?: ReactNode;
+  /** false: a page under a header of its own (the Fortschritt tab's pages), without the top inset. */
+  header?: boolean;
   /** Rendered under the header, outside the scroll area. */
   pinned?: ReactNode;
   /** The scroll view, e.g. for a list dragged inside it to scroll it near its edges. */
@@ -34,14 +38,22 @@ export interface TabScreenProps {
  * home indicator cover, and the scroll view pads for that. Only a shown tab can measure it, so
  * every tab uses the same stored value: nothing moves when one is shown for the first time.
  */
-export function TabScreen({ children, greeting, settings, pinned, scrollRef }: TabScreenProps) {
+export function TabScreen({
+  children,
+  greeting,
+  settings,
+  action,
+  header = true,
+  pinned,
+  scrollRef,
+}: TabScreenProps) {
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const measured = useTabBarStore((s) => s.inset);
   const tabBarInset = measured ?? insets.bottom;
   return (
-    <View className="flex-1 bg-bg" style={{ paddingTop: insets.top }}>
-      <TabHeader greeting={greeting} settings={settings} />
+    <View className="flex-1 bg-bg" style={{ paddingTop: header ? insets.top : 0 }}>
+      {header ? <TabHeader greeting={greeting} settings={settings} action={action} /> : null}
       {pinned}
       <View className="flex-1">
         {/* A field on the page (Kai's card) stays above the keyboard and taps reach its buttons. */}

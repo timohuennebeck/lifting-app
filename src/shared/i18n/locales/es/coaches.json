@@ -1,0 +1,166 @@
+{
+  "new": {
+    "title": "Nuevo coach",
+    "hint": "Por el nombre, tu coach entiende en qué debe ayudarte. Si no queda claro, te lo pregunta.",
+    "create": "Crear"
+  },
+  "form": {
+    "name": "Nombre",
+    "namePlaceholder": "Nombre, p. ej. Calorías",
+    "shapes": {
+      "squircle": "Forma: cuadrado",
+      "flower": "Forma: flor"
+    },
+    "colors": {
+      "lime": "Color: lima",
+      "amber": "Color: ámbar",
+      "orange": "Color: naranja",
+      "red": "Color: rojo",
+      "pink": "Color: rosa",
+      "purple": "Color: morado",
+      "blue": "Color: azul",
+      "sky": "Color: azul claro",
+      "teal": "Color: turquesa",
+      "green": "Color: verde",
+      "brown": "Color: marrón",
+      "white": "Color: blanco"
+    }
+  },
+  "empty": {
+    "title": "Crea tu primer coach",
+    "text": "Crea un coach y ponle un nombre. A partir de él entiende en qué debe ayudarte.",
+    "cta": "Crear coach"
+  },
+  "list": {
+    "default": "Predeterminado",
+    "unread": "mensaje nuevo",
+    "empty": "Aún no hay mensajes",
+    "you": "Tú: {{text}}",
+    "photos_one": "{{count}} foto",
+    "photos_other": "{{count}} fotos"
+  },
+  "actions": {
+    "hint": "El coach predeterminado se abre con el botón de acción.",
+    "makeDefault": "Establecer como predeterminado",
+    "removeDefault": "Quitar como predeterminado",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "delete": {
+    "title": "¿Eliminar {{name}}?",
+    "option": "Eliminar coach",
+    "description": "Se eliminan su chat y sus rutinas. Lo que registraste se conserva."
+  },
+  "edit": {
+    "title": "Editar coach",
+    "open": "Editar {{name}}",
+    "done": "Listo",
+    "delete": "Eliminar coach"
+  },
+  "limit": {
+    "title": "No hay sitio para otro coach",
+    "message": "Puedes tener hasta {{count}} coaches. Elimina uno para crear otro."
+  },
+  "routines": {
+    "title": "Rutinas",
+    "daily": "Cada día a las {{time}}",
+    "onDays": "{{days}} a las {{time}}",
+    "empty": {
+      "title": "Aún no hay rutinas",
+      "text": "Escríbele a {{name}}, por ejemplo: «Envíame mi resumen todos los días a las 20:00»."
+    }
+  },
+  "push": {
+    "title": "¿Permitir notificaciones?",
+    "text": "{{name}} también te escribe cuando la app está cerrada.",
+    "allow": "Permitir",
+    "later": "Más tarde",
+    "channel": "Coaches"
+  },
+  "chat": {
+    "placeholder": "Cuéntame qué has comido",
+    "answering": "{{name}} está escribiendo…",
+    "send": "Enviar",
+    "stop": "Detener la respuesta",
+    "addPhoto": "Añadir foto",
+    "removePhoto": "Quitar foto",
+    "openPhoto": "Abrir foto",
+    "takePhoto": "Tomar foto",
+    "choosePhoto": "Elegir fotos",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "dayAt": "{{day}} · {{time}}",
+    "justNow": "hace un momento",
+    "todayAt": "hoy {{time}}",
+    "yesterdayAt": "ayer {{time}}",
+    "created": "Coach creado"
+  },
+  "events": {
+    "routineCreated": "Rutina creada",
+    "routineUpdated": "Rutina cambiada",
+    "routineDeleted": "Rutina eliminada",
+    "targetsSet": "Objetivos diarios establecidos",
+    "targetsMeta": "{{kcal}} kcal · {{protein}} g de proteína"
+  },
+  "blocks": {
+    "remaining": "Aún falta",
+    "eatenToday": "Comido hoy",
+    "eatenYesterday": "Comido ayer",
+    "eatenOn": "Comido el {{date}}",
+    "nothing": "Nada registrado.",
+    "of": "{{value}} de {{target}} {{unit}}",
+    "kcal": "Calorías",
+    "protein": "Proteína",
+    "carbs": "Carbohidratos",
+    "fat": "Grasa",
+    "short": {
+      "protein": "P",
+      "carbs": "C",
+      "fat": "G"
+    }
+  },
+  "camera": {
+    "denied": {
+      "title": "Sin acceso a la cámara",
+      "message": "Permite el acceso a la cámara en los ajustes del teléfono para tomar una foto para tu coach."
+    }
+  },
+  "errors": {
+    "offline": {
+      "title": "Sin conexión",
+      "message": "Tu coach necesita internet. Tu mensaje no se borra."
+    },
+    "limitDaily": {
+      "title": "Límite diario alcanzado",
+      "message": "Hoy has enviado {{count}} mensajes. Podrás volver a escribir a esta hora: {{time}}."
+    },
+    "limitMonthly": {
+      "title": "Límite mensual alcanzado",
+      "message": "En los últimos 30 días has enviado {{count}} mensajes. Podrás volver a escribir a partir del {{date}}."
+    },
+    "failed": {
+      "title": "Sin respuesta",
+      "message": "Tu coach no pudo responder en este momento. Inténtalo de nuevo."
+    },
+    "refused": {
+      "title": "Sin respuesta",
+      "message": "Tu coach no puede responder a este mensaje. Intenta formularlo de otra manera."
+    },
+    "tooYoung": {
+      "title": "Desde los 16",
+      "message": "Puedes usar los coaches a partir de los 16 años."
+    },
+    "notPro": {
+      "title": "Loqqa Pro no está activo",
+      "message": "Los coaches forman parte de Loqqa Pro. En este momento, tu cuenta no tiene una suscripción activa."
+    },
+    "photo": {
+      "title": "Foto no enviada",
+      "message": "No se pudo subir la foto. Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "coachGone": {
+      "title": "Coach aún no disponible",
+      "message": "Este coach todavía no está en el servidor o se eliminó. Comprueba tu conexión e inténtalo de nuevo."
+    }
+  }
+}

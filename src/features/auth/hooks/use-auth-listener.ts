@@ -2,6 +2,9 @@ import { Image } from 'expo-image';
 import { useEffect } from 'react';
 
 import { resetCoach } from '@/features/coach/stores/coach-store';
+import { clearLocalCoachPhotos } from '@/features/coaches/data/coach-photos';
+import { resetCoachSeen } from '@/features/coaches/stores/seen-store';
+import { resetThreads } from '@/features/coaches/stores/thread-store';
 import { clearLocalPhotos } from '@/features/progress-check/lib/photo-files';
 import { useProgressCheckStore } from '@/features/progress-check/stores/progress-check-store';
 import { useCompareStore } from '@/features/body/stores/compare-store';
@@ -79,6 +82,10 @@ export function useAuthListener() {
         useCompareStore.getState().reset();
         // An answer from Kai still coming in, and the chat it shows.
         resetCoach();
+        // The same for the user's own coaches, with their marks and photo copies.
+        resetThreads();
+        resetCoachSeen();
+        clearLocalCoachPhotos();
         // Events after this belong to whoever uses the app next.
         resetAnalytics();
         // The next Google sign-in asks for the account again instead of reusing this one.
