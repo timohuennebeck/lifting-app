@@ -14,7 +14,7 @@ Aqui você fica sabendo quais dados pessoais tratamos quando você usa o app Loq
 - Outros usuários não podem ver seu perfil, seus treinos nem suas fotos.
 - Tratamos seu peso, sua altura, as fotos do seu check corporal e o que seus próprios coaches registram sobre a sua alimentação como dados de saúde. Só os tratamos com o seu consentimento expresso.
 - Para a criação de plano, a importação dos seus treinos, a entrada por voz, o check corporal, o coach Kai, seus próprios coaches e a tradução das mensagens de suporte, usamos um modelo de IA da OpenAI. Para isso, transferimos os dados necessários à OpenAI, que os trata nos EUA.
-- Coaches próprios também escrevem para você por iniciativa própria, por exemplo um resumo do dia. Para isso, seus dados vão para a OpenAI, mesmo quando o app está fechado. Você só recebe notificações no seu dispositivo se as permitir.
+- Seus próprios coaches também escrevem para você por iniciativa própria, por exemplo um resumo do dia. Para isso, seus dados vão para a OpenAI, mesmo quando o app está fechado. Você só recebe notificações no seu dispositivo se as permitir.
 - Para melhorar o app, medimos com o PostHog como ele é usado. Dados de saúde e fotos não vão para o PostHog. O app não contém publicidade.
 - Você pode excluir sua conta a qualquer momento no app. Com isso, excluímos também suas fotos e todos os dados da sua conta.
 
@@ -296,7 +296,7 @@ Se o modelo consultar outros dados, nosso servidor os transfere: os registros de
 **Os coaches escrevem por iniciativa própria:**
 
 - **Rotinas:** se você pedir a um coach no chat que escreva para você regularmente, por exemplo “Me mande meu resumo de calorias todos os dias às 20h”, ele cria uma rotina. Você a vê no chat e em “Rotinas”, onde pode desativá-la e ativá-la de novo. Para alterá-la ou excluí-la, você pede no chat.
-- **Perguntas de acompanhamento:** se você não escreveu para um coach durante um dia, ele faz uma pergunta de acompanhamento por iniciativa própria: no máximo uma vez por dia por coach e duas vezes por dia no total, só entre 8h e 21h30 no seu horário local, não no primeiro dia de um coach nem durante um treino em andamento. Depois de duas perguntas de acompanhamento sem resposta, ele espera até você escrever para ele de novo. Você pode desativar as perguntas de acompanhamento de um coach excluindo-o.
+- **Perguntas de acompanhamento:** se você não escreveu para um coach durante um dia, ele faz uma pergunta de acompanhamento por iniciativa própria: no máximo uma vez por dia por coach e duas vezes por dia no total, só entre 8:00 e 21:30 no seu horário local, não no primeiro dia de um coach nem durante um treino em andamento. Depois de duas perguntas de acompanhamento sem resposta, ele espera até você escrever para ele de novo. Você pode desativar as perguntas de acompanhamento de um coach excluindo-o.
 
 Para isso, nosso servidor verifica a cada cinco minutos se está na hora de uma rotina ou de uma pergunta de acompanhamento e, nesse caso, transfere os dados mencionados acima à OpenAI, mesmo quando o app está fechado. Salvamos a mensagem no chat de vocês.
 
@@ -304,7 +304,7 @@ Para isso, nosso servidor verifica a cada cinco minutos se está na hora de uma 
 
 **Mensagens por voz:** você também pode falar sua mensagem. Funciona como nas perguntas ao Kai (seção 4.8), com a mesma limitação. Não salvamos sua gravação.
 
-**O que salvamos:** seus coaches (nome, forma, cor), os chats de vocês com suas mensagens e fotos, as mensagens do coach e o que o app mostra abaixo delas, seus registros de alimentação (dia, horário, descrição, quantidade e os valores estimados de energia, proteína, carboidratos e gordura), suas metas diárias e as rotinas. Para cada coach, salvamos também para que ele serve, seu fuso horário, quando você escreveu para ele pela última vez e quando ele fez uma pergunta de acompanhamento pela última vez. O app sincroniza seus coaches, os chats de vocês e as rotinas com os seus dispositivos (seção 5); os registros de alimentação ficam no nosso servidor. Para cada mensagem, salvamos um registro que o app não mostra: data e hora, tipo (sua mensagem, primeira mensagem do coach, rotina ou pergunta de acompanhamento), status, o modelo usado, o número de tokens e a duração, além das consultas do modelo com os dados consultados.
+**O que salvamos:** seus coaches (nome, forma, cor), os chats de vocês com suas mensagens e fotos, as mensagens do coach e o que o app mostra abaixo delas, seus registros de alimentação (dia, horário, nome, quantidade e os valores estimados de energia, proteína, carboidratos e gordura), suas metas diárias e as rotinas. Para cada coach, salvamos também para que ele serve, seu fuso horário, quando você escreveu para ele pela última vez e quando ele fez uma pergunta de acompanhamento pela última vez. O app sincroniza seus coaches, os chats de vocês e as rotinas com os seus dispositivos (seção 5); os registros de alimentação ficam no nosso servidor. Para cada mensagem, salvamos um registro que o app não mostra: data e hora, tipo (sua mensagem, primeira mensagem do coach, rotina ou pergunta de acompanhamento), status, o modelo usado, o número de tokens e a duração, além das consultas do modelo com os dados consultados.
 
 **Limitação das mensagens:** para que os coaches não sejam usados de forma abusiva e para evitar custos desnecessários, você pode enviar a eles no máximo 60 mensagens em 24 horas e 1000 mensagens em 30 dias. Para isso, nosso servidor conta os registros. O que um coach escreve por iniciativa própria não entra na contagem.
 
@@ -332,7 +332,7 @@ Dependendo das configurações do seu dispositivo, arquivos do app, inclusive fo
 
 O Loqqa só pede uma permissão quando você usa uma função que precisa dela:
 
-- **Câmera:** para as fotos do check corporal, para a sua foto de perfil e para fotos para os seus coaches
+- **Câmera:** para as fotos do check corporal, para a sua foto de perfil e para fotos enviadas aos seus coaches
 - **Fotos:** para selecionar imagens para capturas de tela do suporte, para a sua foto de perfil e para os seus coaches. Para isso, o app usa o seletor de imagens do seu sistema operacional e recebe apenas as imagens que você seleciona.
 - **Arquivos:** para selecionar um arquivo com seus treinos pelo seletor de arquivos do seu sistema operacional (seção 4.7)
 - **Microfone:** para falar exercícios (seção 4.7), perguntas ao coach (seção 4.8), mensagens aos seus coaches (seção 4.15) e mensagens ao suporte (seção 4.9). O app só grava enquanto você usa a entrada por voz.
