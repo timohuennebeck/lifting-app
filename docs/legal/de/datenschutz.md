@@ -350,7 +350,7 @@ Wir geben deine Daten nur weiter, wenn das für die genannten Zwecke nötig ist,
 - **PostHog, Inc.** (Produktanalyse und Fehlerberichte, Abschnitt 4.14)
 - **650 Industries, Inc. (Expo)**, USA (Versand der Mitteilungen deiner Coaches, Abschnitt 4.15)
 
-Apple und Google erhalten bei App-Downloads und Käufen Daten als eigenständig Verantwortliche (Abschnitt 4.11), ebenso bei der Anmeldung über ihr Konto (Abschnitt 4.2) bei der Spracherkennung ihres Betriebssystems (Abschnitt 4.7) und bei der Zustellung von Mitteilungen auf dein Gerät (Abschnitt 4.15).
+Apple und Google erhalten bei App-Downloads und Käufen Daten als eigenständig Verantwortliche (Abschnitt 4.11), ebenso bei der Anmeldung über ihr Konto (Abschnitt 4.2), bei der Spracherkennung ihres Betriebssystems (Abschnitt 4.7) und bei der Zustellung von Mitteilungen auf dein Gerät (Abschnitt 4.15).
 
 Loqqa wird von einer Person betrieben: Zugriff auf deine Daten hat nur Jan Timo Hünnebeck, soweit er ihn für Betrieb und Support braucht.
 
