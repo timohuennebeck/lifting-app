@@ -449,11 +449,11 @@ verify_jwt = false
 # Same as coach-chat: the function checks the user's token itself.
 verify_jwt = false
 
-[functions.coaches-chat]
+[functions.dots-chat]
 # Same as coach-chat: the function checks the user's token itself.
 verify_jwt = false
 
-[functions.coaches-tick]
+[functions.dots-tick]
 # Called by the database every five minutes with its shared secret; the function checks it.
 verify_jwt = false
 

@@ -80,7 +80,7 @@
         "expo-notifications",
         {
           "color": "#DFFF1F",
-          "defaultChannel": "coaches"
+          "defaultChannel": "dots"
         }
       ],
       [

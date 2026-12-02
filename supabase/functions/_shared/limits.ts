@@ -22,22 +22,22 @@ export const TICKET_SUBJECT_MAX = 120;
 export const COACH_QUESTION_MAX = 500;
 export const COACH_ANSWER_MAX = 2000;
 
-// Coaches (README, "Coaches").
+// Dots (README, "Dots").
 
-/** A coach's name, and how many coaches a user has at most. */
-export const COACH_NAME_MAX = 24;
-export const COACHES_MAX = 10;
-/** A message to a coach, and an answer as it is stored. */
-export const COACH_THREAD_MESSAGE_MAX = 500;
-export const COACH_THREAD_ANSWER_MAX = 2000;
+/** A dot's name, and how many dots (the coaches of the Coach tab) a user has at most. */
+export const DOT_NAME_MAX = 24;
+export const DOTS_MAX = 10;
+/** A message to a dot, and an answer as it is stored. */
+export const DOT_MESSAGE_MAX = 500;
+export const DOT_ANSWER_MAX = 2000;
 /** Photos with one message. */
-export const COACH_PHOTOS_MAX = 4;
-/** Routines a coach keeps; their title and what they say to write. */
-export const COACH_ROUTINES_MAX = 5;
+export const DOT_PHOTOS_MAX = 4;
+/** Routines a dot keeps; their title and what they say to write. */
+export const DOT_ROUTINES_MAX = 5;
 export const ROUTINE_TITLE_MAX = 40;
 export const ROUTINE_INSTRUCTION_MAX = 300;
-/** What a coach is for, in a few words. */
-export const COACH_PURPOSE_MAX = 200;
+/** What a dot is for, in a few words. */
+export const DOT_PURPOSE_MAX = 200;
 /** A food's name and amount in an entry, and the foods logged with one message. */
 export const FOOD_NAME_MAX = 120;
 export const FOOD_AMOUNT_MAX = 60;

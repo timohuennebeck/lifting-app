@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 
 import { useAnalyticsPerson } from '@/features/auth/hooks/use-analytics-person';
-import { useCoachNotifications } from '@/features/coaches/hooks/use-coach-notifications';
+import { useDotNotifications } from '@/features/dots/hooks/use-dot-notifications';
 import { LegalUpdateGate } from '@/features/legal/components/legal-update-gate';
 import { useSubscriptionGate } from '@/features/paywall/hooks/use-subscription-gate';
 import { useAttachmentUploadQueue } from '@/features/support/hooks/use-attachment-upload-queue';
@@ -26,8 +26,8 @@ export default function AppLayout() {
   useEndWorkoutActivity();
   // A workout history imported in onboarding goes to the account after sign-up.
   useSendPendingHistory();
-  // The coaches' push notifications: this phone's token, and a tap opens the coach's chat.
-  useCoachNotifications();
+  // The dots' push notifications: this phone's token, and a tap opens the dot's chat.
+  useDotNotifications();
 
   return (
     <>
@@ -49,8 +49,8 @@ export default function AppLayout() {
         <Stack.Screen name="pro" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="support" />
         <Stack.Screen name="search" options={{ animation: 'slide_from_right' }} />
-        {/* A tapped photo of a coach's chat fades in instead of sliding. */}
-        <Stack.Screen name="coaches/photo" options={{ animation: 'fade', gestureEnabled: false }} />
+        {/* A tapped photo of a dot's chat fades in instead of sliding. */}
+        <Stack.Screen name="dots/photo" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
       {/* Above every screen while a new legal version needs the user's consent. */}
       <LegalUpdateGate />

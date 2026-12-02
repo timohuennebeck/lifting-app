@@ -6,9 +6,9 @@ import { Platform } from 'react-native';
 import { CreateSheet } from '@/features/training/components/create-sheet';
 import { colors } from '@/shared/lib/theme';
 
-const COACH_ICON = {
-  default: require('@/assets/images/tabs/coach.png'),
-  selected: require('@/assets/images/tabs/coach-fill.png'),
+const DOT_ICON = {
+  default: require('@/assets/images/tabs/dot.png'),
+  selected: require('@/assets/images/tabs/dot-fill.png'),
 };
 
 /**
@@ -34,10 +34,10 @@ export default function TabsLayout() {
           <NativeTabs.Trigger.Label>{t('tabs.progress')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="figure.stand" md="accessibility_new" />
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="coaches" disableAutomaticContentInsets>
-          <NativeTabs.Trigger.Label>{t('tabs.coach')}</NativeTabs.Trigger.Label>
-          {/* The coaches' own mark, as a template image: an outline, filled while selected. */}
-          <NativeTabs.Trigger.Icon src={COACH_ICON} />
+        <NativeTabs.Trigger name="dots" disableAutomaticContentInsets>
+          <NativeTabs.Trigger.Label>{t('tabs.dots')}</NativeTabs.Trigger.Label>
+          {/* The dots' own mark, as a template image: an outline, filled while selected. */}
+          <NativeTabs.Trigger.Icon src={DOT_ICON} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="profile" disableAutomaticContentInsets>
           <NativeTabs.Trigger.Label>{t('tabs.profile')}</NativeTabs.Trigger.Label>

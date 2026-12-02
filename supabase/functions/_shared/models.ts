@@ -26,10 +26,10 @@ export const MODELS = {
   progressCheck: { name: 'gpt-6.1-sol', reasoningEffort: 'medium', fast: false },
   /** coach-chat. */
   coach: { name: 'gpt-6.1-sol', reasoningEffort: 'low', fast: true },
-  /** coaches-chat: a message to one of the user's coaches (food, photos, routines). */
-  coaches: { name: 'gpt-6.1-sol', reasoningEffort: 'low', fast: true },
-  /** coaches-tick: routines and check-ins a coach writes by itself; nobody waits for them. */
-  coachesBackground: { name: 'gpt-6-luna', reasoningEffort: 'low', fast: false },
+  /** dots-chat: a message to one of the user's dots (food, photos, routines). */
+  dots: { name: 'gpt-6.1-sol', reasoningEffort: 'low', fast: true },
+  /** dots-tick: routines and check-ins a dot writes by itself; nobody waits for them. */
+  dotsBackground: { name: 'gpt-6-luna', reasoningEffort: 'low', fast: false },
   /** Support messages (translate-ticket-messages, send-team-reply). */
   translate: { name: 'gpt-6-luna', reasoningEffort: 'none', fast: false },
 } satisfies Record<string, ModelChoice>;

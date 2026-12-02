@@ -23,14 +23,14 @@ struct LogWeightIntent: AppIntent {
 
 /// "Ask coach": opens the chat of the user's default coach (the Coach tab) with voice input
 /// already recording, so a meal can be said right from the Action button.
-struct AskCoachIntent: AppIntent {
+struct AskDotIntent: AppIntent {
   static let title: LocalizedStringResource = "Ask coach"
   static let description = IntentDescription("Opens your default coach and starts voice input.")
   static let openAppWhenRun = true
 
   @MainActor
   func perform() async throws -> some IntentResult {
-    if let url = URL(string: "\(appScheme)://coaches/default?voice=1") {
+    if let url = URL(string: "\(appScheme)://dots/default?voice=1") {
       _ = await UIApplication.shared.open(url)
     }
     return .result()
@@ -53,7 +53,7 @@ struct LoqqaShortcuts: AppShortcutsProvider {
       systemImageName: "scalemass"
     )
     AppShortcut(
-      intent: AskCoachIntent(),
+      intent: AskDotIntent(),
       phrases: [
         "Ask coach in \(.applicationName)",
         "Ask my coach in \(.applicationName)",

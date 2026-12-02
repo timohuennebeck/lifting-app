@@ -518,10 +518,12 @@ over the tabs from the Training tab's card, which a flash runs across.
   `-- --model gpt-6-luna --effort medium` tries others; the answers go to `eval/out/`. Run it
   before and after changing the prompt or a tool.
 
-## Coaches
+## Dots
 
-The Coach tab holds coaches the user makes themselves: a name, one of two shapes and one of
-twelve colours (`src/features/coaches`, design "Dots"). The list starts empty. Each coach has one
+A **dot** is a coach of the Coach tab. Code, tables and functions say "dot" so they don't collide
+with Kai (`coach`); the user only ever reads "Coach". The Coach tab holds coaches the user makes
+themselves: a name, one of two shapes and one of
+twelve colours (`src/features/dots`, design "Dots"). The list starts empty. Each coach has one
 ongoing chat; what it is for comes from its name ("Kalorien"), and a coach whose name doesn't say
 asks in its first message. Whatever it is for, any coach can do all of this:
 
@@ -541,25 +543,25 @@ asks in its first message. Whatever it is for, any coach can do all of this:
 
 How it runs:
 
-- **`coaches-chat`** takes a message (or `intro` for a new coach's first message), checks the
+- **`dots-chat`** takes a message (or `intro` for a new coach's first message), checks the
   user as `coach-chat` does (16+, Pro, consent) and streams the answer. A run works on a session
-  held in memory (`supabase/functions/_shared/coaches/`): the tools change it, and
-  `save_coach_thread_reply` saves the user's message, the answer, its lines, the food, targets
+  held in memory (`supabase/functions/_shared/dots/`): the tools change it, and
+  `save_dot_reply` saves the user's message, the answer, its lines, the food, targets
   and routines in one go, so a stopped or failed answer saves nothing. Photos are uploaded to the
-  private `coach-photos` bucket first (`<user id>/<coach id>/…`, JPEG, 2 MB).
-- **`coaches-tick`** is called by the database every five minutes (pg_cron and pg_net,
-  `private.request_coaches_tick`) with a shared secret. It runs the routines that are due (a
+  private `dot-photos` bucket first (`<user id>/<dot id>/…`, JPEG, 2 MB).
+- **`dots-tick`** is called by the database every five minutes (pg_cron and pg_net,
+  `private.request_dots_tick`) with a shared secret. It runs the routines that are due (a
   conditional update of `next_run_at` claims each, one more than 30 minutes late waits for its next
-  time) and the check-ins (`coaches_due_checkins`), saves each message like an answer and sends it
+  time) and the check-ins (`dots_due_checkins`), saves each message like an answer and sends it
   as a push notification through Expo's push service.
 - **Limits:** 60 messages in 24 hours and 1000 in 30 days per user, over all coaches
-  (`COACHES_DAILY_LIMIT`, `COACHES_MONTHLY_LIMIT`); routines and check-ins don't count. A message
+  (`DOTS_DAILY_LIMIT`, `DOTS_MONTHLY_LIMIT`); routines and check-ins don't count. A message
   takes up to 500 characters and 4 photos; a user has up to 10 coaches, a coach up to 5 routines.
-- **Models:** `gpt-6.1-sol` at low effort in Fast mode for the chat (`MODELS.coaches`),
-  `gpt-6-luna` for what a coach writes by itself (`MODELS.coachesBackground`).
-- **Secrets:** `COACHES_TICK_SECRET` for the functions, and the same value in the Vault as
-  `coaches_tick_secret` next to `project_url` (as for the translations):
-  `select vault.create_secret('<secret>', 'coaches_tick_secret');`. Without them nothing is sent.
+- **Models:** `gpt-6.1-sol` at low effort in Fast mode for the chat (`MODELS.dots`),
+  `gpt-6-luna` for what a coach writes by itself (`MODELS.dotsBackground`).
+- **Secrets:** `DOTS_TICK_SECRET` for the functions, and the same value in the Vault as
+  `dots_tick_secret` next to `project_url` (as for the translations):
+  `select vault.create_secret('<secret>', 'dots_tick_secret');`. Without them nothing is sent.
   `EXPO_ACCESS_TOKEN` only if the Expo project requires one for sending.
 - **Push:** creating a coach asks "Mitteilungen erlauben?" before the system does, unless the
   system was asked before. The phone's Expo push token is saved with `register_push_token` (it
@@ -568,16 +570,16 @@ How it runs:
   iOS needs the push capability on both app IDs, Android an FCM key in EAS
   (`google-services.json`); neither is set up yet.
 - **Default coach:** a long press on a coach makes it the default (iOS). The "Ask coach" App
-  Shortcut (Action button, Siri, Spotlight; `plugins/weight-shortcut`) opens `coaches/default`,
+  Shortcut (Action button, Siri, Spotlight; `plugins/weight-shortcut`) opens `dots/default`,
   which leads to that coach's chat with voice input recording.
-- **Tables:** `coaches` (written by the app), `coach_thread_messages` and `coach_routines`
+- **Tables:** `dots` (written by the app), `dot_messages` and `dot_routines`
   (written by the functions; of a routine the app changes only `enabled`) sync to the app.
-  `food_entries`, `coach_state` (what a coach is for, when it last wrote and checked in),
-  `coach_thread_runs` (one per message, which the limits count, with its tool calls and tokens) and
+  `food_entries`, `dot_state` (what a coach is for, when it last wrote and checked in),
+  `dot_runs` (one per message, which the limits count, with its tool calls and tokens) and
   `push_tokens` stay on the server. Deleting a coach deletes its chat and routines; the food it
   logged stays with the account.
 - **Testing:** `npm run functions:test` covers the schedule, the tools on a session and the chat
-  loop with OpenAI faked (`_shared/coaches/coaches.test.ts`). There is no eval against the real
+  loop with OpenAI faked (`_shared/dots/dots.test.ts`). There is no eval against the real
   model yet.
 
 The Sätze and Körper tabs became the two pages of one tab, Fortschritt, with the exercise page's
@@ -702,8 +704,8 @@ properties are typed in `src/shared/lib/posthog.ts` (`AnalyticsEvents`), named
 - **Training:** `workout:start`, `workout:finish`, `workout:discard`, with the plan week, sets and
   records from the local database.
 - **Features:** `coach:question_submit` and `coach:answer_complete` / `_fail` (never the text),
-  `coaches:coach_create`, `coaches:message_submit`, `coaches:answer_complete` / `_fail` and
-  `coaches:push_permission` for the user's own coaches (never a name or a text),
+  `dots:dot_create`, `dots:message_submit`, `dots:answer_complete` / `_fail` and
+  `dots:push_permission` for the user's own coaches (never a name or a text),
   `progress_check:assess_complete` / `_retake` / `_fail` (never the photos or scores),
   `weight:entry_save` (never the weight), `voice:add_complete` / `_fail` (with what it adds to).
 - **Plan failures** carry `error_detail` besides `error_code`: where it broke, e.g.

@@ -9,7 +9,7 @@ import { devicePlatform } from '@/shared/lib/platform';
 import { supabase } from './supabase';
 
 /** Android shows notifications in a channel the user can turn off in the system settings. */
-const CHANNEL = 'coaches';
+const CHANNEL = 'dots';
 
 /** Push only reaches real phones; a simulator has no token. */
 const canPush = () => Device.isDevice && devicePlatform !== null;
@@ -38,7 +38,7 @@ export async function registerPushToken() {
     if (!granted) return;
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync(CHANNEL, {
-        name: i18n.t('coaches:push.channel'),
+        name: i18n.t('dots:push.channel'),
         importance: Notifications.AndroidImportance.DEFAULT,
       });
     }

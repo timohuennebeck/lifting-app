@@ -68,8 +68,8 @@ export interface Profile {
   /** The plates the user's gym has, per unit, heaviest first; null while every plate is on. */
   platesKg: number[] | null;
   platesLb: number[] | null;
-  /** The coach the Action button opens (README, "Coaches"); null: none made yet. */
-  defaultCoachId: string | null;
+  /** The dot the Action button opens (README, "Dots"); null: none made yet. */
+  defaultDotId: string | null;
   onboardedAt: string | null;
   createdAt: string;
 }
@@ -95,7 +95,7 @@ function toProfile(r: ProfileRecord): Profile {
     bio: r.bio,
     platesKg: parseJson(r.plates_kg, null),
     platesLb: parseJson(r.plates_lb, null),
-    defaultCoachId: r.default_coach_id,
+    defaultDotId: r.default_dot_id,
     onboardedAt: r.onboarded_at,
     createdAt: r.created_at,
   };
@@ -146,7 +146,7 @@ const toColumns = (p: ProfilePatch) => ({
   bio: p.bio,
   plates_kg: toJson(p.platesKg),
   plates_lb: toJson(p.platesLb),
-  default_coach_id: p.defaultCoachId,
+  default_dot_id: p.defaultDotId,
   onboarded_at: p.onboardedAt,
 });
 

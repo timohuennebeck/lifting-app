@@ -37,13 +37,13 @@ export const profiles = sqliteTable('profiles', {
   plates_lb: text(),
   // When the user agreed to their data going to OpenAI for the coach (at sign-up).
   coach_consent_at: text(),
-  // The day's targets a coach set from the user's answers; null until then.
+  // The day's targets a dot set from the user's answers; null until then.
   kcal_target: integer(),
   protein_target_g: integer(),
   carbs_target_g: integer(),
   fat_target_g: integer(),
-  // The coach the Action button opens.
-  default_coach_id: text(),
+  // The dot (a coach of the Coach tab) the Action button opens.
+  default_dot_id: text(),
   onboarded_at: text(),
   created_at: text().notNull(),
   updated_at: text().notNull(),
@@ -349,15 +349,15 @@ export const coachMessages = sqliteTable(
   (t) => [index('chat').on(t.chat_id, t.created_at)],
 );
 
-// The coaches the user made in the Coach tab (README, "Coaches"). The app writes them; their
-// messages and routines only the coaches-chat and coaches-tick Edge Functions.
-export const coaches = sqliteTable(
-  'coaches',
+// The dots the user made in the Coach tab (README, "Dots"). The app writes them; their
+// messages and routines only the dots-chat and dots-tick Edge Functions.
+export const dots = sqliteTable(
+  'dots',
   {
     id: text().primaryKey(),
     user_id: text().notNull(),
     name: text().notNull(),
-    // 'squircle' or 'flower', and one of COACH_COLORS (features/coaches/lib/looks.ts).
+    // 'squircle' or 'flower', and one of DOT_COLORS (features/dots/lib/looks.ts).
     shape: text().notNull(),
     color: text().notNull(),
     created_at: text().notNull(),
@@ -366,34 +366,34 @@ export const coaches = sqliteTable(
   (t) => [index('created').on(t.created_at)],
 );
 
-export const coachThreadMessages = sqliteTable(
-  'coach_thread_messages',
+export const dotMessages = sqliteTable(
+  'dot_messages',
   {
     id: text().primaryKey(),
-    coach_id: text().notNull(),
+    dot_id: text().notNull(),
     user_id: text().notNull(),
-    // 'user', or 'coach' (an answer with **bold** parts).
+    // 'user', or 'dot' (an answer with **bold** parts).
     role: text().notNull(),
     // 'message', or 'event': a line such as "Routine angelegt", its data in meta.
     kind: text().notNull(),
-    // Why the coach wrote: 'chat', 'intro', 'routine' or 'checkin'.
+    // Why the dot wrote: 'chat', 'intro', 'routine' or 'checkin'.
     origin: text().notNull(),
     content: text().notNull(),
-    // JSON list of photo paths in the coach-photos bucket.
+    // JSON list of photo paths in the dot-photos bucket.
     attachments: text(),
-    // JSON: the blocks under an answer, or an event's data (features/coaches/lib/blocks.ts).
+    // JSON: the blocks under an answer, or an event's data (features/dots/lib/blocks.ts).
     meta: text(),
     created_at: text().notNull(),
   },
-  (t) => [index('coach').on(t.coach_id, t.created_at)],
+  (t) => [index('dot').on(t.dot_id, t.created_at)],
 );
 
-// A message a coach sends at a set time. Of these the app only changes `enabled`.
-export const coachRoutines = sqliteTable(
-  'coach_routines',
+// A message a dot sends at a set time. Of these the app only changes `enabled`.
+export const dotRoutines = sqliteTable(
+  'dot_routines',
   {
     id: text().primaryKey(),
-    coach_id: text().notNull(),
+    dot_id: text().notNull(),
     user_id: text().notNull(),
     title: text().notNull(),
     instruction: text().notNull(),
@@ -407,7 +407,7 @@ export const coachRoutines = sqliteTable(
     last_run_at: text(),
     created_at: text().notNull(),
   },
-  (t) => [index('coach').on(t.coach_id, t.created_at)],
+  (t) => [index('dot').on(t.dot_id, t.created_at)],
 );
 
 // Relations power nested reads such as `drizzle.query.routines.findMany({ with: … })`; Drizzle
@@ -468,9 +468,9 @@ export const drizzleSchema = {
   exerciseSettings,
   coachChats,
   coachMessages,
-  coaches,
-  coachThreadMessages,
-  coachRoutines,
+  dots,
+  dotMessages,
+  dotRoutines,
   routinesRelations,
   routineExercisesRelations,
   routineSetsRelations,
