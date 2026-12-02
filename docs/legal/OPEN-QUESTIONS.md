@@ -34,6 +34,10 @@ Still open before it is published:
   made from the German diff and not read by a native speaker. Worth a look: the word for a
   coach's check-in ("Nachfrage": check-in, mensaje/mensagem de seguimiento, pergunta de
   acompanhamento, relance, 안부 확인) and for the food entries.
+- Some sentences from version 1.6 still name only Kai and were left as they are: that the
+  answers can be wrong and are no medical advice (15), the minimum age of 16 (4.3 and 16), the
+  Loqqa Pro check with RevenueCat (4.12) and the list of optional features (14). Section 4.15
+  says all of this for the dots itself; decide whether those sentences should name them too.
 - Re-acceptance: the coaches send data to OpenAI without a question being asked (routines,
   check-ins) and add food data and push notifications, so `--reaccept` is the safe choice.
 - A lawyer should confirm treating food entries as health data (4.4) and consent as the basis for
