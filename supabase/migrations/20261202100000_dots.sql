@@ -170,6 +170,18 @@ create index on public.dot_runs (user_id, kind, created_at desc);
 create index on public.dot_runs (dot_id);
 create index on public.dot_runs (answer_id);
 
+-- Deleting a dot deletes what its runs looked up (the user's food and training); the rest of a
+-- run stays for the limits and the costs.
+create function private.dot_deleted() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.dot_runs set calls = null where dot_id = old.id;
+  return old;
+end $$;
+
+create trigger dots_runs before delete on public.dots
+  for each row execute function private.dot_deleted();
+
 -- Where a dot's messages reach the user while the app is closed: the Expo push token of each
 -- phone that allowed notifications.
 create table public.push_tokens (

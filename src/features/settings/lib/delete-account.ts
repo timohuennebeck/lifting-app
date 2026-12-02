@@ -1,5 +1,6 @@
 import { revokeAppleSignIn } from '@/features/auth/lib/apple-sign-in';
 import { appleSignInAvailable } from '@/features/auth/lib/social-sign-in';
+import { DOT_PHOTO_BUCKET } from '@/features/dots/data/dot-photos';
 import { ATTACHMENT_BUCKET } from '@/features/support/data/attachments';
 import { PHOTO_BUCKET } from '@/features/progress-check/lib/photo-files';
 import { AVATAR_BUCKET } from '@/shared/data/avatar';
@@ -34,14 +35,14 @@ async function usesApple() {
 
 /**
  * Deletes the signed-in user's account for good: their files (profile photo, progress-check photos,
- * support screenshots), then the user, which removes all their rows; then signs out on this device.
+ * support screenshots, photos sent to their dots), then the user, which removes all their rows; then signs out on this device.
  * An Apple account first lets Apple revoke the app's access; closing Apple's sheet cancels, and
  * then this resolves false with nothing deleted.
  */
 export async function deleteAccount(userId: string) {
   // Only possible where Sign in with Apple exists; an Apple account deleted on Android stays linked.
   if (appleSignInAvailable && (await usesApple()) && !(await revokeAppleSignIn())) return false;
-  for (const bucket of [AVATAR_BUCKET, PHOTO_BUCKET, ATTACHMENT_BUCKET]) {
+  for (const bucket of [AVATAR_BUCKET, PHOTO_BUCKET, ATTACHMENT_BUCKET, DOT_PHOTO_BUCKET]) {
     const paths = await listFiles(bucket, userId);
     for (let i = 0; i < paths.length; i += PAGE) {
       const { error } = await supabase.storage.from(bucket).remove(paths.slice(i, i + PAGE));

@@ -1,8 +1,8 @@
 # Datenschutzerklärung
 
-Version: 1.6
+Version: 1.7
 
-Stand: 6. November 2026
+Stand: 2. Dezember 2026
 
 Hier erfährst du, welche personenbezogenen Daten wir verarbeiten, wenn du die App Loqqa nutzt, wofür wir das tun und welche Rechte du hast. Grundlage sind die Datenschutz-Grundverordnung (DSGVO), das Bundesdatenschutzgesetz (BDSG) und das Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG).
 
@@ -10,8 +10,9 @@ Hier erfährst du, welche personenbezogenen Daten wir verarbeiten, wenn du die A
 
 - Loqqa speichert deine Pläne und Trainings zuerst auf deinem Gerät und gleicht sie mit deinem Konto ab, sobald du online bist. Unsere Datenbank liegt in Frankfurt am Main.
 - Andere Nutzer können dein Profil, deine Trainings und deine Fotos nicht sehen.
-- Dein Gewicht, deine Größe und deine Körpercheck-Fotos behandeln wir als Gesundheitsdaten. Wir verarbeiten sie nur mit deiner ausdrücklichen Einwilligung.
-- Für die Planerstellung, den Import deiner Trainings, die Spracheingabe, den Körpercheck, den Coach und die Übersetzung von Support-Nachrichten nutzen wir ein KI-Modell von OpenAI. Dafür übermitteln wir die nötigen Daten an OpenAI, das sie in den USA verarbeitet.
+- Dein Gewicht, deine Größe, deine Körpercheck-Fotos und was deine eigenen Coaches über dein Essen festhalten, behandeln wir als Gesundheitsdaten. Wir verarbeiten sie nur mit deiner ausdrücklichen Einwilligung.
+- Für die Planerstellung, den Import deiner Trainings, die Spracheingabe, den Körpercheck, den Coach Kai, deine eigenen Coaches und die Übersetzung von Support-Nachrichten nutzen wir ein KI-Modell von OpenAI. Dafür übermitteln wir die nötigen Daten an OpenAI, das sie in den USA verarbeitet.
+- Eigene Coaches schreiben dir auch von sich aus, zum Beispiel einen Tagesrückblick. Dafür gehen deine Daten an OpenAI, auch wenn die App geschlossen ist. Mitteilungen auf dein Gerät bekommst du nur, wenn du sie erlaubst.
 - Um die App zu verbessern, messen wir mit PostHog, wie sie genutzt wird. Gesundheitsdaten und Fotos gehen nicht an PostHog. Die App enthält keine Werbung.
 - Du kannst dein Konto jederzeit in der App löschen. Damit löschen wir auch deine Fotos und alle Daten deines Kontos.
 
@@ -31,7 +32,7 @@ Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu nicht verpf
 
 ## 3. So funktioniert Loqqa
 
-Loqqa ist eine Trainings-App. Du kannst dir einen Trainingsplan erstellen lassen oder deinen Plan und deine bisherigen Trainings aus einer anderen App oder einer Tabelle importieren, deine Trainings und dein Körpergewicht protokollieren, dem Coach Fragen zu deinem Training stellen und ab 18 Jahren Körperchecks mit Fotos machen.
+Loqqa ist eine Trainings-App. Du kannst dir einen Trainingsplan erstellen lassen oder deinen Plan und deine bisherigen Trainings aus einer anderen App oder einer Tabelle importieren, deine Trainings und dein Körpergewicht protokollieren, dem Coach Fragen zu deinem Training stellen, dir eigene Coaches erstellen, die zum Beispiel dein Essen festhalten und sich von sich aus bei dir melden, und ab 18 Jahren Körperchecks mit Fotos machen.
 
 Die App arbeitet „offline first“: Deine Daten liegen in einer Datenbank auf deinem Gerät, damit du auch ohne Internet trainieren kannst. Bist du angemeldet und online, gleicht die App diese Daten mit deinem Konto auf unseren Servern ab. So sind dein Plan und deine Historie gesichert und auf all deinen Geräten verfügbar. Für die Server nutzen wir Dienstleister (Abschnitt 7).
 
@@ -87,14 +88,16 @@ Einige Angaben können Rückschlüsse auf deine Gesundheit zulassen. Wir behande
 
 - **Körpermaße:** dein Körpergewicht, deine Gewichtseinträge und deine Körpergröße (Abschnitte 4.3 und 4.5).
 - **Körpercheck:** deine Körpercheck-Fotos und die Werte, die daraus entstehen, zum Beispiel ein geschätzter Körperfettanteil (Abschnitt 4.6).
+- **Ernährung:** was du deinen eigenen Coaches über dein Essen und Trinken schreibst, sagst oder als Foto schickst, die daraus geschätzten Werte und deine Tagesziele (Abschnitt 4.15).
 
 Diese Daten verarbeiten wir nur mit deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a in Verbindung mit Art. 6 Abs. 1 lit. a DSGVO):
 
 - **Körpermaße:** Mit dem Erstellen deines Kontos und der Annahme dieser Datenschutzerklärung willigst du ausdrücklich ein, dass wir deine Körperdaten verarbeiten, um dein Training anzupassen. Vorher bleiben Gewicht und Größe auf deinem Gerät.
 - **Körpercheck:** Für die Auswertung übermittelt unser Server deine Körpercheck-Fotos und Körperdaten an OpenAI in den USA (Abschnitt 4.6). Mit dem Erstellen deines Kontos und der Annahme dieser Datenschutzerklärung willigst du darin ein. Diese Daten übermitteln wir nur, wenn du einen Körpercheck auswerten lässt.
 - **Coach:** Der Coach nutzt für seine Antworten auch deine Gewichtseinträge und die Gesamtwerte deiner Körperchecks, und unser Server übermittelt dafür deine Trainings- und Körperdaten an OpenAI in den USA (Abschnitt 4.8). Mit dem Erstellen deines Kontos und der Annahme dieser Datenschutzerklärung willigst du darin ein. Den Zeitpunkt deiner Einwilligung speichern wir. Diese Daten übermitteln wir nur, wenn du dem Coach eine Frage stellst.
+- **Eigene Coaches:** Deine eigenen Coaches nutzen für ihre Nachrichten deine Ernährungseinträge und Tagesziele, Angaben aus deinem Profil, dein Körpergewicht und deine Trainings, und unser Server übermittelt diese Daten dafür an OpenAI in den USA (Abschnitt 4.15). Mit dem Erstellen deines Kontos und der Annahme dieser Datenschutzerklärung willigst du darin ein. Diese Daten übermitteln wir, wenn du einem Coach schreibst, und außerdem, wenn ein Coach dir von sich aus schreibt: zu einer Routine, die du mit ihm vereinbart hast, oder wenn er nachfragt, weil du ihm einen Tag lang nicht geschrieben hast. Solange du keinen eigenen Coach erstellt hast, übermitteln wir dafür nichts.
 
-Körpercheck und Coach sind freiwillig. Deine Einwilligungen kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Abschnitt 12).
+Körpercheck, Coach und eigene Coaches sind freiwillig. Deine Einwilligungen kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Abschnitt 12).
 
 ### 4.5 Trainingsdaten und Körpergewicht
 
@@ -256,7 +259,7 @@ Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ei
 
 Um zu verstehen, wie Loqqa genutzt wird, und um Fehler zu finden, nutzen wir PostHog. Die App sendet dafür:
 
-- **Nutzungsereignisse:** welche Bildschirme du aufrufst und bestimmte Schritte, zum Beispiel Beginn der Einrichtung, erstellte oder importierte Pläne, importierte Trainingsverläufe (nur deren Umfang, nie die Inhalte), Aufrufe der Loqqa-Pro-Seite, Käufe, Registrierung und Anmeldung, Beginn, Ende oder Abbruch eines Trainings, dass du dem Coach eine Frage gestellt hast und ob er geantwortet hat (nie der Text), die Auswertung eines Körperchecks (nie die Werte), das Speichern eines Gewichtseintrags (nie das Gewicht), per Sprache hinzugefügte Übungen, die Bitte um eine Bewertung im Store, jeweils mit Zeitpunkt und Kennzahlen wie Anzahl der Übungen oder Sätze, Dauer oder Fehlercode
+- **Nutzungsereignisse:** welche Bildschirme du aufrufst und bestimmte Schritte, zum Beispiel Beginn der Einrichtung, erstellte oder importierte Pläne, importierte Trainingsverläufe (nur deren Umfang, nie die Inhalte), Aufrufe der Loqqa-Pro-Seite, Käufe, Registrierung und Anmeldung, Beginn, Ende oder Abbruch eines Trainings, dass du dem Coach eine Frage gestellt hast und ob er geantwortet hat (nie der Text), dass du einen eigenen Coach erstellt oder ihm geschrieben hast und ob er geantwortet hat (nie sein Name oder der Text), deine Antwort auf die Frage nach Mitteilungen, die Auswertung eines Körperchecks (nie die Werte), das Speichern eines Gewichtseintrags (nie das Gewicht), per Sprache hinzugefügte Übungen, die Bitte um eine Bewertung im Store, jeweils mit Zeitpunkt und Kennzahlen wie Anzahl der Übungen oder Sätze, Dauer oder Fehlercode
 - **Abo-Ereignisse:** begonnene oder umgewandelte Testzeiträume, Verlängerungen und Kündigungen mit dem Umsatz, die RevenueCat sendet (Abschnitt 4.12)
 - **App-Ereignisse:** Öffnen und Schließen der App, App-Version, Gerätetyp, Betriebssystem und Sprache
 - **Fehlerberichte:** Absturz- und Fehlermeldungen mit technischen Details
@@ -271,19 +274,55 @@ Nicht an PostHog gehen dein Name, deine E-Mail-Adresse, Gewicht, Größe, dein G
 
 Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, Loqqa zu verbessern und Fehler zu beheben. Du kannst dem jederzeit widersprechen (Abschnitt 11), zum Beispiel per E-Mail an support@useloqqa.com; dann löschen wir die Analysedaten zu deinem Konto.
 
+### 4.15 Eigene Coaches
+
+Mit Loqqa Pro kannst du dir im Tab „Coach“ eigene Coaches erstellen. Du gibst einem Coach einen Namen, eine Form und eine Farbe. Wobei er dir helfen soll, leitet er aus seinem Namen ab; ist das nicht klar, fragt er dich. Jeder Coach hat einen fortlaufenden Chat. Er kann festhalten, was du isst und trinkst, und dafür Energie und Nährwerte schätzen, mit dir Tagesziele festlegen, dir zu vereinbarten Zeiten schreiben (Routinen), nachfragen, wenn du dich länger nicht gemeldet hast, und Fragen zu deinem Training beantworten. Die Werte sind Schätzungen eines KI-Modells, keine Ernährungsberatung und keine Diagnose. Deine Coaches sind eine KI, keine Menschen. Sie sind freiwillig und erst ab 16 Jahren verfügbar. Für sie brauchst du eine Internetverbindung.
+
+**Nachrichten durch ein KI-Modell von OpenAI:** Schreibst du einem Coach, überträgt die App deine Nachricht, bis zu vier Fotos, deine App-Sprache und die Zeitzone deines Geräts an unseren Server. Der gibt sie an ein KI-Modell von OpenAI weiter, zusammen mit dem, was der Coach für seine Antwort braucht:
+
+- dem Namen des Coaches und wofür er da ist
+- deinem Vornamen, deinem Geschlecht, deinem Alter in Jahren (nicht deinem Geburtsdatum), deiner Körpergröße und deinem letzten Körpergewicht mit Datum
+- deinem Trainingsziel, deiner Erfahrung, dem Namen deines aktiven Plans mit der Zahl der Trainings pro Woche sowie Namen und Tagen deiner Trainings der letzten 14 Tage
+- deinen Tageszielen und dem, was für heute eingetragen ist
+- den Routinen des Coaches
+- den letzten zwölf Nachrichten eures Chats; frühere Fotos schickt er nicht noch einmal mit
+
+Fragt das Modell weitere Daten ab, übermittelt unser Server sie: die Einträge eines anderen Tages oder, bei Fragen zu deinem Training, dieselben Auswertungen wie bei Kai (Abschnitt 4.8). Deine E-Mail-Adresse und die Kennung deines Kontos übermitteln wir nicht. Für die Verarbeitung bei OpenAI gilt dasselbe wie bei Kai (USA, keine Nutzung zum Training, Aufbewahrung bis zu 30 Tage zur Erkennung von Missbrauch). Bevor ein Coach dir antwortet, prüft unser Server dein Alter und fragt bei RevenueCat nach, ob dein Konto Loqqa Pro hat (Abschnitt 4.12); bevor er von sich aus schreibt, prüft er Loqqa Pro erneut.
+
+**Fotos:** Fotos, die du einem Coach schickst, verkleinert die App und lädt sie in unseren Speicher in Frankfurt am Main; nur du kannst sie abrufen. Unser Server übermittelt sie für die Antwort an OpenAI. Bitte fotografiere dabei keine anderen Personen.
+
+**Coaches schreiben von sich aus:**
+
+- **Routinen:** Bittest du einen Coach im Chat, dir regelmäßig zu schreiben, zum Beispiel „Schick mir jeden Tag um 20 Uhr meinen Kalorien-Rückblick“, legt er eine Routine an. Du siehst sie im Chat und unter „Routinen“, wo du sie aus- und wieder einschalten kannst. Ändern und löschen lässt du sie im Chat.
+- **Nachfragen:** Hast du einem Coach einen Tag lang nicht geschrieben, fragt er von sich aus nach: höchstens einmal am Tag je Coach und zweimal am Tag insgesamt, nur zwischen 8:00 und 21:30 Uhr deiner Zeit, nicht am ersten Tag eines Coaches und nicht während eines laufenden Trainings. Nach zwei Nachfragen ohne Antwort wartet er, bis du ihm wieder schreibst. Abstellen kannst du die Nachfragen eines Coaches, indem du ihn löschst.
+
+Dafür prüft unser Server alle fünf Minuten, ob eine Routine fällig ist oder eine Nachfrage ansteht, und übermittelt dann die oben genannten Daten an OpenAI, auch wenn die App geschlossen ist. Die Nachricht speichern wir in eurem Chat.
+
+**Mitteilungen:** Erstellst du einen Coach, fragt die App, ob er dir Mitteilungen schicken darf. Erlaubst du das, speichern wir eine Kennung deines Geräts für Mitteilungen (Push-Token) und dein Betriebssystem. Schreibt ein Coach von sich aus, schickt unser Server seinen Namen, den Anfang seiner Nachricht und diese Kennung an den Mitteilungsdienst Expo (650 Industries, Inc., USA), der die Mitteilung über Apple oder Google an dein Gerät zustellt. Je nach den Einstellungen deines Geräts ist die Mitteilung auf dem Sperrbildschirm zu lesen, mit dem, was der Coach über dein Essen oder dein Training schreibt. Die Kennung löscht die App bei uns, wenn du dich abmeldest; dafür muss dein Gerät online sein. Die Erlaubnis kannst du jederzeit in den Einstellungen deines Geräts entziehen; dann siehst du die Nachrichten nur in der App.
+
+**Nachrichten per Sprache:** Du kannst deine Nachricht auch einsprechen. Das funktioniert wie bei den Fragen an Kai (Abschnitt 4.8), mit derselben Begrenzung. Deine Aufnahme speichern wir nicht.
+
+**Was wir speichern:** deine Coaches (Name, Form, Farbe), eure Chats mit deinen Nachrichten und Fotos, den Nachrichten des Coaches und dem, was die App darunter zeigt, deine Ernährungseinträge (Tag, Uhrzeit, Bezeichnung, Menge und die geschätzten Werte für Energie, Protein, Kohlenhydrate und Fett), deine Tagesziele und die Routinen. Zu jedem Coach speichern wir außerdem, wofür er da ist, deine Zeitzone, wann du ihm zuletzt geschrieben hast und wann er zuletzt nachgefragt hat. Die App synchronisiert deine Coaches, eure Chats und die Routinen auf deine Geräte (Abschnitt 5); die Ernährungseinträge bleiben auf unserem Server. Zu jeder Nachricht speichern wir ein Protokoll, das die App nicht anzeigt: Zeitpunkt, Art (deine Nachricht, erste Nachricht des Coaches, Routine oder Nachfrage), Status, das verwendete Modell, die Zahl der Tokens und die Dauer, dazu die Abfragen des Modells mit den abgefragten Daten.
+
+**Begrenzung der Nachrichten:** Damit die Coaches nicht missbraucht werden und keine unnötigen Kosten entstehen, kannst du ihnen höchstens 60 Nachrichten in 24 Stunden und 1000 Nachrichten in 30 Tagen schicken. Dafür zählt unser Server die Protokolle. Was ein Coach von sich aus schreibt, zählt nicht mit.
+
+**Löschen:** Einzelne Einträge löscht ein Coach, wenn du ihn im Chat darum bittest. Löschst du einen Coach, löschen wir seinen Chat, seine Routinen, die Angaben zu ihm, die abgefragten Daten in seinen Protokollen und die Fotos, die du ihm geschickt hast; ist dein Gerät dabei offline, löscht die App die Fotos, sobald du sie wieder mit Internetverbindung öffnest. Deine Ernährungseinträge und Tagesziele bleiben, weil deine anderen Coaches sie weiter nutzen. Von den Protokollen bleiben Zeitpunkt, Art, Status, Modell, Tokens und Dauer, damit die Begrenzung weiter gilt und wir die Kosten im Blick behalten. Mit deinem Konto löschen wir alles (Abschnitt 10).
+
+Rechtsgrundlage: deine ausdrückliche Einwilligung (Abschnitt 4.4), auch für die Übermittlung an OpenAI in die USA (Art. 49 Abs. 1 lit. a DSGVO, ergänzend zu den Garantien in Abschnitt 8). Für Mitteilungen deine Einwilligung über die Abfrage deines Geräts (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Für die Umwandlung einer eingesprochenen Nachricht in Text Art. 6 Abs. 1 lit. b DSGVO, weil du sie startest. Für die Begrenzung der Nachrichten und die Angaben zu Zeitpunkt, Art, Status, Modell, Tokens und Dauer unser berechtigtes Interesse, Missbrauch zu verhindern und die Kosten zu steuern (Art. 6 Abs. 1 lit. f DSGVO).
+
 ## 5. Speicherung auf deinem Gerät
 
 Damit Loqqa auch offline funktioniert, speichert die App Daten auf deinem Gerät:
 
-- eine lokale Datenbank mit deinem Profil, deinen Plänen und Trainings, deinen Gewichtseinträgen, deinen Körpercheck-Werten, deinen Coach-Chats, deinen Support-Anfragen und deinen Zustimmungen
-- Körpercheck-Fotos, die du auf diesem Gerät aufgenommen hast, und Kopien deiner Support-Screenshots
+- eine lokale Datenbank mit deinem Profil, deinen Plänen und Trainings, deinen Gewichtseinträgen, deinen Körpercheck-Werten, deinen Coach-Chats, deinen eigenen Coaches mit ihren Chats und Routinen, deinen Support-Anfragen und deinen Zustimmungen
+- Körpercheck-Fotos, die du auf diesem Gerät aufgenommen hast, Kopien deiner Support-Screenshots und Kopien der Fotos, die du von diesem Gerät an deine Coaches geschickt hast
 - deine Anmeldesitzung, deine Antworten aus der Einrichtung, einen in der Einrichtung importierten Trainingsverlauf, bis er in deinem Konto ist, deinen Abo-Status, Einstellungen wie die App-Sprache sowie Listen der Dateien, die noch hochgeladen werden müssen
 - den Übungskatalog
 - die Kennung und noch nicht gesendete Ereignisse für PostHog (Abschnitt 4.14)
 
 Bis auf die Daten für PostHog ist diese Speicherung für die Dienste, die du nutzen möchtest, unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
 
-Wenn du dich abmeldest, löscht die App die lokale Datenbank sowie deine Körpercheck-Fotos und Screenshot-Kopien auf diesem Gerät und setzt Einrichtung, Abo-Status, laufende Trainings und einen noch nicht übertragenen Import zurück. Noch nicht synchronisierte Änderungen gehen dabei verloren; die App warnt dich vorher. Einstellungen wie die App-Sprache bleiben erhalten. Wenn du die App löschst, entfernt dein Betriebssystem in der Regel alle Daten der App.
+Wenn du dich abmeldest, löscht die App die lokale Datenbank sowie deine Körpercheck-Fotos, Screenshot-Kopien und die Kopien der Fotos an deine Coaches auf diesem Gerät und setzt Einrichtung, Abo-Status, laufende Trainings und einen noch nicht übertragenen Import zurück. Noch nicht synchronisierte Änderungen gehen dabei verloren; die App warnt dich vorher. Einstellungen wie die App-Sprache bleiben erhalten. Wenn du die App löschst, entfernt dein Betriebssystem in der Regel alle Daten der App.
 
 Je nach Einstellungen deines Geräts können Dateien der App, auch Körpercheck-Fotos, in Backups deines Geräts enthalten sein (zum Beispiel bei iCloud oder Google). Für diese Backups sind Apple bzw. Google verantwortlich.
 
@@ -291,13 +330,14 @@ Je nach Einstellungen deines Geräts können Dateien der App, auch Körpercheck-
 
 Loqqa fragt nur dann nach einer Berechtigung, wenn du eine Funktion nutzt, die sie braucht:
 
-- **Kamera:** für Körpercheck-Fotos und für dein Profilfoto
-- **Fotos:** um Bilder für Support-Screenshots und für dein Profilfoto auszuwählen. Dafür nutzt die App die Bildauswahl deines Betriebssystems und erhält nur die Bilder, die du auswählst.
+- **Kamera:** für Körpercheck-Fotos, für dein Profilfoto und für Fotos an deine Coaches
+- **Fotos:** um Bilder für Support-Screenshots, für dein Profilfoto und für deine Coaches auszuwählen. Dafür nutzt die App die Bildauswahl deines Betriebssystems und erhält nur die Bilder, die du auswählst.
 - **Dateien:** um eine Datei mit deinen Trainings über die Dateiauswahl deines Betriebssystems auszuwählen (Abschnitt 4.7)
-- **Mikrofon:** um Übungen (Abschnitt 4.7), Fragen an den Coach (Abschnitt 4.8) und Nachrichten an den Support (Abschnitt 4.9) einzusprechen. Die App nimmt nur auf, während du die Spracheingabe nutzt.
+- **Mikrofon:** um Übungen (Abschnitt 4.7), Fragen an den Coach (Abschnitt 4.8), Nachrichten an deine Coaches (Abschnitt 4.15) und Nachrichten an den Support (Abschnitt 4.9) einzusprechen. Die App nimmt nur auf, während du die Spracheingabe nutzt.
 - **Spracherkennung (iPhone):** damit die Spracherkennung von Apple eingesprochene Übungen in Text umwandeln kann (Abschnitt 4.7)
+- **Mitteilungen:** damit deine Coaches dir auch schreiben können, wenn die App geschlossen ist (Abschnitt 4.15). Die App fragt danach, wenn du einen Coach erstellst.
 
-Loqqa fragt nicht nach Zugriff auf Standort, Kontakte oder Gesundheits-Apps wie Apple Health oder Health Connect und sendet keine Push-Mitteilungen. Berechtigungen kannst du jederzeit in den Einstellungen deines Geräts entziehen.
+Loqqa fragt nicht nach Zugriff auf Standort, Kontakte oder Gesundheits-Apps wie Apple Health oder Health Connect. Berechtigungen kannst du jederzeit in den Einstellungen deines Geräts entziehen.
 
 ## 7. Empfänger und Auftragsverarbeiter
 
@@ -305,11 +345,12 @@ Wir geben deine Daten nur weiter, wenn das für die genannten Zwecke nötig ist,
 
 - **Supabase, Inc.** (Datenbank, Anmeldung, Dateispeicher und Serverfunktionen): Server in Frankfurt am Main (Amazon Web Services)
 - **PowerSync** von Journey Mobile, Inc. (Synchronisation zwischen App und Datenbank; der Dienst hält dafür eine Kopie deiner synchronisierten Daten vor): Server in der EU
-- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irland (KI-Erstellung von Plänen, Erkennung importierter Trainingsdateien und eingesprochener Übungen, Auswertung der Körpercheck-Fotos, Antworten des Coachs, Umwandlung eingesprochener Fragen in Text und Übersetzung von Support-Nachrichten, Abschnitte 4.6 bis 4.9): Verarbeitung in den USA durch OpenAI OpCo, LLC
+- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irland (KI-Erstellung von Plänen, Erkennung importierter Trainingsdateien und eingesprochener Übungen, Auswertung der Körpercheck-Fotos, Antworten des Coachs, Nachrichten deiner eigenen Coaches, Umwandlung eingesprochener Fragen und Nachrichten in Text und Übersetzung von Support-Nachrichten, Abschnitte 4.6 bis 4.9 und 4.15): Verarbeitung in den USA durch OpenAI OpCo, LLC
 - **RevenueCat, Inc.** (Abo-Verwaltung, Abschnitt 4.12)
 - **PostHog, Inc.** (Produktanalyse und Fehlerberichte, Abschnitt 4.14)
+- **650 Industries, Inc. (Expo)**, USA (Versand der Mitteilungen deiner Coaches, Abschnitt 4.15)
 
-Apple und Google erhalten bei App-Downloads und Käufen Daten als eigenständig Verantwortliche (Abschnitt 4.11), ebenso bei der Anmeldung über ihr Konto (Abschnitt 4.2) und bei der Spracherkennung ihres Betriebssystems (Abschnitt 4.7).
+Apple und Google erhalten bei App-Downloads und Käufen Daten als eigenständig Verantwortliche (Abschnitt 4.11), ebenso bei der Anmeldung über ihr Konto (Abschnitt 4.2) bei der Spracherkennung ihres Betriebssystems (Abschnitt 4.7) und bei der Zustellung von Mitteilungen auf dein Gerät (Abschnitt 4.15).
 
 Loqqa wird von einer Person betrieben: Zugriff auf deine Daten hat nur Jan Timo Hünnebeck, soweit er ihn für Betrieb und Support braucht.
 
@@ -322,21 +363,23 @@ Dein Konto, deine Trainings und deine Fotos speichern wir in Rechenzentren in de
 Wir stützen diese Übermittlungen auf folgende Garantien:
 
 - **PostHog:** Angemessenheitsbeschluss der EU-Kommission für das EU-US Data Privacy Framework, unter dem PostHog zertifiziert ist (Art. 45 DSGVO)
-- **Supabase, PowerSync, OpenAI und RevenueCat:** Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Teil unserer Auftragsverarbeitungsverträge sind
-- **Körpercheck und Coach:** zusätzlich deine ausdrückliche Einwilligung (Art. 49 Abs. 1 lit. a DSGVO). In den USA können Behörden unter Umständen auf Daten zugreifen, ohne dass dir dagegen dieselben Rechtsbehelfe wie in der EU zustehen.
+- **Supabase, PowerSync, OpenAI, RevenueCat und Expo:** Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Teil unserer Auftragsverarbeitungsverträge sind
+- **Körpercheck, Coach und eigene Coaches:** zusätzlich deine ausdrückliche Einwilligung (Art. 49 Abs. 1 lit. a DSGVO). In den USA können Behörden unter Umständen auf Daten zugreifen, ohne dass dir dagegen dieselben Rechtsbehelfe wie in der EU zustehen.
 
 Eine Kopie der Standardvertragsklauseln kannst du bei uns anfordern.
 
 ## 9. Wie lange wir deine Daten speichern
 
-- **Konto, Profil, Pläne, Trainings, Gewichtseinträge, Körperchecks, Coach-Chats, Support-Anfragen und Zustimmungen:** solange dein Konto besteht. Einzelne Inhalte, zum Beispiel Pläne, Gewichtseinträge, Körperchecks oder Coach-Chats, kannst du vorher selbst löschen. Mit deinem Konto löschen wir sie vollständig (Abschnitt 10). Konten, die nicht mehr genutzt werden, löschen wir nicht automatisch; du kannst die Löschung jederzeit in der App oder per E-Mail verlangen.
+- **Konto, Profil, Pläne, Trainings, Gewichtseinträge, Körperchecks, Coach-Chats, eigene Coaches mit ihren Chats, Routinen und Fotos, Ernährungseinträge, Support-Anfragen und Zustimmungen:** solange dein Konto besteht. Einzelne Inhalte, zum Beispiel Pläne, Gewichtseinträge, Körperchecks oder Coach-Chats, kannst du vorher selbst löschen. Mit deinem Konto löschen wir sie vollständig (Abschnitt 10). Konten, die nicht mehr genutzt werden, löschen wir nicht automatisch; du kannst die Löschung jederzeit in der App oder per E-Mail verlangen.
 - **Antworten aus der Einrichtung ohne Konto:** nur auf deinem Gerät, bis du ein Konto erstellst oder die App löschst.
 - **Daten auf deinem Gerät:** bis du dich abmeldest oder die App löschst (Abschnitt 5).
 - **Server-Protokolle:** ein Tag bei Supabase; bei PowerSync, solange sie für Betrieb und Sicherheit nötig sind (Abschnitt 4.13).
 - **Begrenzung von Import, Planerstellung und Spracheingabe:** zwei Tage (Abschnitte 4.7 und 4.8).
 - **Aufnahmen eingesprochener Fragen:** speichern wir nicht; die App löscht sie nach der Umwandlung (Abschnitt 4.8).
 - **Protokolle des Coachs:** solange dein Konto besteht; die abgefragten Daten darin löschen wir mit dem jeweiligen Chat (Abschnitt 4.8).
-- **Bei OpenAI:** bis zu 30 Tage (Abschnitte 4.6 bis 4.9).
+- **Protokolle deiner eigenen Coaches:** solange dein Konto besteht; die abgefragten Daten darin löschen wir mit dem jeweiligen Coach (Abschnitt 4.15).
+- **Kennung für Mitteilungen (Push-Token):** bis du dich auf dem Gerät abmeldest, der Mitteilungsdienst sie als ungültig meldet oder du dein Konto löschst (Abschnitt 4.15).
+- **Bei OpenAI:** bis zu 30 Tage (Abschnitte 4.6 bis 4.9 und 4.15).
 - **Analysedaten bei PostHog:** ein Jahr (Abschnitt 4.14).
 - **Abo-Daten bei RevenueCat:** siehe Abschnitt 4.12.
 - **Backups:** Wir erstellen derzeit keine Backups unserer Datenbank und unseres Speichers. Ändert sich das, ergänzen wir hier, wie lange Backups aufbewahrt werden.
@@ -346,8 +389,8 @@ Eine Kopie der Standardvertragsklauseln kannst du bei uns anfordern.
 Du kannst dein Konto jederzeit in der App löschen: in den Einstellungen unter „Konto löschen“. Dabei passiert Folgendes:
 
 1. Hast du dich mit Apple angemeldet, bestätigst du das auf einem Apple-Gerät noch einmal bei Apple. Damit beenden wir die Verbindung zwischen deinem Apple Account und Loqqa: Unser Server tauscht die Bestätigung bei Apple gegen deine Anmeldeschlüssel und lässt sie sofort ungültig machen. Gespeichert wird dabei nichts.
-2. Die App löscht dein Profilfoto, deine Körpercheck-Fotos und deine Support-Screenshots aus unserem Speicher.
-3. Danach wird dein Konto gelöscht. Damit werden automatisch alle zugehörigen Daten in unserer Datenbank gelöscht: Profil, Pläne, Trainings, Gewichtseinträge, Körperchecks, Coach-Chats mit ihren Protokollen, Support-Anfragen mit allen Nachrichten und deine gespeicherten Zustimmungen. Die Kopie bei PowerSync wird dabei ebenfalls entfernt.
+2. Die App löscht dein Profilfoto, deine Körpercheck-Fotos, deine Support-Screenshots und die Fotos, die du deinen Coaches geschickt hast, aus unserem Speicher.
+3. Danach wird dein Konto gelöscht. Damit werden automatisch alle zugehörigen Daten in unserer Datenbank gelöscht: Profil, Pläne, Trainings, Gewichtseinträge, Körperchecks, Coach-Chats mit ihren Protokollen, eigene Coaches mit ihren Chats, Routinen und Protokollen, Ernährungseinträge, die Kennungen für Mitteilungen, Support-Anfragen mit allen Nachrichten und deine gespeicherten Zustimmungen. Die Kopie bei PowerSync wird dabei ebenfalls entfernt.
 4. Zum Schluss meldet die App dich auf diesem Gerät ab und löscht die dort gespeicherten Daten.
 
 **Ein laufendes Abo endet dadurch nicht.** Kündige es im App Store oder bei Google Play.
@@ -378,6 +421,7 @@ Eine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (A
 - **Körpermaße:** per E-Mail an support@useloqqa.com. Wir löschen dann dein Gewicht, deine Größe und deine Gewichtseinträge. Ohne diese Angaben kann die App dein Training nur eingeschränkt anpassen; du kannst stattdessen auch dein Konto löschen (Abschnitt 10).
 - **Körpercheck:** Lösche deine Checks in der App und mache keine neuen, oder schreib uns; dann löschen wir alle Körpercheck-Fotos und -Werte.
 - **Coach:** per E-Mail an support@useloqqa.com. Wir vermerken dann deinen Widerruf. Für den Coach übermitteln wir Daten an OpenAI nur, wenn du ihm eine Frage stellst; stelle nach dem Widerruf also keine Fragen mehr, denn eine neue Frage gilt als erneute Einwilligung. Deine bisherigen Chats kannst du in der App löschen, oder schreib uns; dann löschen wir sie.
+- **Eigene Coaches:** Lösche deine Coaches in der App; dann schreibt dir keiner mehr von sich aus, und wir übermitteln dafür keine Daten mehr an OpenAI. Schreib uns an support@useloqqa.com, wenn wir auch deine Ernährungseinträge und Tagesziele löschen sollen; wir vermerken dann deinen Widerruf. Einem Coach danach wieder zu schreiben gilt als erneute Einwilligung.
 
 ## 13. Beschwerde bei einer Aufsichtsbehörde
 
@@ -389,7 +433,7 @@ Für ein Konto brauchen wir dein Google-Konto oder deinen Apple Account. Ohne Ko
 
 ## 15. Keine automatisierten Entscheidungen
 
-Die App erstellt Pläne, Vorschläge, Auswertungen wie deine Sätze je Muskel, Körpercheck-Werte und die Antworten des Coachs automatisch; Pläne, die du dir erstellen lässt, die Körpercheck-Werte und die Antworten des Coachs stammen von einem KI-Modell von OpenAI (Abschnitte 4.6 bis 4.8). Das sind Informationen, Empfehlungen und Schätzungen für dein Training. Die Antworten des Coachs können falsch sein und sind keine medizinische Beratung. Entscheidungen, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher Weise erheblich beeinträchtigen (Art. 22 DSGVO), treffen wir nicht.
+Die App erstellt Pläne, Vorschläge, Auswertungen wie deine Sätze je Muskel, Körpercheck-Werte, die Antworten des Coachs und die Nachrichten deiner eigenen Coaches automatisch; Pläne, die du dir erstellen lässt, die Körpercheck-Werte, die Antworten des Coachs und die Nachrichten deiner eigenen Coaches stammen von einem KI-Modell von OpenAI (Abschnitte 4.6 bis 4.8 und 4.15). Das sind Informationen, Empfehlungen und Schätzungen für dein Training. Die Antworten des Coachs können falsch sein und sind keine medizinische Beratung. Entscheidungen, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher Weise erheblich beeinträchtigen (Art. 22 DSGVO), treffen wir nicht.
 
 ## 16. Kinder und Jugendliche
 

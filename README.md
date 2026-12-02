@@ -576,7 +576,8 @@ How it runs:
   (written by the functions; of a routine the app changes only `enabled`) sync to the app.
   `food_entries`, `dot_state` (what a coach is for, when it last wrote and checked in),
   `dot_runs` (one per message, which the limits count, with its tool calls and tokens) and
-  `push_tokens` stay on the server. Deleting a coach deletes its chat and routines; the food it
+  `push_tokens` stay on the server. Deleting a coach deletes its chat and routines, what its runs looked up and its photos in the
+  bucket (the app removes them, again at the next launch if the phone was offline); the food it
   logged stays with the account.
 - **Testing:** `npm run functions:test` covers the schedule, the tools on a session and the chat
   loop with OpenAI faked (`_shared/dots/dots.test.ts`). There is no eval against the real

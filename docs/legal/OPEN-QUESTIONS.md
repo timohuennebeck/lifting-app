@@ -25,15 +25,20 @@ drops the separate consent screens: creating the account covers body measurement
 check, without re-acceptance.
 German is the binding version; `en`, `pt-PT`, `pt-BR`, `ko`, `es` and `fr` are translations.
 
-**Not written yet: the coaches of the Coach tab** (README, "Dots"). Before they are released,
-the privacy policy needs a new version, with re-acceptance to be decided, that covers: food
-entries and daily targets (what the user says, types or photographs, estimated by OpenAI and
-saved with the account); meal photos (the private `dot-photos` bucket, sent to OpenAI); that
-routines and check-ins send the user's data to OpenAI without a question being asked (DS §4.3
-says "only when you ask the coach a question", which is no longer true); push notifications
-(the Expo push token, Expo's push service, Apple's and Google's, the message text in the
-notification); the limits of 60 and 1000 messages; and what deleting a coach deletes and keeps.
-The terms should name the coaches next to Kai.
+**Drafted, not published: the coaches of the Coach tab** (README, "Dots"). The German privacy
+policy in `docs/legal/de/datenschutz.md` is a draft of version 1.7: a new section 4.15 "Eigene
+Coaches" and the matching changes to the summary and sections 3, 4.4, 4.14, 5 to 10, 12 and 15.
+Still open before it is published:
+
+- The six translations still hold version 1.6; translate them once the German wording is agreed.
+- Re-acceptance: the coaches send data to OpenAI without a question being asked (routines,
+  check-ins) and add food data and push notifications, so `--reaccept` is the safe choice.
+- A lawyer should confirm treating food entries as health data (4.4) and consent as the basis for
+  what a coach sends by itself.
+- Expo (650 Industries, Inc.) is named as a processor with standard contractual clauses (7, 8):
+  conclude its data processing agreement first, or change the guarantee named there.
+- The terms don't name the coaches yet (next to Kai), nor that their values are estimates.
+- Set "Stand" to the day of publishing.
 
 The texts are not legal advice. A lawyer should review them, above all the health data, body
 photos and AI parts.

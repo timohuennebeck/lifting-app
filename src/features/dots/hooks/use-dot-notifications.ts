@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { registerPushToken } from '@/shared/data/push-token';
 import { useUserId } from '@/shared/stores/session-store';
 
+import { purgeDotPhotos } from '../data/dot-photos';
 import { useDotSeenStore } from '../stores/seen-store';
 
 /** The only place a notification may lead: a dot's chat. */
@@ -36,7 +37,10 @@ Notifications.setNotificationHandler({
 export function useDotNotifications() {
   const userId = useUserId();
   useEffect(() => {
-    if (userId) void registerPushToken();
+    if (!userId) return;
+    void registerPushToken();
+    // Photos of dots deleted while offline leave the bucket now.
+    void purgeDotPhotos();
   }, [userId]);
 
   const response = Notifications.useLastNotificationResponse();
