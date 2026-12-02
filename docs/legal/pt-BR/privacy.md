@@ -332,13 +332,14 @@ Dependendo das configurações do seu dispositivo, arquivos do app, inclusive fo
 
 O Loqqa só pede uma permissão quando você usa uma função que precisa dela:
 
-- **Câmera:** para as fotos do check corporal e para a sua foto de perfil
-- **Fotos:** para selecionar imagens para capturas de tela do suporte e para a sua foto de perfil. Para isso, o app usa o seletor de imagens do seu sistema operacional e recebe apenas as imagens que você seleciona.
+- **Câmera:** para as fotos do check corporal, para a sua foto de perfil e para fotos para os seus coaches
+- **Fotos:** para selecionar imagens para capturas de tela do suporte, para a sua foto de perfil e para os seus coaches. Para isso, o app usa o seletor de imagens do seu sistema operacional e recebe apenas as imagens que você seleciona.
 - **Arquivos:** para selecionar um arquivo com seus treinos pelo seletor de arquivos do seu sistema operacional (seção 4.7)
-- **Microfone:** para falar exercícios (seção 4.7), perguntas ao coach (seção 4.8) e mensagens ao suporte (seção 4.9). O app só grava enquanto você usa a entrada por voz.
+- **Microfone:** para falar exercícios (seção 4.7), perguntas ao coach (seção 4.8), mensagens aos seus coaches (seção 4.15) e mensagens ao suporte (seção 4.9). O app só grava enquanto você usa a entrada por voz.
 - **Reconhecimento de fala (iPhone):** para que o reconhecimento de fala da Apple possa transformar exercícios falados em texto (seção 4.7)
+- **Notificações:** para que seus coaches também possam escrever para você quando o app está fechado (seção 4.15). O app pede essa permissão quando você cria um coach.
 
-O Loqqa não pede acesso à localização, aos contatos nem a apps de saúde como Apple Saúde ou Health Connect, e não envia notificações push. Você pode retirar permissões a qualquer momento nos ajustes do seu dispositivo.
+O Loqqa não pede acesso à localização, aos contatos nem a apps de saúde como Apple Saúde ou Health Connect. Você pode retirar permissões a qualquer momento nos ajustes do seu dispositivo.
 
 ## 7. Destinatários e operadores
 
@@ -346,11 +347,12 @@ Só compartilhamos seus dados quando isso for necessário para as finalidades me
 
 - **Supabase, Inc.** (banco de dados, login, armazenamento de arquivos, e funções de servidor): servidores em Frankfurt am Main (Amazon Web Services)
 - **PowerSync**, da Journey Mobile, Inc. (sincronização entre o app e o banco de dados; para isso, o serviço mantém uma cópia dos seus dados sincronizados): servidores na UE
-- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irlanda (criação de planos por IA, reconhecimento de arquivos de treino importados e de exercícios falados, avaliação das fotos do check corporal, respostas do coach, conversão de perguntas faladas em texto e tradução das mensagens de suporte, seções 4.6 a 4.9): tratamento nos EUA pela OpenAI OpCo, LLC
+- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irlanda (criação de planos por IA, reconhecimento de arquivos de treino importados e de exercícios falados, avaliação das fotos do check corporal, respostas do coach, mensagens dos seus próprios coaches, conversão de perguntas e mensagens faladas em texto e tradução das mensagens de suporte, seções 4.6 a 4.9 e 4.15): tratamento nos EUA pela OpenAI OpCo, LLC
 - **RevenueCat, Inc.** (gestão de assinaturas, seção 4.12)
 - **PostHog, Inc.** (análise de produto e relatórios de erro, seção 4.14)
+- **650 Industries, Inc. (Expo)**, EUA (envio das notificações dos seus coaches, seção 4.15)
 
-A Apple e o Google recebem dados como controladores independentes em downloads do app e em compras (seção 4.11), e também no login com a conta deles (seção 4.2) e no reconhecimento de fala do sistema operacional deles (seção 4.7).
+A Apple e o Google recebem dados como controladores independentes em downloads do app e em compras (seção 4.11), e também no login com a conta deles (seção 4.2), no reconhecimento de fala do sistema operacional deles (seção 4.7) e na entrega de notificações ao seu dispositivo (seção 4.15).
 
 O Loqqa é operado por uma única pessoa: só Jan Timo Hünnebeck tem acesso aos seus dados, na medida em que precisar dele para o funcionamento e o suporte.
 
@@ -363,21 +365,23 @@ Armazenamos sua conta, seus treinos e suas fotos em data centers na UE (Supabase
 Fundamentamos essas transferências nas seguintes garantias:
 
 - **PostHog:** decisão de adequação da Comissão Europeia para o EU-US Data Privacy Framework, no âmbito do qual o PostHog é certificado (art. 45 do RGPD)
-- **Supabase, PowerSync, OpenAI e RevenueCat:** cláusulas contratuais-padrão da Comissão Europeia (art. 46(2)(c) do RGPD), que fazem parte dos nossos contratos de tratamento de dados com operadores
-- **Check corporal e coach:** adicionalmente, o seu consentimento expresso (art. 49(1)(a) do RGPD). Nos EUA, autoridades podem, em determinadas circunstâncias, acessar dados sem que você disponha contra isso dos mesmos recursos jurídicos que na UE.
+- **Supabase, PowerSync, OpenAI, RevenueCat e Expo:** cláusulas contratuais-padrão da Comissão Europeia (art. 46(2)(c) do RGPD), que fazem parte dos nossos contratos de tratamento de dados com operadores
+- **Check corporal, coach e coaches próprios:** adicionalmente, o seu consentimento expresso (art. 49(1)(a) do RGPD). Nos EUA, autoridades podem, em determinadas circunstâncias, acessar dados sem que você disponha contra isso dos mesmos recursos jurídicos que na UE.
 
 Você pode nos solicitar uma cópia das cláusulas contratuais-padrão.
 
 ## 9. Por quanto tempo armazenamos seus dados
 
-- **Conta, perfil, planos, treinos, registros de peso, checks corporais, chats com o coach, solicitações de suporte e aceites:** enquanto sua conta existir. Conteúdos individuais, por exemplo planos, registros de peso, checks corporais ou chats com o coach, você mesmo pode excluir antes disso. Com a sua conta, nós os excluímos por completo (seção 10). Não excluímos automaticamente contas que não são mais usadas; você pode solicitar a exclusão a qualquer momento no app ou por e-mail.
+- **Conta, perfil, planos, treinos, registros de peso, checks corporais, chats com o coach, coaches próprios com os respectivos chats, rotinas e fotos, registros de alimentação, solicitações de suporte e aceites:** enquanto sua conta existir. Conteúdos individuais, por exemplo planos, registros de peso, checks corporais ou chats com o coach, você mesmo pode excluir antes disso. Com a sua conta, nós os excluímos por completo (seção 10). Não excluímos automaticamente contas que não são mais usadas; você pode solicitar a exclusão a qualquer momento no app ou por e-mail.
 - **Respostas da configuração inicial sem conta:** apenas no seu dispositivo, até você criar uma conta ou excluir o app.
 - **Dados no seu dispositivo:** até você sair da conta ou excluir o app (seção 5).
 - **Registros do servidor:** um dia na Supabase; na PowerSync, enquanto forem necessários para o funcionamento e a segurança (seção 4.13).
 - **Limitação da importação, da criação de plano e da entrada por voz:** dois dias (seções 4.7 e 4.8).
 - **Gravações de perguntas faladas:** não as salvamos; o app as exclui após a conversão (seção 4.8).
 - **Registros do coach:** enquanto sua conta existir; os dados consultados neles são excluídos junto com o respectivo chat (seção 4.8).
-- **Na OpenAI:** até 30 dias (seções 4.6 a 4.9).
+- **Registros dos seus próprios coaches:** enquanto sua conta existir; os dados consultados neles são excluídos junto com o respectivo coach (seção 4.15).
+- **Identificador para notificações (token de push):** até você sair da conta no dispositivo, o serviço de notificações informar que ele é inválido ou você excluir sua conta (seção 4.15).
+- **Na OpenAI:** até 30 dias (seções 4.6 a 4.9 e 4.15).
 - **Dados de análise no PostHog:** um ano (seção 4.14).
 - **Dados de assinatura na RevenueCat:** ver seção 4.12.
 - **Backups:** atualmente, não fazemos backups do nosso banco de dados nem do nosso armazenamento. Se isso mudar, informaremos aqui por quanto tempo os backups são guardados.
@@ -387,7 +391,7 @@ Você pode nos solicitar uma cópia das cláusulas contratuais-padrão.
 Você pode excluir sua conta a qualquer momento no app: nas configurações, em “Excluir conta”. Nesse caso, acontece o seguinte:
 
 1. Se você entrou com a Apple, você confirma isso mais uma vez junto à Apple em um dispositivo Apple. Com isso, encerramos a conexão entre a sua Conta Apple e o Loqqa: nosso servidor troca a confirmação junto à Apple pelas suas chaves de login e faz com que sejam invalidadas imediatamente. Nada é salvo nesse processo.
-2. O app exclui do nosso armazenamento sua foto de perfil, as fotos do seu check corporal e suas capturas de tela do suporte.
+2. O app exclui do nosso armazenamento sua foto de perfil, as fotos do seu check corporal, suas capturas de tela do suporte e as fotos que você enviou aos seus coaches.
 3. Em seguida, sua conta é excluída. Com isso, todos os dados correspondentes no nosso banco de dados são excluídos automaticamente: perfil, planos, treinos, registros de peso, checks corporais, chats com o coach e os registros correspondentes, solicitações de suporte com todas as mensagens e seus aceites salvos. A cópia na PowerSync também é removida nesse processo.
 4. Por fim, o app faz seu logout neste dispositivo e exclui os dados salvos nele.
 
