@@ -7,6 +7,7 @@
   "form": {
     "name": "Name",
     "namePlaceholder": "Name, z. B. Motivation",
+    "rename": "Namen ändern",
     "shapes": {
       "squircle": "Form: Quadrat",
       "flower": "Form: Blume"
@@ -40,7 +41,7 @@
   "actions": {
     "hint": "Der Standard-Dot öffnet sich über die Aktionstaste.",
     "makeDefault": "Als Standard festlegen",
-    "removeDefault": "Nicht mehr Standard",
+    "removeDefault": "Als Standard entfernen",
     "edit": "Bearbeiten",
     "delete": "Löschen"
   },

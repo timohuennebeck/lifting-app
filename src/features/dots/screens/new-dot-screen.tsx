@@ -65,7 +65,6 @@ export function NewDotScreen() {
         onChangeLook={setLook}
         dotSize={128}
         hint={t('new.hint')}
-        autoFocus
       />
     </Screen>
   );

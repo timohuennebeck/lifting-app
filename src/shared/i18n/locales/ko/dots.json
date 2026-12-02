@@ -7,6 +7,7 @@
   "form": {
     "name": "이름",
     "namePlaceholder": "이름 (예: 동기 부여)",
+    "rename": "이름 변경",
     "shapes": {
       "squircle": "모양: 사각형",
       "flower": "모양: 꽃"

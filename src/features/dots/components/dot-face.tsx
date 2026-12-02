@@ -17,6 +17,9 @@ const PETALS = [
   [25.3, 42, 20],
   [50, 52, 28],
 ] as const;
+/** The ring round a picked dot, in points: how far it stands off the body and how thick it is. */
+const RING_GAP = 4;
+const RING_WIDTH = 2;
 /** The eyes' centres on the grid; each is 10 wide and 20 tall. */
 const EYES = [37, 63] as const;
 const CYCLE = '5s';
@@ -40,18 +43,44 @@ const glanceOf = (size: number) =>
     return { '0%': rest, '45%': rest, '52%': away, '80%': away, '87%': rest, '100%': rest };
   });
 
+interface BodyProps {
+  shape: DotLook['shape'];
+  fill: string;
+  /** How far the body is let out all round, in grid units. */
+  grow?: number;
+}
+
+/** A dot's body on the grid, let out evenly so a larger one keeps the same outline. */
+function Body({ shape, fill, grow = 0 }: BodyProps) {
+  if (shape === 'flower') {
+    return PETALS.map(([cx, cy, r]) => (
+      <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r + grow} fill={fill} />
+    ));
+  }
+  return (
+    <Path d={SQUIRCLE} fill={fill} stroke={fill} strokeWidth={grow * 2} strokeLinejoin="round" />
+  );
+}
+
 export interface DotFaceProps extends DotLook {
   size: number;
   /** false: the eyes rest (rows of a list, the shapes to pick from). */
   animated?: boolean;
+  /** A ring in the dot's colour that follows its outline, outside its size (the picked shape). */
+  ringed?: boolean;
 }
 
 /**
  * A dot's face: its body in its colour with two dark eyes that blink and glance away every few
  * seconds (design "Kai").
  */
-export function DotFace({ shape, color, size, animated = true }: DotFaceProps) {
+export function DotFace({ shape, color, size, animated = true, ringed }: DotFaceProps) {
   const fill = DOT_COLORS[color];
+  // The ring is the body let out twice, in its colour and then less far in the background's,
+  // under the body itself. It needs room outside the face, so the drawing is that much larger.
+  const unit = 100 / size;
+  const room = ringed ? RING_GAP + RING_WIDTH : 0;
+  const box = 100 + room * unit * 2;
   const loop = {
     animationDuration: CYCLE,
     animationIterationCount: 'infinite',
@@ -63,14 +92,15 @@ export function DotFace({ shape, color, size, animated = true }: DotFaceProps) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Svg width={size} height={size} viewBox="0 0 100 100">
-        {shape === 'flower' ? (
-          PETALS.map(([cx, cy, r]) => (
-            <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={fill} />
-          ))
-        ) : (
-          <Path d={SQUIRCLE} fill={fill} />
-        )}
+      <Svg
+        style={{ position: 'absolute', left: -room, top: -room }}
+        width={size + room * 2}
+        height={size + room * 2}
+        viewBox={`${-room * unit} ${-room * unit} ${box} ${box}`}
+      >
+        {ringed ? <Body shape={shape} fill={fill} grow={room * unit} /> : null}
+        {ringed ? <Body shape={shape} fill={colors.bg} grow={RING_GAP * unit} /> : null}
+        <Body shape={shape} fill={fill} />
       </Svg>
       <Animated.View
         pointerEvents="none"

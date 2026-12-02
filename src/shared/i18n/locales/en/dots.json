@@ -7,6 +7,7 @@
   "form": {
     "name": "Name",
     "namePlaceholder": "Name, e.g. Motivation",
+    "rename": "Change name",
     "shapes": {
       "squircle": "Shape: square",
       "flower": "Shape: flower"
