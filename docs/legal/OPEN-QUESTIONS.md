@@ -26,11 +26,14 @@ check, without re-acceptance.
 German is the binding version; `en`, `pt-PT`, `pt-BR`, `ko`, `es` and `fr` are translations.
 
 **Drafted, not published: the coaches of the Coach tab** (README, "Dots"). The German privacy
-policy in `docs/legal/de/datenschutz.md` is a draft of version 1.7: a new section 4.15 "Eigene
+policy in `docs/legal/de/datenschutz.md` and its six translations are a draft of version 1.7: a new section 4.15 "Eigene
 Coaches" and the matching changes to the summary and sections 3, 4.4, 4.14, 5 to 10, 12 and 15.
 Still open before it is published:
 
-- The six translations still hold version 1.6; translate them once the German wording is agreed.
+- The six translations follow the German draft (same structure, section by section). They were
+  made from the German diff and not read by a native speaker. Worth a look: the word for a
+  coach's check-in ("Nachfrage": check-in, mensaje/mensagem de seguimiento, pergunta de
+  acompanhamento, relance, 안부 확인) and for the food entries.
 - Re-acceptance: the coaches send data to OpenAI without a question being asked (routines,
   check-ins) and add food data and push notifications, so `--reaccept` is the safe choice.
 - A lawyer should confirm treating food entries as health data (4.4) and consent as the basis for
