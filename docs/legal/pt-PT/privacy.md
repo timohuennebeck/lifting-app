@@ -276,19 +276,55 @@ Não são enviados ao PostHog o teu nome, o teu endereço de e-mail, o peso, a a
 
 Fundamento jurídico: art. 6.º, n.º 1, alínea f), do RGPD; o nosso interesse legítimo é melhorar o Loqqa e corrigir erros. Podes opor-te a isso a qualquer momento (secção 11), por exemplo por e-mail para support@useloqqa.com; nesse caso, eliminamos os dados de análise relativos à tua conta.
 
+### 4.15 Coaches próprios
+
+Com o Loqqa Pro, podes criar os teus próprios coaches no separador “Coach”. Dás a um coach um nome, uma forma e uma cor. Ele deduz do seu nome em que te deve ajudar; se isso não for claro, pergunta-te. Cada coach tem um chat contínuo. Pode registar o que comes e bebes e estimar a energia e os valores nutricionais correspondentes, definir contigo objetivos diários, escrever-te a horas combinadas (rotinas), enviar-te uma mensagem de seguimento se não deres notícias durante mais tempo, e responder a perguntas sobre o teu treino. Os valores são estimativas de um modelo de IA e não constituem aconselhamento nutricional nem um diagnóstico. Os teus coaches são uma IA, não pessoas. São facultativos e só estão disponíveis a partir dos 16 anos. Para os utilizares, precisas de ligação à internet.
+
+**Mensagens por um modelo de IA da OpenAI:** quando escreves a um coach, a app transmite ao nosso servidor a tua mensagem, até quatro fotos, o idioma da tua app e o fuso horário do teu dispositivo. Este reencaminha-os para um modelo de IA da OpenAI, juntamente com aquilo de que o coach precisa para a sua resposta:
+
+- o nome do coach e para que serve
+- o teu nome próprio, o teu sexo, a tua idade em anos (não a tua data de nascimento), a tua altura e o teu último peso corporal com a data
+- o teu objetivo de treino, a tua experiência, o nome do teu plano ativo com o número de treinos por semana, bem como os nomes e os dias dos teus treinos dos últimos 14 dias
+- os teus objetivos diários e o que está registado para hoje
+- as rotinas do coach
+- as últimas doze mensagens do vosso chat; as fotos anteriores não voltam a ser enviadas com elas
+
+Se o modelo consultar mais dados, o nosso servidor transmite-os: os registos de outro dia ou, no caso de perguntas sobre o teu treino, as mesmas análises que no caso do Kai (secção 4.8). Não transmitimos o teu endereço de e-mail nem o ID da tua conta. Ao tratamento pela OpenAI aplica-se o mesmo que no caso do Kai (EUA, sem utilização para treino de modelos, conservação até 30 dias para detetar abusos). Antes de um coach te responder, o nosso servidor verifica a tua idade e pergunta à RevenueCat se a tua conta tem Loqqa Pro (secção 4.12); antes de um coach escrever por sua iniciativa, o servidor volta a verificar o Loqqa Pro.
+
+**Fotos:** a app reduz as fotos que envias a um coach e carrega-as para o nosso armazenamento em Frankfurt am Main; só tu podes aceder a elas. O nosso servidor transmite-as à OpenAI para a resposta. Por favor, ao fazê-lo, não fotografes outras pessoas.
+
+**Os coaches escrevem por sua iniciativa:**
+
+- **Rotinas:** se pedires a um coach no chat que te escreva regularmente, por exemplo “Envia-me o meu resumo de calorias todos os dias às 20 h”, ele cria uma rotina. Vês essa rotina no chat e em “Rotinas”, onde a podes desativar e voltar a ativar. É no chat que a mandas alterar e eliminar.
+- **Mensagens de seguimento:** se não escreveres a um coach durante um dia, ele envia-te por sua iniciativa uma mensagem de seguimento: no máximo uma vez por dia por coach e duas vezes por dia no total, apenas entre as 8:00 e as 21:30 da tua hora local, não no primeiro dia de um coach nem durante um treino em curso. Depois de duas mensagens de seguimento sem resposta, espera até voltares a escrever-lhe. Podes desativar as mensagens de seguimento de um coach eliminando-o.
+
+Para isso, o nosso servidor verifica de cinco em cinco minutos se chegou a hora de uma rotina ou de uma mensagem de seguimento, e transmite então os dados acima referidos à OpenAI, mesmo quando a app está fechada. Guardamos a mensagem no vosso chat.
+
+**Notificações:** quando crias um coach, a app pergunta se ele te pode enviar notificações. Se o permitires, guardamos um identificador do teu dispositivo para notificações (token push) e o teu sistema operativo. Quando um coach escreve por sua iniciativa, o nosso servidor envia o nome dele, o início da sua mensagem e este identificador ao serviço de notificações Expo (650 Industries, Inc., EUA), que entrega a notificação no teu dispositivo através da Apple ou da Google. Consoante as definições do teu dispositivo, a notificação pode ser lida no ecrã de bloqueio, com o que o coach escreve sobre a tua alimentação ou o teu treino. A app elimina o identificador junto de nós quando terminas sessão; para isso, o teu dispositivo tem de estar online. Podes retirar a permissão a qualquer momento nas definições do teu dispositivo; nesse caso, só vês as mensagens na app.
+
+**Mensagens por voz:** também podes dizer a tua mensagem. Funciona como nas perguntas ao Kai (secção 4.8), com o mesmo limite. Não guardamos a tua gravação.
+
+**O que guardamos:** os teus coaches (nome, forma, cor), os vossos chats com as tuas mensagens e fotos, as mensagens do coach e o que a app mostra por baixo delas, os teus registos alimentares (dia, hora, designação, quantidade e os valores estimados de energia, proteína, hidratos de carbono e gordura), os teus objetivos diários e as rotinas. Para cada coach, guardamos ainda para que serve, o teu fuso horário, quando lhe escreveste pela última vez e quando ele te enviou pela última vez uma mensagem de seguimento. A app sincroniza os teus coaches, os vossos chats e as rotinas com os teus dispositivos (secção 5); os registos alimentares ficam no nosso servidor. Para cada mensagem, guardamos um registo que a app não mostra: data e hora, tipo (a tua mensagem, primeira mensagem do coach, rotina ou mensagem de seguimento), estado, o modelo utilizado, o número de tokens e a duração, bem como as consultas do modelo com os dados consultados.
+
+**Limitação das mensagens:** para que os coaches não sejam utilizados de forma abusiva e para evitar custos desnecessários, podes enviar-lhes, no máximo, 60 mensagens em 24 horas e 1000 mensagens em 30 dias. Para isso, o nosso servidor conta os registos. O que um coach escreve por sua iniciativa não conta.
+
+**Eliminar:** um coach elimina registos alimentares individuais se lho pedires no chat. Se eliminares um coach, eliminamos o seu chat, as suas rotinas, os dados sobre ele, os dados consultados nos seus registos e as fotos que lhe enviaste; se o teu dispositivo estiver offline nesse momento, a app elimina as fotos assim que a voltares a abrir com ligação à internet. Os teus registos alimentares e objetivos diários mantêm-se, porque os teus outros coaches continuam a utilizá-los. Dos registos, mantêm-se a data e hora, o tipo, o estado, o modelo, os tokens e a duração, para que a limitação continue a aplicar-se e possamos acompanhar os custos. Com a tua conta, eliminamos tudo (secção 10).
+
+Fundamento jurídico: o teu consentimento explícito (secção 4.4), também para a transmissão à OpenAI, nos EUA (art. 49.º, n.º 1, alínea a), do RGPD, em complemento das garantias referidas na secção 8). Para as notificações, o teu consentimento através do pedido de permissão do teu dispositivo (art. 6.º, n.º 1, alínea a), do RGPD, § 25, n.º 1, da TDDDG). Para a conversão de uma mensagem dita em texto, art. 6.º, n.º 1, alínea b), do RGPD, porque és tu que a inicias. Para a limitação das mensagens e os dados sobre data e hora, tipo, estado, modelo, tokens e duração, o nosso interesse legítimo em evitar abusos e controlar os custos (art. 6.º, n.º 1, alínea f), do RGPD).
+
 ## 5. Armazenamento no teu dispositivo
 
 Para que o Loqqa funcione também offline, a app guarda dados no teu dispositivo:
 
-- uma base de dados local com o teu perfil, os teus planos e treinos, os teus registos de peso, os valores dos teus checks corporais, os teus chats do coach, os teus pedidos de suporte e as tuas aceitações
-- as fotos do check corporal que tiraste neste dispositivo e cópias das tuas capturas de ecrã do suporte
+- uma base de dados local com o teu perfil, os teus planos e treinos, os teus registos de peso, os valores dos teus checks corporais, os teus chats do coach, os teus próprios coaches com os respetivos chats e rotinas, os teus pedidos de suporte e as tuas aceitações
+- as fotos do check corporal que tiraste neste dispositivo, cópias das tuas capturas de ecrã do suporte e cópias das fotos que enviaste deste dispositivo aos teus coaches
 - a tua sessão, as tuas respostas da configuração inicial, um histórico de treinos importado na configuração inicial, até estar na tua conta, o estado da tua subscrição, definições como o idioma da app, bem como listas dos ficheiros que ainda têm de ser carregados
 - o catálogo de exercícios
 - o identificador e os eventos ainda não enviados para o PostHog (secção 4.14)
 
 À exceção dos dados para o PostHog, este armazenamento é estritamente necessário para os serviços que pretendes utilizar (§ 25, n.º 2, ponto 2, da TDDDG).
 
-Quando terminas sessão, a app elimina a base de dados local, bem como as fotos do teu check corporal e as cópias das capturas de ecrã neste dispositivo, e repõe a configuração inicial, o estado da subscrição, os treinos em curso e uma importação ainda não transferida. As alterações ainda não sincronizadas perdem-se; a app avisa-te antes disso. As definições, como o idioma da app, mantêm-se. Quando eliminas a app, o teu sistema operativo remove, regra geral, todos os dados da app.
+Quando terminas sessão, a app elimina a base de dados local, bem como as fotos do teu check corporal, as cópias das capturas de ecrã e as cópias das fotos enviadas aos teus coaches neste dispositivo, e repõe a configuração inicial, o estado da subscrição, os treinos em curso e uma importação ainda não transferida. As alterações ainda não sincronizadas perdem-se; a app avisa-te antes disso. As definições, como o idioma da app, mantêm-se. Quando eliminas a app, o teu sistema operativo remove, regra geral, todos os dados da app.
 
 Consoante as definições do teu dispositivo, os ficheiros da app, incluindo as fotos do check corporal, podem estar contidos em cópias de segurança do teu dispositivo (por exemplo, no iCloud ou na Google). Por essas cópias de segurança são responsáveis a Apple ou a Google, respetivamente.
 
@@ -296,13 +332,14 @@ Consoante as definições do teu dispositivo, os ficheiros da app, incluindo as 
 
 O Loqqa só pede uma permissão quando utilizas uma função que dela precisa:
 
-- **Câmara:** para as fotos do check corporal e para a tua foto de perfil
-- **Fotos:** para escolheres imagens para capturas de ecrã do suporte e para a tua foto de perfil. Para isso, a app utiliza o seletor de imagens do teu sistema operativo e só recebe as imagens que escolheres.
+- **Câmara:** para as fotos do check corporal, para a tua foto de perfil e para fotos destinadas aos teus coaches
+- **Fotos:** para escolheres imagens para capturas de ecrã do suporte, para a tua foto de perfil e para os teus coaches. Para isso, a app utiliza o seletor de imagens do teu sistema operativo e só recebe as imagens que escolheres.
 - **Ficheiros:** para escolheres um ficheiro com os teus treinos através do seletor de ficheiros do teu sistema operativo (secção 4.7)
-- **Microfone:** para dizeres exercícios (secção 4.7), perguntas ao coach (secção 4.8) e mensagens ao suporte (secção 4.9). A app só grava enquanto utilizas a introdução por voz.
+- **Microfone:** para dizeres exercícios (secção 4.7), perguntas ao coach (secção 4.8), mensagens aos teus coaches (secção 4.15) e mensagens ao suporte (secção 4.9). A app só grava enquanto utilizas a introdução por voz.
 - **Reconhecimento de voz (iPhone):** para que o reconhecimento de voz da Apple possa transformar exercícios ditos em texto (secção 4.7)
+- **Notificações:** para que os teus coaches te possam escrever também quando a app está fechada (secção 4.15). A app pede esta permissão quando crias um coach.
 
-O Loqqa não pede acesso à localização, aos contactos nem a apps de saúde como o Apple Health ou o Health Connect, e não envia notificações push. Podes retirar as permissões a qualquer momento nas definições do teu dispositivo.
+O Loqqa não pede acesso à localização, aos contactos nem a apps de saúde como o Apple Health ou o Health Connect. Podes retirar as permissões a qualquer momento nas definições do teu dispositivo.
 
 ## 7. Destinatários e subcontratantes
 
@@ -310,11 +347,12 @@ Só transmitimos os teus dados se tal for necessário para os fins indicados, se
 
 - **Supabase, Inc.** (base de dados, início de sessão, armazenamento de ficheiros, e funções de servidor): servidores em Frankfurt am Main (Amazon Web Services)
 - **PowerSync**, da Journey Mobile, Inc. (sincronização entre a app e a base de dados; para isso, o serviço mantém uma cópia dos teus dados sincronizados): servidores na UE
-- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irlanda (criação de planos por IA, reconhecimento de ficheiros de treinos importados e de exercícios ditos, avaliação das fotos do check corporal, respostas do coach, conversão de perguntas ditas em texto e tradução das mensagens de suporte, secções 4.6 a 4.9): tratamento nos EUA pela OpenAI OpCo, LLC
+- **OpenAI Ireland Ltd.**, 117–126 Sheriff Street Upper, Dublin 1, Irlanda (criação de planos por IA, reconhecimento de ficheiros de treinos importados e de exercícios ditos, avaliação das fotos do check corporal, respostas do coach, mensagens dos teus próprios coaches, conversão de perguntas e mensagens ditas em texto e tradução das mensagens de suporte, secções 4.6 a 4.9 e 4.15): tratamento nos EUA pela OpenAI OpCo, LLC
 - **RevenueCat, Inc.** (gestão de subscrições, secção 4.12)
 - **PostHog, Inc.** (análise do produto e relatórios de erros, secção 4.14)
+- **650 Industries, Inc. (Expo)**, EUA (envio das notificações dos teus coaches, secção 4.15)
 
-A Apple e a Google recebem dados, na qualidade de responsáveis autónomos pelo tratamento, quando descarregas a app e fazes compras (secção 4.11), bem como quando inicias sessão através da conta delas (secção 4.2) e no reconhecimento de voz do respetivo sistema operativo (secção 4.7).
+A Apple e a Google recebem dados, na qualidade de responsáveis autónomos pelo tratamento, quando descarregas a app e fazes compras (secção 4.11), bem como quando inicias sessão através da conta delas (secção 4.2), no reconhecimento de voz do respetivo sistema operativo (secção 4.7) e na entrega de notificações no teu dispositivo (secção 4.15).
 
 O Loqqa é gerido por uma única pessoa: só Jan Timo Hünnebeck tem acesso aos teus dados, na medida em que precise dele para o funcionamento e o suporte.
 
@@ -327,21 +365,23 @@ Guardamos a tua conta, os teus treinos e as tuas fotos em centros de dados na UE
 Baseamos estas transferências nas seguintes garantias:
 
 - **PostHog:** decisão de adequação da Comissão Europeia relativa ao EU-US Data Privacy Framework, ao abrigo do qual o PostHog está certificado (art. 45.º do RGPD)
-- **Supabase, PowerSync, OpenAI e RevenueCat:** cláusulas contratuais-tipo da Comissão Europeia (art. 46.º, n.º 2, alínea c), do RGPD), que fazem parte dos nossos contratos de subcontratação
-- **Check corporal e coach:** adicionalmente, o teu consentimento explícito (art. 49.º, n.º 1, alínea a), do RGPD). Nos EUA, as autoridades podem, em determinadas circunstâncias, aceder aos dados sem que disponhas contra isso das mesmas vias de recurso que na UE.
+- **Supabase, PowerSync, OpenAI, RevenueCat e Expo:** cláusulas contratuais-tipo da Comissão Europeia (art. 46.º, n.º 2, alínea c), do RGPD), que fazem parte dos nossos contratos de subcontratação
+- **Check corporal, coach e coaches próprios:** adicionalmente, o teu consentimento explícito (art. 49.º, n.º 1, alínea a), do RGPD). Nos EUA, as autoridades podem, em determinadas circunstâncias, aceder aos dados sem que disponhas contra isso das mesmas vias de recurso que na UE.
 
 Podes pedir-nos uma cópia das cláusulas contratuais-tipo.
 
 ## 9. Durante quanto tempo guardamos os teus dados
 
-- **Conta, perfil, planos, treinos, registos de peso, checks corporais, chats do coach, pedidos de suporte e aceitações:** enquanto a tua conta existir. Podes eliminar tu próprio, antes disso, conteúdos individuais, por exemplo planos, registos de peso, checks corporais ou chats do coach. Com a tua conta, eliminamo-los na totalidade (secção 10). Não eliminamos automaticamente as contas que deixaram de ser utilizadas; podes pedir a eliminação a qualquer momento na app ou por e-mail.
+- **Conta, perfil, planos, treinos, registos de peso, checks corporais, chats do coach, coaches próprios com os respetivos chats, rotinas e fotos, registos alimentares, pedidos de suporte e aceitações:** enquanto a tua conta existir. Podes eliminar tu próprio, antes disso, conteúdos individuais, por exemplo planos, registos de peso, checks corporais ou chats do coach. Com a tua conta, eliminamo-los na totalidade (secção 10). Não eliminamos automaticamente as contas que deixaram de ser utilizadas; podes pedir a eliminação a qualquer momento na app ou por e-mail.
 - **Respostas da configuração inicial sem conta:** apenas no teu dispositivo, até criares uma conta ou eliminares a app.
 - **Dados no teu dispositivo:** até terminares sessão ou eliminares a app (secção 5).
 - **Registos do servidor:** um dia na Supabase; na PowerSync, enquanto forem necessários para o funcionamento e a segurança (secção 4.13).
 - **Limitação da importação, da criação de planos e da introdução por voz:** dois dias (secções 4.7 e 4.8).
 - **Gravações de perguntas ditas:** não as guardamos; a app elimina-as após a conversão (secção 4.8).
 - **Registos do coach:** enquanto a tua conta existir; eliminamos os dados consultados neles juntamente com o respetivo chat (secção 4.8).
-- **Na OpenAI:** até 30 dias (secções 4.6 a 4.9).
+- **Registos dos teus próprios coaches:** enquanto a tua conta existir; eliminamos os dados consultados neles juntamente com o respetivo coach (secção 4.15).
+- **Identificador para notificações (token push):** até terminares sessão no dispositivo, o serviço de notificações o comunicar como inválido ou eliminares a tua conta (secção 4.15).
+- **Na OpenAI:** até 30 dias (secções 4.6 a 4.9 e 4.15).
 - **Dados de análise no PostHog:** um ano (secção 4.14).
 - **Dados de subscrição na RevenueCat:** ver secção 4.12.
 - **Cópias de segurança:** atualmente, não fazemos cópias de segurança da nossa base de dados nem do nosso armazenamento. Se isso mudar, acrescentaremos aqui durante quanto tempo as cópias de segurança são conservadas.
@@ -351,8 +391,8 @@ Podes pedir-nos uma cópia das cláusulas contratuais-tipo.
 Podes eliminar a tua conta na app a qualquer momento: nas definições, em “Eliminar conta”. Nesse caso, acontece o seguinte:
 
 1. Se iniciaste sessão com a Apple, confirmas isso mais uma vez junto da Apple, num dispositivo Apple. Desta forma, terminamos a ligação entre a tua Conta Apple e o Loqqa: o nosso servidor troca a confirmação junto da Apple pelas tuas chaves de início de sessão e manda invalidá-las de imediato. Nada é guardado nesse processo.
-2. A app elimina do nosso armazenamento a tua foto de perfil, as fotos do teu check corporal e as tuas capturas de ecrã do suporte.
-3. Em seguida, a tua conta é eliminada. Com isso, são automaticamente eliminados todos os dados associados na nossa base de dados: perfil, planos, treinos, registos de peso, checks corporais, chats do coach com os respetivos registos, pedidos de suporte com todas as mensagens e as tuas aceitações guardadas. A cópia na PowerSync é igualmente removida.
+2. A app elimina do nosso armazenamento a tua foto de perfil, as fotos do teu check corporal, as tuas capturas de ecrã do suporte e as fotos que enviaste aos teus coaches.
+3. Em seguida, a tua conta é eliminada. Com isso, são automaticamente eliminados todos os dados associados na nossa base de dados: perfil, planos, treinos, registos de peso, checks corporais, chats do coach com os respetivos registos, coaches próprios com os respetivos chats, rotinas e registos, registos alimentares, os identificadores para notificações, pedidos de suporte com todas as mensagens e as tuas aceitações guardadas. A cópia na PowerSync é igualmente removida.
 4. Por fim, a app termina a tua sessão neste dispositivo e elimina os dados nele guardados.
 
 **Uma subscrição em curso não termina com isto.** Cancela-a na App Store ou no Google Play.
@@ -383,6 +423,7 @@ Podes retirar um consentimento a qualquer momento, com efeitos para o futuro (ar
 - **Medidas corporais:** por e-mail para support@useloqqa.com. Nesse caso, eliminamos o teu peso, a tua altura e os teus registos de peso. Sem estes dados, a app só consegue adaptar o teu treino de forma limitada; em alternativa, podes também eliminar a tua conta (secção 10).
 - **Check corporal:** elimina os teus checks na app e não faças novos, ou escreve-nos; nesse caso, eliminamos todas as fotos e todos os valores do check corporal.
 - **Coach:** por e-mail para support@useloqqa.com. Nesse caso, registamos a retirada do teu consentimento. Para o coach, só transmitimos dados à OpenAI quando lhe fazes uma pergunta; por isso, depois de retirares o consentimento, não faças mais perguntas, pois uma nova pergunta conta como novo consentimento. Podes eliminar os teus chats anteriores na app, ou escreve-nos; nesse caso, eliminamo-los.
+- **Coaches próprios:** elimina os teus coaches na app; nesse caso, nenhum volta a escrever-te por sua iniciativa, e deixamos de transmitir dados à OpenAI para esse efeito. Escreve-nos para support@useloqqa.com se quiseres que eliminemos também os teus registos alimentares e objetivos diários; nesse caso, registamos a retirada do teu consentimento. Voltar a escrever a um coach depois disso conta como novo consentimento.
 
 ## 13. Reclamação junto de uma autoridade de controlo
 
@@ -394,7 +435,7 @@ Para uma conta, precisamos da tua Conta Google ou da tua Conta Apple. Sem conta,
 
 ## 15. Sem decisões automatizadas
 
-A app cria automaticamente planos, sugestões, análises como as tuas séries por músculo, valores do check corporal e as respostas do coach; os planos que pedes que te sejam criados, os valores do check corporal e as respostas do coach provêm de um modelo de IA da OpenAI (secções 4.6 a 4.8). Trata-se de informações, recomendações e estimativas para o teu treino. As respostas do coach podem estar erradas e não constituem aconselhamento médico. Não tomamos decisões que produzam efeitos jurídicos que te digam respeito ou que te afetem significativamente de forma similar (art. 22.º do RGPD).
+A app cria automaticamente planos, sugestões, análises como as tuas séries por músculo, valores do check corporal, as respostas do coach e as mensagens dos teus próprios coaches; os planos que pedes que te sejam criados, os valores do check corporal, as respostas do coach e as mensagens dos teus próprios coaches provêm de um modelo de IA da OpenAI (secções 4.6 a 4.8 e 4.15). Trata-se de informações, recomendações e estimativas para o teu treino. As respostas do coach podem estar erradas e não constituem aconselhamento médico. Não tomamos decisões que produzam efeitos jurídicos que te digam respeito ou que te afetem significativamente de forma similar (art. 22.º do RGPD).
 
 ## 16. Crianças e adolescentes
 
