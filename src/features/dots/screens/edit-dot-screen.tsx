@@ -88,14 +88,17 @@ function EditForm({ dot, isDefault, userId }: EditFormProps) {
         onChangeLook={setLook}
         dotSize={104}
       />
-      <View className="items-center pt-5">
-        <TextButton
-          label={t('edit.delete')}
-          tone="danger"
-          haptic="warning"
-          onPress={() => setDeleteOpen(true)}
-        />
-      </View>
+      {/* The built-in dot stays as long as the account does. */}
+      {dot.builtin ? null : (
+        <View className="items-center pt-5">
+          <TextButton
+            label={t('edit.delete')}
+            tone="danger"
+            haptic="warning"
+            onPress={() => setDeleteOpen(true)}
+          />
+        </View>
+      )}
       <DeleteSheet
         visible={deleteOpen}
         onClose={() => setDeleteOpen(false)}

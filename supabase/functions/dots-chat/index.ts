@@ -114,6 +114,9 @@ Deno.serve(async (req) => {
   if (!(await pro)) return reply(403, { error: 'not_pro' });
   if (!dot.data) return reply(404, { error: 'dot_not_found' });
 
+  // A first message is the dot's doing, not the user's: without consent (withdrawn) it stays
+  // unwritten until the user writes, which gives it again.
+  if (intro && !profile.coach_consent_at) return reply(403, { error: 'no_consent' });
   if (intro) {
     // Once per dot: not when it has written already or is writing right now.
     const [written, writing] = await Promise.all([

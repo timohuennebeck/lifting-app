@@ -10,18 +10,23 @@ alter table public.profiles add column default_dot_id uuid;
 create table public.dots (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  -- As long as limits.ts allows (DOT_NAME_MAX).
-  name text not null check (char_length(name) between 1 and 24),
+  -- As long as limits.ts allows (DOT_NAME_MAX). The built-in dot has none until the user names
+  -- it: the app and the functions call it "Kalorien" in the user's language until then.
+  name text check (char_length(name) between 1 and 24),
+  -- The calorie dot every account starts with. It can be renamed and restyled, not deleted.
+  builtin boolean not null default false,
   shape text not null default 'squircle' check (shape in ('squircle', 'flower')),
   color text not null default 'lime' check (color in (
     'lime', 'amber', 'orange', 'red', 'pink', 'purple',
     'blue', 'sky', 'teal', 'green', 'brown', 'white'
   )),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  check (builtin or name is not null)
 );
 
 create index on public.dots (user_id, created_at);
+create unique index dots_builtin on public.dots (user_id) where builtin;
 
 create trigger dots_updated_at before update on public.dots
   for each row execute function private.set_updated_at();
@@ -63,12 +68,28 @@ create trigger dots_limit before insert on public.dots
 create function private.dot_created() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.dot_state (dot_id, user_id) values (new.id, new.user_id);
+  -- The built-in dot knows what it is for, so it never asks.
+  insert into public.dot_state (dot_id, user_id, purpose)
+  values (new.id, new.user_id, case when new.builtin then 'Calories and macros' end);
   return null;
 end $$;
 
 create trigger dots_state after insert on public.dots
   for each row execute function private.dot_created();
+
+-- Every account starts with the built-in dot: new ones get it with their profile, the ones
+-- there already get it now.
+create function private.profile_dot() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.dots (user_id, builtin) values (new.id, true) on conflict do nothing;
+  return null;
+end $$;
+
+create trigger profiles_dot after insert on public.profiles
+  for each row execute function private.profile_dot();
+
+insert into public.dots (user_id, builtin) select id, true from public.profiles;
 
 -- A dot's chat: the user's messages (with photo paths in the dot-photos bucket), the dot's
 -- answers, and lines such as "Routine angelegt" (kind 'event', its data in meta).
@@ -183,10 +204,13 @@ create index on public.dot_runs (dot_id);
 create index on public.dot_runs (answer_id);
 
 -- Deleting a dot deletes what its runs looked up (the user's food and training); the rest of a
--- run stays for the limits and the costs.
+-- run stays for the limits and the costs. The built-in dot only goes with its account.
 create function private.dot_deleted() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
+  if old.builtin and exists (select 1 from auth.users where id = old.user_id) then
+    raise exception 'The built-in dot cannot be deleted' using errcode = '42501';
+  end if;
   update public.dot_runs set calls = null where dot_id = old.id;
   return old;
 end $$;
@@ -234,6 +258,12 @@ alter table public.dot_runs enable row level security;
 
 create policy "own rows" on public.dots for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+-- The app makes, names and styles dots; whether one is built in is not for it to say. (An upload
+-- is an upsert, so it needs to update every column it sends.)
+revoke insert, update on public.dots from authenticated;
+grant insert (id, user_id, name, shape, color, created_at, updated_at),
+  update (id, user_id, name, shape, color, created_at, updated_at)
+  on public.dots to authenticated;
 create policy "read own dot messages" on public.dot_messages
   for select to authenticated using ((select auth.uid()) = user_id);
 create policy "read own dot routines" on public.dot_routines

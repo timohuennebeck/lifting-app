@@ -523,7 +523,9 @@ over the tabs from the Training tab's card, which a flash runs across.
 A **dot** is an AI coach the user makes themselves in the Dots tab. The app, the code, the
 tables and the functions all call it a dot, so it doesn't collide with Kai (`coach`). The Dots tab
 holds the user's dots: a name, one of two shapes and one of
-twelve colours (`src/features/dots`, design "Dots"). The list starts empty. Each dot has one
+twelve colours (`src/features/dots`, design "Dots"). Every account starts with one built-in dot for calories (`dots.builtin`): it has no name of its own until
+the user gives it one and goes by "Kalorien" in the user's language, knows what it is for, and can be renamed
+and restyled but not deleted (the database refuses it). It is the default dot until the user picks another. Each dot has one
 ongoing chat; what it is for comes from its name ("Kalorien"), and a dot whose name doesn't say
 asks in its first message. Whatever it is for, any dot can do all of this:
 

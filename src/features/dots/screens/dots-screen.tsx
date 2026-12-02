@@ -7,16 +7,12 @@ import { TabScreen } from '@/shared/components/tab-screen';
 import { useProfile } from '@/shared/data/profile';
 import { haptics } from '@/shared/lib/haptics';
 import { ActionSheet, type ActionSheetItem } from '@/shared/ui/action-sheet';
-import { Button } from '@/shared/ui/button';
 import { DeleteSheet } from '@/shared/ui/delete-sheet';
 import { IconButton } from '@/shared/ui/icon-button';
 import { afterSheetClose } from '@/shared/ui/sheet';
-import { Text } from '@/shared/ui/text';
 
-import { DotFace } from '../components/dot-face';
 import { DotRow, DotTile } from '../components/dot-rows';
 import { type DotSummary, deleteDot, setDefaultDot, useDots } from '../data/dots';
-import { DEFAULT_LOOK } from '../lib/looks';
 import { forgetDot } from '../stores/thread-store';
 
 type DotAction = 'default' | 'edit' | 'delete';
@@ -25,25 +21,6 @@ type DotAction = 'default' | 'edit' | 'delete';
 const HAS_DEFAULT = Platform.OS === 'ios';
 
 const newDot = () => router.push('/dots/new');
-
-/** No dot yet (design "Coach-Empty"): what a dot is, and the way to the first one. */
-function NoDots() {
-  const { t } = useTranslation('dots');
-  return (
-    <View className="flex-1 items-center justify-center gap-7 px-6">
-      <DotFace {...DEFAULT_LOOK} size={112} />
-      <View className="gap-2.5">
-        <Text variant="title" className="text-center normal-case">
-          {t('empty.title')}
-        </Text>
-        <Text variant="body" tone="muted" className="text-center leading-6">
-          {t('empty.text')}
-        </Text>
-      </View>
-      <Button label={t('empty.cta')} onPress={newDot} className="self-stretch" />
-    </View>
-  );
-}
 
 /**
  * The Dots tab (design "Dots"): the user's dots as faces and as a list with what was last
@@ -57,7 +34,8 @@ export function DotsScreen() {
   // Kept while its sheets close, so their text doesn't vanish first.
   const [picked, setPicked] = useState<DotSummary | null>(null);
   const [sheet, setSheet] = useState<'actions' | 'delete' | null>(null);
-  const defaultId = profile?.defaultDotId ?? null;
+  // Until the user picks another, the built-in dot is the one the Action button opens.
+  const defaultId = profile?.defaultDotId ?? dots?.find((dot) => dot.builtin)?.id ?? null;
   const pickedIsDefault = !!picked && picked.id === defaultId;
 
   const open = (dot: DotSummary) => router.push(`/dots/${dot.id}`);
@@ -99,7 +77,8 @@ export function DotsScreen() {
         ]
       : []),
     { action: 'edit', label: t('actions.edit'), icon: 'pencil' },
-    { action: 'delete', label: t('actions.delete') },
+    // The built-in dot stays.
+    ...(picked?.builtin ? [] : [{ action: 'delete' as const, label: t('actions.delete') }]),
   ];
   const many = (dots?.length ?? 0) > 4;
 
@@ -115,7 +94,6 @@ export function DotsScreen() {
         />
       }
     >
-      {dots?.length === 0 ? <NoDots /> : null}
       {dots?.length ? (
         <>
           <View className={`flex-row flex-wrap gap-y-5 pt-4.5 pb-5 ${many ? 'px-6' : 'px-12'}`}>

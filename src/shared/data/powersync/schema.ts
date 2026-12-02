@@ -351,7 +351,10 @@ export const dots = sqliteTable(
   {
     id: text().primaryKey(),
     user_id: text().notNull(),
-    name: text().notNull(),
+    // Null for the built-in dot until the user names it: it then goes by dots.json's builtin.name.
+    name: text(),
+    // Postgres boolean, synced as 0/1: the calorie dot every account starts with.
+    builtin: integer({ mode: 'boolean' }),
     // 'squircle' or 'flower', and one of DOT_COLORS (features/dots/lib/looks.ts).
     shape: text().notNull(),
     color: text().notNull(),

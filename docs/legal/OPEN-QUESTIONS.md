@@ -38,6 +38,9 @@ Still open before it is published:
   answers can be wrong and are no medical advice (15), the minimum age of 16 (4.3 and 16), the
   Loqqa Pro check with RevenueCat (4.12) and the list of optional features (14). Section 4.15
   says all of this for the dots itself; decide whether those sentences should name them too.
+- The built-in dot "Kalorien" can't be deleted, and there is no switch for a dot's check-ins:
+  they only end after two went unanswered, or with a withdrawal by email (12). Decide whether
+  the app should offer a switch.
 - Re-acceptance: the coaches send data to OpenAI without a question being asked (routines,
   check-ins) and add food data and push notifications, so `--reaccept` is the safe choice.
 - A lawyer should confirm treating food entries as health data (4.4) and consent as the basis for

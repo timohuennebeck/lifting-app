@@ -24,6 +24,7 @@ import type { ModelChoice } from '../models.ts';
 import type { AppLanguage } from '../plan-events.ts';
 import { isAppLanguage } from '../plan-events.ts';
 import { loadCatalog, loadEquipment } from '../plans.ts';
+import { BUILTIN_DOT_NAME } from './builtin.ts';
 import { type DotStreamEvent, runDot } from './chat.ts';
 import { type FoodRow, type Macros, toEntries } from './nutrition.ts';
 import { type DotContext, contextText } from './prompt.ts';
@@ -210,7 +211,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
         .order('created_at'),
       admin
         .from('dots')
-        .select('id, name, created_at')
+        .select('id, name, builtin, created_at')
         .eq('id', dotId)
         .eq('user_id', userId)
         .maybeSingle(),
@@ -259,6 +260,8 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   const timeZone = isTimeZone(turn.timeZone) ? turn.timeZone : isTimeZone(saved) ? saved : 'UTC';
   const language: AppLanguage =
     turn.language ?? (isAppLanguage(profile.language) ? profile.language : 'en');
+  // The built-in dot goes by "Kalorien" in the user's language until they name it.
+  const dotName: string = dot.data.name ?? BUILTIN_DOT_NAME[language];
   const local = localParts(now, timeZone);
   const user = {
     today: local.day,
@@ -277,7 +280,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   const session: DotSession = {
     user,
     now,
-    dot: { id: dotId, name: dot.data.name },
+    dot: { id: dotId, name: dotName },
     purpose: state.data?.purpose ?? null,
     targets: targetHistory.at(-1)?.targets ?? null,
     targetHistory,
@@ -458,5 +461,5 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
     console.error('Saving the dot message failed', error);
     return { ok: false, error: 'failed', billed: true };
   }
-  return { ok: true, answer: reply.answer, dotName: dot.data.name, language };
+  return { ok: true, answer: reply.answer, dotName, language };
 }

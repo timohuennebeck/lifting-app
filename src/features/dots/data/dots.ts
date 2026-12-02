@@ -1,10 +1,13 @@
 import { and, desc, eq, sql } from 'drizzle-orm';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { newId, nowIso, parseJson } from '@/shared/data/json';
 import { drizzle } from '@/shared/data/powersync/database';
 import { dots, dotMessages } from '@/shared/data/powersync/schema';
 import { saveProfile } from '@/shared/data/profile';
 import { type RowOf, useDrizzleQuery } from '@/shared/data/use-drizzle-query';
+import { toMs } from '@/shared/lib/date';
 
 import { type DotLook, toLook } from '../lib/looks';
 import { clearDotPhotos } from './dot-photos';
@@ -13,6 +16,8 @@ import { dotsKeys } from './dots-keys';
 export interface Dot extends DotLook {
   id: string;
   name: string;
+  /** The calorie dot every account starts with: it can't be deleted. */
+  builtin: boolean;
   createdAt: string;
 }
 
@@ -49,6 +54,7 @@ const dotsQuery = () =>
     .select({
       id: dots.id,
       name: dots.name,
+      builtin: dots.builtin,
       shape: dots.shape,
       color: dots.color,
       createdAt: dots.created_at,
@@ -65,7 +71,8 @@ const toSummaries = (rows: RowOf<typeof dotsQuery>[]): DotSummary[] =>
   rows
     .map((r) => ({
       id: r.id,
-      name: r.name,
+      name: r.name ?? '',
+      builtin: !!r.builtin,
       ...toLook(r.shape, r.color),
       createdAt: r.createdAt,
       last: r.lastAt
@@ -78,15 +85,24 @@ const toSummaries = (rows: RowOf<typeof dotsQuery>[]): DotSummary[] =>
         : null,
       lastDotAt: r.lastDotAt,
     }))
-    .sort((a, b) => (b.last?.at ?? b.createdAt).localeCompare(a.last?.at ?? a.createdAt));
+    .sort((a, b) => toMs(b.last?.at ?? b.createdAt) - toMs(a.last?.at ?? a.createdAt));
+
+/** The built-in dot goes by "Kalorien" in the app language until the user names it. */
+const named = <T extends Dot>(dot: T, builtinName: string): T =>
+  dot.name ? dot : { ...dot, name: builtinName };
 
 /** The user's dots for the Dots tab. */
 export function useDots() {
-  return useDrizzleQuery({
+  const { t } = useTranslation('dots');
+  const builtinName = t('builtin.name');
+  const result = useDrizzleQuery({
     queryKey: dotsKeys.list.queryKey,
     query: dotsQuery(),
     map: toSummaries,
   });
+  const rows = result.data;
+  const data = useMemo(() => rows?.map((dot) => named(dot, builtinName)), [rows, builtinName]);
+  return { data, isLoading: result.isLoading, error: result.error };
 }
 
 const dotQuery = (dotId: string) => drizzle.select().from(dots).where(eq(dots.id, dotId));
@@ -95,7 +111,8 @@ const firstDot = (rows: RowOf<typeof dotQuery>[]): Dot | null =>
   rows[0]
     ? {
         id: rows[0].id,
-        name: rows[0].name,
+        name: rows[0].name ?? '',
+        builtin: !!rows[0].builtin,
         ...toLook(rows[0].shape, rows[0].color),
         createdAt: rows[0].created_at,
       }
@@ -103,11 +120,16 @@ const firstDot = (rows: RowOf<typeof dotQuery>[]): Dot | null =>
 
 /** One dot; null once it is deleted. */
 export function useDot(dotId: string) {
-  return useDrizzleQuery({
+  const { t } = useTranslation('dots');
+  const builtinName = t('builtin.name');
+  const result = useDrizzleQuery({
     queryKey: dotsKeys.detail(dotId).queryKey,
     query: dotQuery(dotId),
     map: firstDot,
   });
+  const row = result.data;
+  const data = useMemo(() => (row ? named(row, builtinName) : row), [row, builtinName]);
+  return { data, isLoading: result.isLoading, error: result.error };
 }
 
 /** Makes a dot here; PowerSync uploads it. Returns its id. */

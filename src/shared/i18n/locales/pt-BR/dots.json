@@ -6,7 +6,7 @@
   },
   "form": {
     "name": "Nome",
-    "namePlaceholder": "Nome, p. ex. Calorias",
+    "namePlaceholder": "Nome, p. ex. Motivação",
     "shapes": {
       "squircle": "Forma: quadrado",
       "flower": "Forma: flor"
@@ -26,10 +26,8 @@
       "white": "Cor: branco"
     }
   },
-  "empty": {
-    "title": "Crie seu primeiro Dot",
-    "text": "Crie um Dot e dê um nome a ele. A partir disso, ele entende em que deve ajudar você.",
-    "cta": "Criar Dot"
+  "builtin": {
+    "name": "Calorias"
   },
   "list": {
     "default": "Padrão",
