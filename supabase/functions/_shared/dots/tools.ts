@@ -440,7 +440,7 @@ const routineEvent = (
 
 function createRoutine(args: Args, session: DotSession): Result {
   if (session.routines.length >= DOT_ROUTINES_MAX) {
-    return failed(`A coach keeps at most ${DOT_ROUTINES_MAX} routines; delete or change one.`);
+    return failed(`A Dot keeps at most ${DOT_ROUTINES_MAX} routines; delete or change one.`);
   }
   const fields = routineFields(args);
   if ('error' in fields) return fields;

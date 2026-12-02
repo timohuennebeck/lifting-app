@@ -1,8 +1,8 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "O Loqqa usa a câmera para tirar as fotos do seu check corporal, sua foto de perfil e fotos para seus coaches.",
-    "NSPhotoLibraryUsageDescription": "O Loqqa permite anexar capturas de tela aos chamados de suporte, escolher uma foto de perfil e enviar fotos aos seus coaches.",
-    "NSMicrophoneUsageDescription": "O Loqqa usa o microfone para que você possa ditar seu plano de treino, suas perguntas ao Kai e suas mensagens aos seus coaches e ao suporte em vez de digitá-los.",
+    "NSCameraUsageDescription": "O Loqqa usa a câmera para tirar as fotos do seu check corporal, sua foto de perfil e fotos para seus Dots.",
+    "NSPhotoLibraryUsageDescription": "O Loqqa permite anexar capturas de tela aos chamados de suporte, escolher uma foto de perfil e enviar fotos aos seus Dots.",
+    "NSMicrophoneUsageDescription": "O Loqqa usa o microfone para que você possa ditar seu plano de treino, suas perguntas ao Kai e suas mensagens aos seus Dots e ao suporte em vez de digitá-los.",
     "NSSpeechRecognitionUsageDescription": "O Loqqa transforma em texto o plano de treino que você dita, para criar seu plano a partir dele."
   }
 }

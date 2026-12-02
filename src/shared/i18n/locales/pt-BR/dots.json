@@ -1,7 +1,7 @@
 {
   "new": {
-    "title": "Novo coach",
-    "hint": "Pelo nome, seu coach entende em que deve ajudar. Se não ficar claro, ele pergunta.",
+    "title": "Novo Dot",
+    "hint": "Pelo nome, seu Dot entende em que deve ajudar. Se não ficar claro, ele pergunta.",
     "create": "Criar"
   },
   "form": {
@@ -27,9 +27,9 @@
     }
   },
   "empty": {
-    "title": "Crie seu primeiro coach",
-    "text": "Crie um coach e dê um nome a ele. A partir disso, ele entende em que deve ajudar você.",
-    "cta": "Criar coach"
+    "title": "Crie seu primeiro Dot",
+    "text": "Crie um Dot e dê um nome a ele. A partir disso, ele entende em que deve ajudar você.",
+    "cta": "Criar Dot"
   },
   "list": {
     "default": "Padrão",
@@ -40,7 +40,7 @@
     "photos_other": "{{count}} fotos"
   },
   "actions": {
-    "hint": "O coach padrão abre com o botão de Ação.",
+    "hint": "O Dot padrão abre com o botão de Ação.",
     "makeDefault": "Definir como padrão",
     "removeDefault": "Deixar de ser padrão",
     "edit": "Editar",
@@ -48,18 +48,18 @@
   },
   "delete": {
     "title": "Excluir {{name}}?",
-    "option": "Excluir coach",
+    "option": "Excluir Dot",
     "description": "A conversa e as rotinas dele são excluídas. O que você registrou continua."
   },
   "edit": {
-    "title": "Editar coach",
+    "title": "Editar Dot",
     "open": "Editar {{name}}",
     "done": "Concluir",
-    "delete": "Excluir coach"
+    "delete": "Excluir Dot"
   },
   "limit": {
-    "title": "Sem espaço para mais um coach",
-    "message": "Você pode ter até {{count}} coaches. Exclua um para criar outro."
+    "title": "Sem espaço para mais um Dot",
+    "message": "Você pode ter até {{count}} Dots. Exclua um para criar outro."
   },
   "routines": {
     "title": "Rotinas",
@@ -76,7 +76,7 @@
     "text": "{{name}} também fala com você quando o app está fechado.",
     "allow": "Permitir",
     "later": "Depois",
-    "channel": "Coaches"
+    "channel": "Dots"
   },
   "chat": {
     "placeholder": "Me conte o que você comeu",
@@ -94,7 +94,7 @@
     "justNow": "agora mesmo",
     "todayAt": "hoje {{time}}",
     "yesterdayAt": "ontem {{time}}",
-    "created": "Coach criado"
+    "created": "Dot criado"
   },
   "events": {
     "routineCreated": "Rotina criada",
@@ -123,13 +123,13 @@
   "camera": {
     "denied": {
       "title": "Sem acesso à câmera",
-      "message": "Permita o acesso à câmera nos Ajustes para tirar uma foto para seu coach."
+      "message": "Permita o acesso à câmera nos Ajustes para tirar uma foto para seu Dot."
     }
   },
   "errors": {
     "offline": {
       "title": "Sem conexão",
-      "message": "Seu coach precisa de internet. Sua mensagem continua no campo de texto."
+      "message": "Seu Dot precisa de internet. Sua mensagem continua no campo de texto."
     },
     "limitDaily": {
       "title": "Limite diário atingido",
@@ -141,27 +141,27 @@
     },
     "failed": {
       "title": "Sem resposta",
-      "message": "Seu coach não conseguiu responder agora. Tente novamente."
+      "message": "Seu Dot não conseguiu responder agora. Tente novamente."
     },
     "refused": {
       "title": "Sem resposta",
-      "message": "Seu coach não pode responder a essa mensagem. Tente escrever de outro jeito."
+      "message": "Seu Dot não pode responder a essa mensagem. Tente escrever de outro jeito."
     },
     "tooYoung": {
       "title": "A partir dos 16",
-      "message": "Você pode usar os coaches a partir dos 16 anos."
+      "message": "Você pode usar os Dots a partir dos 16 anos."
     },
     "notPro": {
       "title": "Loqqa Pro não está ativo",
-      "message": "Os coaches fazem parte do Loqqa Pro. No momento, sua conta não tem uma assinatura ativa."
+      "message": "Os Dots fazem parte do Loqqa Pro. No momento, sua conta não tem uma assinatura ativa."
     },
     "photo": {
       "title": "Foto não enviada",
       "message": "Não foi possível enviar a foto. Verifique sua conexão e tente novamente."
     },
     "dotGone": {
-      "title": "Coach ainda não disponível",
-      "message": "Este coach ainda não está no servidor ou foi excluído. Verifique sua conexão e tente novamente."
+      "title": "Dot ainda não disponível",
+      "message": "Este Dot ainda não está no servidor ou foi excluído. Verifique sua conexão e tente novamente."
     }
   }
 }

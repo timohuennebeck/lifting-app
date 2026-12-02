@@ -1,7 +1,7 @@
 {
   "new": {
-    "title": "Neuer Coach",
-    "hint": "Aus dem Namen versteht dein Coach, wobei er helfen soll. Ist das nicht klar, fragt er dich.",
+    "title": "Neuer Dot",
+    "hint": "Aus dem Namen versteht dein Dot, wobei er helfen soll. Ist das nicht klar, fragt er dich.",
     "create": "Erstellen"
   },
   "form": {
@@ -27,9 +27,9 @@
     }
   },
   "empty": {
-    "title": "Erstell deinen ersten Coach",
-    "text": "Erstell dir einen Coach und gib ihm einen Namen. Daraus versteht er, wobei er dir helfen soll.",
-    "cta": "Coach erstellen"
+    "title": "Erstell deinen ersten Dot",
+    "text": "Erstell dir einen Dot und gib ihm einen Namen. Daraus versteht er, wobei er dir helfen soll.",
+    "cta": "Dot erstellen"
   },
   "list": {
     "default": "Standard",
@@ -40,7 +40,7 @@
     "photos_other": "{{count}} Fotos"
   },
   "actions": {
-    "hint": "Der Standard-Coach öffnet sich über die Aktionstaste.",
+    "hint": "Der Standard-Dot öffnet sich über die Aktionstaste.",
     "makeDefault": "Als Standard festlegen",
     "removeDefault": "Nicht mehr Standard",
     "edit": "Bearbeiten",
@@ -48,18 +48,18 @@
   },
   "delete": {
     "title": "{{name}} löschen?",
-    "option": "Coach löschen",
+    "option": "Dot löschen",
     "description": "Sein Chat und seine Routinen werden gelöscht. Was du eingetragen hast, bleibt."
   },
   "edit": {
-    "title": "Coach bearbeiten",
+    "title": "Dot bearbeiten",
     "open": "{{name}} bearbeiten",
     "done": "Fertig",
-    "delete": "Coach löschen"
+    "delete": "Dot löschen"
   },
   "limit": {
-    "title": "Kein Platz für noch einen Coach",
-    "message": "Du kannst bis zu {{count}} Coaches haben. Lösch einen, um einen neuen zu erstellen."
+    "title": "Kein Platz für noch einen Dot",
+    "message": "Du kannst bis zu {{count}} Dots haben. Lösch einen, um einen neuen zu erstellen."
   },
   "routines": {
     "title": "Routinen",
@@ -76,7 +76,7 @@
     "text": "{{name}} meldet sich auch, wenn die App zu ist.",
     "allow": "Erlauben",
     "later": "Später",
-    "channel": "Coaches"
+    "channel": "Dots"
   },
   "chat": {
     "placeholder": "Erzähl mir, was du gegessen hast",
@@ -94,7 +94,7 @@
     "justNow": "gerade eben",
     "todayAt": "heute {{time}}",
     "yesterdayAt": "gestern {{time}}",
-    "created": "Coach erstellt"
+    "created": "Dot erstellt"
   },
   "events": {
     "routineCreated": "Routine angelegt",
@@ -123,13 +123,13 @@
   "camera": {
     "denied": {
       "title": "Kein Kamerazugriff",
-      "message": "Erlaube den Kamerazugriff in den Einstellungen, um ein Foto für deinen Coach aufzunehmen."
+      "message": "Erlaube den Kamerazugriff in den Einstellungen, um ein Foto für deinen Dot aufzunehmen."
     }
   },
   "errors": {
     "offline": {
       "title": "Keine Verbindung",
-      "message": "Dein Coach braucht das Internet. Deine Nachricht bleibt im Feld."
+      "message": "Dein Dot braucht das Internet. Deine Nachricht bleibt im Feld."
     },
     "limitDaily": {
       "title": "Tageslimit erreicht",
@@ -141,27 +141,27 @@
     },
     "failed": {
       "title": "Keine Antwort",
-      "message": "Dein Coach konnte gerade nicht antworten. Versuch es noch einmal."
+      "message": "Dein Dot konnte gerade nicht antworten. Versuch es noch einmal."
     },
     "refused": {
       "title": "Keine Antwort",
-      "message": "Auf diese Nachricht kann dein Coach nicht antworten. Versuch es anders formuliert."
+      "message": "Auf diese Nachricht kann dein Dot nicht antworten. Versuch es anders formuliert."
     },
     "tooYoung": {
       "title": "Ab 16",
-      "message": "Coaches kannst du ab 16 Jahren nutzen."
+      "message": "Dots kannst du ab 16 Jahren nutzen."
     },
     "notPro": {
       "title": "Loqqa Pro nicht aktiv",
-      "message": "Coaches gehören zu Loqqa Pro. Gerade ist für dein Konto kein Abo aktiv."
+      "message": "Dots gehören zu Loqqa Pro. Gerade ist für dein Konto kein Abo aktiv."
     },
     "photo": {
       "title": "Foto nicht gesendet",
       "message": "Das Foto konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuche es noch einmal."
     },
     "dotGone": {
-      "title": "Coach noch nicht bereit",
-      "message": "Dieser Coach ist noch nicht auf dem Server oder wurde gelöscht. Prüfe deine Verbindung und versuche es noch einmal."
+      "title": "Dot noch nicht bereit",
+      "message": "Dieser Dot ist noch nicht auf dem Server oder wurde gelöscht. Prüfe deine Verbindung und versuche es noch einmal."
     }
   }
 }

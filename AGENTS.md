@@ -15,8 +15,8 @@ the production app (`APP_VARIANT=production`, `eas.json`), whose values live in 
   screen from `src/features/<feature>/screens/`, `_layout.tsx` files set up the navigators. Tab
   routes wrap theirs in `withQueryFocus`, so a hidden tab's queries pause. The plan flow is
   mounted twice: `(onboarding)/` and `(app)/plan/`. `features/coach` is Kai (the Training tab's
-  card). The coaches the user makes in the Dots tab are "dots" in code (`features/dots`, the
-  `dots` and `dot_*` tables, `dots-chat`, `dots-tick`); the tab is called "Dots", its screens say "Coach".
+  card). The AI coaches the user makes in the Dots tab are "dots", in the app and in code (`features/dots`, the
+  `dots` and `dot_*` tables, `dots-chat`, `dots-tick`); Kai stays "coach".
 - `src/features/<feature>/{components,screens,data,hooks,lib,stores}`: code one feature uses.
 - `src/shared/`: code several features use. `ui` holds presentational primitives, `components`
   app-level composed pieces, `data` the shared data layer; then `hooks`, `lib`, `stores`, `i18n`,

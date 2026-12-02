@@ -25,7 +25,7 @@ drops the separate consent screens: creating the account covers body measurement
 check, without re-acceptance.
 German is the binding version; `en`, `pt-PT`, `pt-BR`, `ko`, `es` and `fr` are translations.
 
-**Drafted, not published: the coaches of the Dots tab** (README, "Dots"). The German privacy
+**Drafted, not published: the dots (the AI coaches of the Dots tab)** (README, "Dots"). The German privacy
 policy in `docs/legal/de/datenschutz.md` and its six translations are a draft of version 1.7: a new section 4.15 "Eigene
 Coaches" and the matching changes to the summary and sections 3, 4.4, 4.14, 5 to 10, 12 and 15.
 Still open before it is published:

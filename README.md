@@ -520,23 +520,23 @@ over the tabs from the Training tab's card, which a flash runs across.
 
 ## Dots
 
-A **dot** is a coach of the Dots tab. Code, tables and functions say "dot" so they don't collide
-with Kai (`coach`). The tab is called "Dots"; its screens call a dot a "Coach". The Dots tab holds coaches the user makes
-themselves: a name, one of two shapes and one of
-twelve colours (`src/features/dots`, design "Dots"). The list starts empty. Each coach has one
-ongoing chat; what it is for comes from its name ("Kalorien"), and a coach whose name doesn't say
-asks in its first message. Whatever it is for, any coach can do all of this:
+A **dot** is an AI coach the user makes themselves in the Dots tab. The app, the code, the
+tables and the functions all call it a dot, so it doesn't collide with Kai (`coach`). The Dots tab
+holds the user's dots: a name, one of two shapes and one of
+twelve colours (`src/features/dots`, design "Dots"). The list starts empty. Each dot has one
+ongoing chat; what it is for comes from its name ("Kalorien"), and a dot whose name doesn't say
+asks in its first message. Whatever it is for, any dot can do all of this:
 
-- **Food:** the user says, types or photographs what they ate; the coach estimates energy and
+- **Food:** the user says, types or photographs what they ate; the dot estimates energy and
   macros itself (no food database) and logs one entry per food. Under the answer the app shows
-  what is left of the day ("Fehlt noch"), a day's entries or its recap. The coach asks until it
+  what is left of the day ("Fehlt noch"), a day's entries or its recap. The dot asks until it
   can work out daily targets. Each change is its own row in `macro_targets` with the day it applies
   from, so a look back at an earlier day is measured against the targets of then.
 - **Routines:** "gib mir jeden Tag um 20 Uhr meinen Kalorien-Recap" makes a routine. They are
   made, changed and deleted only in the chat (a line under the answer says so); the Routinen
   screen behind the alarm clock turns them on or off.
-- **Check-ins:** a coach writes by itself when the user hasn't written for a day: at most one a
-  coach and two a user per day, between 08:00 and 21:30 local time, none in a coach's first day or
+- **Check-ins:** a dot writes by itself when the user hasn't written for a day: at most one a
+  dot and two a user per day, between 08:00 and 21:30 local time, none in a dot's first day or
   during a workout, and none after two went unanswered.
 - **Training:** Kai's read-only tools (`trend`, `compare`, `period_vs_average`, `calendar`,
   `distribution`, `workouts`), loaded only when asked; building workouts and plan changes stay
@@ -544,7 +544,7 @@ asks in its first message. Whatever it is for, any coach can do all of this:
 
 How it runs:
 
-- **`dots-chat`** takes a message (or `intro` for a new coach's first message), checks the
+- **`dots-chat`** takes a message (or `intro` for a new dot's first message), checks the
   user as `coach-chat` does (16+, Pro, consent) and streams the answer. A run works on a session
   held in memory (`supabase/functions/_shared/dots/`): the tools change it, and
   `save_dot_reply` saves the user's message, the answer, its lines, the food, targets
@@ -555,29 +555,29 @@ How it runs:
   conditional update of `next_run_at` claims each, one more than 30 minutes late waits for its next
   time) and the check-ins (`dots_due_checkins`), saves each message like an answer and sends it
   as a push notification through Expo's push service.
-- **Limits:** 60 messages in 24 hours and 1000 in 30 days per user, over all coaches
+- **Limits:** 60 messages in 24 hours and 1000 in 30 days per user, over all dots
   (`DOTS_DAILY_LIMIT`, `DOTS_MONTHLY_LIMIT`); routines and check-ins don't count. A message
-  takes up to 500 characters and 4 photos; a user has up to 10 coaches, a coach up to 5 routines.
+  takes up to 500 characters and 4 photos; a user has up to 10 dots, a dot up to 5 routines.
 - **Models:** `gpt-6.1-sol` at low effort in Fast mode for the chat (`MODELS.dots`),
-  `gpt-6-luna` for what a coach writes by itself (`MODELS.dotsBackground`).
+  `gpt-6-luna` for what a dot writes by itself (`MODELS.dotsBackground`).
 - **Secrets:** `DOTS_TICK_SECRET` for the functions, and the same value in the Vault as
   `dots_tick_secret` next to `project_url` (as for the translations):
   `select vault.create_secret('<secret>', 'dots_tick_secret');`. Without them nothing is sent.
   `EXPO_ACCESS_TOKEN` only if the Expo project requires one for sending.
-- **Push:** creating a coach asks "Mitteilungen erlauben?" before the system does, unless the
+- **Push:** creating a dot asks "Mitteilungen erlauben?" before the system does, unless the
   system was asked before. The phone's Expo push token is saved with `register_push_token` (it
   moves to the account that registers it last) and removed when signing out. A tap on a
-  notification opens the coach's chat; while that chat is on screen its notifications stay quiet.
+  notification opens the dot's chat; while that chat is on screen its notifications stay quiet.
   iOS needs the push capability on both app IDs, Android an FCM key in EAS
   (`google-services.json`); neither is set up yet.
-- **Default coach:** a long press on a coach makes it the default (iOS). The "Ask Dot" App
+- **Default dot:** a long press on a dot makes it the default (iOS). The "Ask Dot" App
   Shortcut (Action button, Siri, Spotlight; `plugins/weight-shortcut`) opens `dots/default`,
-  which leads to that coach's chat with voice input recording.
+  which leads to that dot's chat with voice input recording.
 - **Tables:** `dots` (written by the app), `dot_messages` and `dot_routines`
   (written by the functions; of a routine the app changes only `enabled`) sync to the app.
-  `food_entries`, `macro_targets`, `dot_state` (what a coach is for, when it last wrote and checked in),
+  `food_entries`, `macro_targets`, `dot_state` (what a dot is for, when it last wrote and checked in),
   `dot_runs` (one per message, which the limits count, with its tool calls and tokens) and
-  `push_tokens` stay on the server. Deleting a coach deletes its chat and routines, what its runs looked up and its photos in the
+  `push_tokens` stay on the server. Deleting a dot deletes its chat and routines, what its runs looked up and its photos in the
   bucket (the app removes them, again at the next launch if the phone was offline); the food it
   logged stays with the account.
 - **Testing:** `npm run functions:test` covers the schedule, the tools on a session and the chat
@@ -585,7 +585,7 @@ How it runs:
   model yet.
 
 The Sätze and Körper tabs became the two pages of one tab, Fortschritt, with the exercise page's
-underlined top tabs (`src/features/progress`); the tab bar is Training, Fortschritt, Coach, Profil.
+underlined top tabs (`src/features/progress`); the tab bar is Training, Fortschritt, Dot, Profil.
 
 ## Auth emails
 
@@ -707,7 +707,7 @@ properties are typed in `src/shared/lib/posthog.ts` (`AnalyticsEvents`), named
   records from the local database.
 - **Features:** `coach:question_submit` and `coach:answer_complete` / `_fail` (never the text),
   `dots:dot_create`, `dots:message_submit`, `dots:answer_complete` / `_fail` and
-  `dots:push_permission` for the user's own coaches (never a name or a text),
+  `dots:push_permission` for the user's dots (never a name or a text),
   `progress_check:assess_complete` / `_retake` / `_fail` (never the photos or scores),
   `weight:entry_save` (never the weight), `voice:add_complete` / `_fail` (with what it adds to).
 - **Plan failures** carry `error_detail` besides `error_code`: where it broke, e.g.

@@ -1,7 +1,7 @@
 {
   "new": {
-    "title": "New coach",
-    "hint": "Your coach works out from its name what to help with. If that isn't clear, it asks you.",
+    "title": "New Dot",
+    "hint": "Your Dot works out from its name what to help with. If that isn't clear, it asks you.",
     "create": "Create"
   },
   "form": {
@@ -27,9 +27,9 @@
     }
   },
   "empty": {
-    "title": "Create your first coach",
-    "text": "Create a coach and give it a name. From that it understands what to help you with.",
-    "cta": "Create coach"
+    "title": "Create your first Dot",
+    "text": "Create a Dot and give it a name. From that it understands what to help you with.",
+    "cta": "Create Dot"
   },
   "list": {
     "default": "Default",
@@ -40,7 +40,7 @@
     "photos_other": "{{count}} photos"
   },
   "actions": {
-    "hint": "The default coach opens with the Action button.",
+    "hint": "The default Dot opens with the Action button.",
     "makeDefault": "Set as default",
     "removeDefault": "Remove as default",
     "edit": "Edit",
@@ -48,18 +48,18 @@
   },
   "delete": {
     "title": "Delete {{name}}?",
-    "option": "Delete coach",
+    "option": "Delete Dot",
     "description": "Its chat and routines are deleted. What you logged stays."
   },
   "edit": {
-    "title": "Edit coach",
+    "title": "Edit Dot",
     "open": "Edit {{name}}",
     "done": "Done",
-    "delete": "Delete coach"
+    "delete": "Delete Dot"
   },
   "limit": {
-    "title": "No room for another coach",
-    "message": "You can have up to {{count}} coaches. Delete one to make a new one."
+    "title": "No room for another Dot",
+    "message": "You can have up to {{count}} Dots. Delete one to make a new one."
   },
   "routines": {
     "title": "Routines",
@@ -76,7 +76,7 @@
     "text": "{{name}} also gets in touch when the app is closed.",
     "allow": "Allow",
     "later": "Later",
-    "channel": "Coaches"
+    "channel": "Dots"
   },
   "chat": {
     "placeholder": "Tell me what you ate",
@@ -94,7 +94,7 @@
     "justNow": "just now",
     "todayAt": "today {{time}}",
     "yesterdayAt": "yesterday {{time}}",
-    "created": "Coach created"
+    "created": "Dot created"
   },
   "events": {
     "routineCreated": "Routine created",
@@ -123,13 +123,13 @@
   "camera": {
     "denied": {
       "title": "No camera access",
-      "message": "Allow camera access in Settings to take a photo for your coach."
+      "message": "Allow camera access in Settings to take a photo for your Dot."
     }
   },
   "errors": {
     "offline": {
       "title": "No connection",
-      "message": "Your coach needs the internet. Your message stays in the field."
+      "message": "Your Dot needs the internet. Your message stays in the field."
     },
     "limitDaily": {
       "title": "Daily limit reached",
@@ -141,27 +141,27 @@
     },
     "failed": {
       "title": "No answer",
-      "message": "Your coach couldn't answer just now. Please try again."
+      "message": "Your Dot couldn't answer just now. Please try again."
     },
     "refused": {
       "title": "No answer",
-      "message": "Your coach can't answer this message. Try putting it differently."
+      "message": "Your Dot can't answer this message. Try putting it differently."
     },
     "tooYoung": {
       "title": "From 16",
-      "message": "You can use coaches from the age of 16."
+      "message": "You can use Dots from the age of 16."
     },
     "notPro": {
       "title": "Loqqa Pro not active",
-      "message": "Coaches are part of Loqqa Pro. Your account has no active subscription right now."
+      "message": "Dots are part of Loqqa Pro. Your account has no active subscription right now."
     },
     "photo": {
       "title": "Photo not sent",
       "message": "The photo couldn't be uploaded. Check your connection and try again."
     },
     "dotGone": {
-      "title": "Coach not ready",
-      "message": "This coach isn't on the server yet, or was deleted. Check your connection and try again."
+      "title": "Dot not ready",
+      "message": "This Dot isn't on the server yet, or was deleted. Check your connection and try again."
     }
   }
 }
