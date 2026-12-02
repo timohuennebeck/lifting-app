@@ -64,6 +64,7 @@
   "routines": {
     "title": "Routines",
     "daily": "Daily at {{time}}",
+    "dailyInline": "daily at {{time}}",
     "onDays": "{{days}} at {{time}}",
     "empty": {
       "title": "No routines yet",

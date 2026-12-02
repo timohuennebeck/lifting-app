@@ -28,7 +28,7 @@ export function ThreadEvent({ event }: { event: CoachEvent }) {
       />
     );
   }
-  const when = routineWhen(event.time, event.weekdays, t);
+  const when = routineWhen(event.time, event.weekdays, t, true);
   return (
     <SystemLine
       highlight={event.event !== 'routine_deleted'}

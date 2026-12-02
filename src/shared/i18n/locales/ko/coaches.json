@@ -63,6 +63,7 @@
   "routines": {
     "title": "루틴",
     "daily": "매일 {{time}}",
+    "dailyInline": "매일 {{time}}",
     "onDays": "{{days}} {{time}}",
     "empty": {
       "title": "아직 루틴이 없어요",
