@@ -530,7 +530,7 @@ asks in its first message. Whatever it is for, any coach can do all of this:
 - **Food:** the user says, types or photographs what they ate; the coach estimates energy and
   macros itself (no food database) and logs one entry per food. Under the answer the app shows
   what is left of the day ("Fehlt noch"), a day's entries or its recap. The coach asks until it
-  can work out daily targets. Each change is its own row in `food_targets` with the day it applies
+  can work out daily targets. Each change is its own row in `macro_targets` with the day it applies
   from, so a look back at an earlier day is measured against the targets of then.
 - **Routines:** "gib mir jeden Tag um 20 Uhr meinen Kalorien-Recap" makes a routine. They are
   made, changed and deleted only in the chat (a line under the answer says so); the Routinen
@@ -575,7 +575,7 @@ How it runs:
   which leads to that coach's chat with voice input recording.
 - **Tables:** `dots` (written by the app), `dot_messages` and `dot_routines`
   (written by the functions; of a routine the app changes only `enabled`) sync to the app.
-  `food_entries`, `food_targets`, `dot_state` (what a coach is for, when it last wrote and checked in),
+  `food_entries`, `macro_targets`, `dot_state` (what a coach is for, when it last wrote and checked in),
   `dot_runs` (one per message, which the limits count, with its tool calls and tokens) and
   `push_tokens` stay on the server. Deleting a coach deletes its chat and routines, what its runs looked up and its photos in the
   bucket (the app removes them, again at the next launch if the phone was offline); the food it

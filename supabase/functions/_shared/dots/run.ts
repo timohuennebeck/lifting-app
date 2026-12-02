@@ -203,7 +203,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   const [targetRows, dot, state, profileRow, weight, routineRows, recent, workouts] =
     await Promise.all([
       admin
-        .from('food_targets')
+        .from('macro_targets')
         .select('date, kcal, protein_g, carbs_g, fat_g')
         .eq('user_id', userId)
         .order('date')

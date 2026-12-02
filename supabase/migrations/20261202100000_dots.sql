@@ -143,7 +143,7 @@ create index on public.food_entries (user_id, date);
 -- The user's daily targets as a dot worked them out, one row per change: the newest that applies
 -- on a day is that day's, so a look back at an earlier day is measured against the targets of
 -- then.
-create table public.food_targets (
+create table public.macro_targets (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
   dot_id uuid references public.dots (id) on delete set null,
@@ -156,7 +156,7 @@ create table public.food_targets (
   created_at timestamptz not null default now()
 );
 
-create index on public.food_targets (user_id, date, created_at);
+create index on public.macro_targets (user_id, date, created_at);
 
 -- One per message to a dot and per message a dot wrote by itself, server-only: the chat's
 -- limits count them, and they record what each answer cost.
@@ -226,7 +226,7 @@ alter table public.dots enable row level security;
 alter table public.dot_messages enable row level security;
 alter table public.dot_routines enable row level security;
 alter table public.food_entries enable row level security;
-alter table public.food_targets enable row level security;
+alter table public.macro_targets enable row level security;
 alter table public.push_tokens enable row level security;
 -- No policies: the app can neither read nor write them.
 alter table public.dot_state enable row level security;
@@ -243,7 +243,7 @@ create policy "switch own dot routines" on public.dot_routines
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "read own food entries" on public.food_entries
   for select to authenticated using ((select auth.uid()) = user_id);
-create policy "read own food targets" on public.food_targets
+create policy "read own macro targets" on public.macro_targets
   for select to authenticated using ((select auth.uid()) = user_id);
 -- The app registers a token with register_push_token and deletes it when signing out.
 create policy "read own push tokens" on public.push_tokens
@@ -405,7 +405,7 @@ begin
   from jsonb_array_elements(coalesce(p_food_add, '[]'::jsonb)) f;
 
   if p_targets is not null then
-    insert into public.food_targets (user_id, dot_id, date, kcal, protein_g, carbs_g, fat_g)
+    insert into public.macro_targets (user_id, dot_id, date, kcal, protein_g, carbs_g, fat_g)
     values (
       p_user_id, p_dot_id, (p_targets ->> 'date')::date, (p_targets ->> 'kcal')::int,
       (p_targets ->> 'protein_g')::int, (p_targets ->> 'carbs_g')::int,
