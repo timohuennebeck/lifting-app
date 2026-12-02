@@ -392,7 +392,7 @@ Você pode excluir sua conta a qualquer momento no app: nas configurações, em 
 
 1. Se você entrou com a Apple, você confirma isso mais uma vez junto à Apple em um dispositivo Apple. Com isso, encerramos a conexão entre a sua Conta Apple e o Loqqa: nosso servidor troca a confirmação junto à Apple pelas suas chaves de login e faz com que sejam invalidadas imediatamente. Nada é salvo nesse processo.
 2. O app exclui do nosso armazenamento sua foto de perfil, as fotos do seu check corporal, suas capturas de tela do suporte e as fotos que você enviou aos seus coaches.
-3. Em seguida, sua conta é excluída. Com isso, todos os dados correspondentes no nosso banco de dados são excluídos automaticamente: perfil, planos, treinos, registros de peso, checks corporais, chats com o coach e os registros correspondentes, solicitações de suporte com todas as mensagens e seus aceites salvos. A cópia na PowerSync também é removida nesse processo.
+3. Em seguida, sua conta é excluída. Com isso, todos os dados correspondentes no nosso banco de dados são excluídos automaticamente: perfil, planos, treinos, registros de peso, checks corporais, chats com o coach e os registros correspondentes, coaches próprios com os respectivos chats, rotinas e registros, registros de alimentação, os identificadores para notificações, solicitações de suporte com todas as mensagens e seus aceites salvos. A cópia na PowerSync também é removida nesse processo.
 4. Por fim, o app faz seu logout neste dispositivo e exclui os dados salvos nele.
 
 **Uma assinatura em andamento não termina com isso.** Cancele-a na App Store ou no Google Play.
@@ -423,6 +423,7 @@ Você pode revogar um consentimento a qualquer momento, com efeito para o futuro
 - **Medidas corporais:** por e-mail para support@useloqqa.com. Nesse caso, excluímos seu peso, sua altura e seus registros de peso. Sem essas informações, o app só consegue adaptar seu treino de forma limitada; em vez disso, você também pode excluir sua conta (seção 10).
 - **Check corporal:** exclua seus checks no app e não faça novos, ou escreva para nós; nesse caso, excluímos todas as fotos e todos os valores do check corporal.
 - **Coach:** por e-mail para support@useloqqa.com. Nesse caso, registramos a retirada do seu consentimento. Para o coach, só transferimos dados à OpenAI quando você faz uma pergunta a ele; por isso, depois de retirar o consentimento, não faça mais perguntas, pois uma nova pergunta conta como novo consentimento. Você pode excluir seus chats anteriores no app, ou escreva para nós; nesse caso, nós os excluímos.
+- **Coaches próprios:** exclua seus coaches no app; nesse caso, nenhum deles escreve mais para você por iniciativa própria, e não transferimos mais dados à OpenAI para isso. Escreva para nós em support@useloqqa.com se quiser que excluamos também seus registros de alimentação e suas metas diárias; nesse caso, registramos a retirada do seu consentimento. Escrever de novo para um coach depois disso conta como novo consentimento.
 
 ## 13. Reclamação junto a uma autoridade de controle
 
@@ -434,7 +435,7 @@ Para uma conta, precisamos da sua Conta do Google ou da sua Conta Apple. Sem con
 
 ## 15. Nenhuma decisão automatizada
 
-O app cria planos, sugestões, análises como as suas séries por músculo, valores do check corporal e as respostas do coach automaticamente; os planos que você pede que sejam criados, os valores do check corporal e as respostas do coach vêm de um modelo de IA da OpenAI (seções 4.6 a 4.8). Trata-se de informações, recomendações e estimativas para o seu treino. As respostas do coach podem estar erradas e não são aconselhamento médico. Não tomamos decisões que produzam efeitos jurídicos em relação a você ou que o afetem significativamente de forma similar (art. 22 do RGPD).
+O app cria planos, sugestões, análises como as suas séries por músculo, valores do check corporal, as respostas do coach e as mensagens dos seus próprios coaches automaticamente; os planos que você pede que sejam criados, os valores do check corporal, as respostas do coach e as mensagens dos seus próprios coaches vêm de um modelo de IA da OpenAI (seções 4.6 a 4.8 e 4.15). Trata-se de informações, recomendações e estimativas para o seu treino. As respostas do coach podem estar erradas e não são aconselhamento médico. Não tomamos decisões que produzam efeitos jurídicos em relação a você ou que o afetem significativamente de forma similar (art. 22 do RGPD).
 
 ## 16. Crianças e adolescentes
 
