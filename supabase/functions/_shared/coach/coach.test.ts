@@ -4,7 +4,7 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 
 import { type CoachData, type CoachExercise, type CoachUser, dayIn, splitShares } from './data.ts';
-import { numbersIn, unmatchedNumbers } from './eval/grade.ts';
+import { numbersIn, sentenceCount, unmatchedNumbers } from './eval/grade.ts';
 import { coachCatalog, coachData, coachRoutines, coachTurns, type RoutineRow } from './load.ts';
 import { contextText } from './prompt.ts';
 import { type PeriodChart, runTool, TOOLS, type TrendChart, type WorkoutChart } from './tools.ts';
@@ -330,6 +330,12 @@ Deno.test('the eval reads numbers as the language writes them', () => {
   assertEquals(numbersIn('You moved 9,600 lb, up 21 %.', 'en'), [9600, 21]);
   // 9,6 t is 9600 kg; 80 is the rounded 79.6; 5 isn't in the results.
   assertEquals(unmatchedNumbers('**9,6 t**, rund 80 kg, 5 mal', 'de', [9600, 79.6]), [5]);
+});
+
+Deno.test('the eval counts sentences, not the points of numbers and dates', () => {
+  assertEquals(sentenceCount('Von 104,5 auf 114 kg. Am 2. November lagst du bei 114,1 kg.'), 2);
+  assertEquals(sentenceCount('Vom 13. Oktober bis 2. November. Stark! Weiter so?'), 3);
+  assertEquals(sentenceCount('Du bist bei 114. November war dein bester Monat.'), 2);
 });
 
 /** A streamed Responses API answer: its text as one delta, then the finished response. */

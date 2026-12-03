@@ -76,9 +76,14 @@ export function languageOf(text: string) {
   return de === en ? '?' : de > en ? 'de' : 'en';
 }
 
+const MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember';
+const DAY_OF_MONTH = new RegExp(`(?<!\\d)(\\d{1,2})\\.(?=\\s+(?:${MONTHS})\\b)`, 'g');
+
+/** A decimal point and the point of a German date ("2. November") end no sentence. */
 export function sentenceCount(text: string) {
   return text
     .replace(/(\d)[.,](\d)/g, '$1$2')
+    .replace(DAY_OF_MONTH, '$1')
     .split(/[.!?]+(?=\s|$)/)
     .filter((s) => s.trim()).length;
 }
