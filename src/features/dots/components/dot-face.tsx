@@ -1,22 +1,12 @@
 import { View } from 'react-native';
 import Animated, { type CSSAnimationKeyframes } from 'react-native-reanimated';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import { getOrInsert } from '@/shared/lib/map';
 import { colors } from '@/shared/lib/theme';
 
-import { DOT_COLORS, type DotLook } from '../lib/looks';
+import { DOT_BODIES, DOT_COLORS, type DotLook } from '../lib/looks';
 
-// Both bodies on a 100 × 100 grid (design "Kai").
-const SQUIRCLE = 'M50 8 C84 8 92 16 92 50 C92 84 84 92 50 92 C16 92 8 84 8 50 C8 16 16 8 50 8 Z';
-const PETALS = [
-  [50, 24, 20],
-  [74.7, 42, 20],
-  [65.3, 71, 20],
-  [34.7, 71, 20],
-  [25.3, 42, 20],
-  [50, 52, 28],
-] as const;
 /** The ring round a picked dot, in points: how far it stands off the body and how thick it is. */
 const RING_GAP = 4;
 const RING_WIDTH = 2;
@@ -50,15 +40,19 @@ interface BodyProps {
   grow?: number;
 }
 
-/** A dot's body on the grid, let out evenly so a larger one keeps the same outline. */
+/**
+ * A dot's body on the grid. A line of its own colour round it lets it out evenly, so a larger
+ * one keeps the same outline.
+ */
 function Body({ shape, fill, grow = 0 }: BodyProps) {
-  if (shape === 'flower') {
-    return PETALS.map(([cx, cy, r]) => (
-      <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r + grow} fill={fill} />
-    ));
-  }
   return (
-    <Path d={SQUIRCLE} fill={fill} stroke={fill} strokeWidth={grow * 2} strokeLinejoin="round" />
+    <Path
+      d={DOT_BODIES[shape]}
+      fill={fill}
+      stroke={fill}
+      strokeWidth={grow * 2}
+      strokeLinejoin="round"
+    />
   );
 }
 

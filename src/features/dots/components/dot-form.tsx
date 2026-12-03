@@ -14,6 +14,8 @@ import { DotFace } from './dot-face';
 
 /** The shapes to pick from: as large as their ring leaves room for in a 56pt square. */
 const SHAPE_SIZE = 44;
+/** Five squares to a row. */
+const SHAPES_WIDTH = 280;
 const PENCIL_SIZE = 14;
 
 export interface DotFormProps {
@@ -29,7 +31,7 @@ export interface DotFormProps {
 
 /**
  * What makes a dot (designs "New-Dot", "Coach-Settings"): its face as it will look with its
- * name under it, one of two shapes and one of twelve colours. The name is a line with a pencil
+ * name under it, a shape and one of twelve colours. The name is a line with a pencil
  * that turns into the field when tapped; a dot without a name shows the field from the start.
  */
 export function DotForm({ name, onChangeName, look, onChangeLook, dotSize, hint }: DotFormProps) {
@@ -81,7 +83,11 @@ export function DotForm({ name, onChangeName, look, onChangeLook, dotSize, hint 
           </Text>
         ) : null}
       </View>
-      <View className="flex-row justify-center gap-2" accessibilityRole="radiogroup">
+      <View
+        className="flex-row flex-wrap justify-center self-center"
+        style={{ width: SHAPES_WIDTH }}
+        accessibilityRole="radiogroup"
+      >
         {DOT_SHAPES.map((shape) => {
           const selected = shape === look.shape;
           return (

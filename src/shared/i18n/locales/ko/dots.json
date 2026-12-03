@@ -10,6 +10,13 @@
     "rename": "이름 변경",
     "shapes": {
       "squircle": "모양: 사각형",
+      "circle": "모양: 원",
+      "pill": "모양: 알약",
+      "egg": "모양: 달걀",
+      "triangle": "모양: 삼각형",
+      "pentagon": "모양: 오각형",
+      "arch": "모양: 아치",
+      "dome": "모양: 돔",
       "flower": "모양: 꽃"
     },
     "colors": {

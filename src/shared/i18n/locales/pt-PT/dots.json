@@ -10,6 +10,13 @@
     "rename": "Alterar nome",
     "shapes": {
       "squircle": "Forma: quadrado",
+      "circle": "Forma: círculo",
+      "pill": "Forma: pílula",
+      "egg": "Forma: ovo",
+      "triangle": "Forma: triângulo",
+      "pentagon": "Forma: pentágono",
+      "arch": "Forma: arco",
+      "dome": "Forma: cúpula",
       "flower": "Forma: flor"
     },
     "colors": {
