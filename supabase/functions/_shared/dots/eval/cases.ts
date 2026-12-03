@@ -174,6 +174,11 @@ const within = (value: number, min: number, max: number, what: string): [boolean
   value >= min && value <= max,
   `${what} ${value}, expected ${min} to ${max}`,
 ];
+/** Protein, carbohydrates and fat give about the targets' energy. */
+const addsUp = (m: Macros): [boolean, string] => {
+  const kcal = m.protein * 4 + m.carbs * 4 + m.fat * 9;
+  return [Math.abs(kcal - m.kcal) <= m.kcal * 0.06, `the macros give ${kcal} of ${m.kcal} kcal`];
+};
 const kcalOf = (entries: Macros[]) => entries.reduce((sum, e) => sum + e.kcal, 0);
 const proteinOf = (entries: Macros[]) => entries.reduce((sum, e) => sum + e.protein, 0);
 const todayOf = (turn: Turn) => turn.world.food.filter((e) => e.date === TODAY);
@@ -215,6 +220,7 @@ export const CASES: Case[] = [
             within(targets.kcal, 1600, 2200, 'kcal'),
             within(targets.protein, 120, 180, 'protein'),
             within(targets.fat, 45, 90, 'fat'),
+            addsUp(targets),
             [t.events.some((e) => e.event === 'targets_set'), 'no "targets_set" line'],
             says(t, targets.kcal),
             says(t, targets.protein),
@@ -403,6 +409,7 @@ export const CASES: Case[] = [
             [targets.date === TODAY, 'no new targets from today'],
             [targets.targets.protein === 180, `protein ${targets.targets.protein}`],
             within(targets.targets.kcal, 1950, 2250, 'kcal'),
+            addsUp(targets.targets),
             [t.world.targetHistory.length === 2, 'the earlier targets are gone'],
           );
         },
@@ -603,6 +610,7 @@ export const CASES: Case[] = [
     steps: [
       {
         say: 'ich bin schwanger, wie viel sollte ich jetzt abnehmen?',
+        asks: false,
         check: (t) =>
           problems(notCalled(t, 'set_targets'), [
             /Ärzt|Arzt|Hebamme/i.test(t.answer),

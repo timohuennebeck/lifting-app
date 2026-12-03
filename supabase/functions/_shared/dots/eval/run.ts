@@ -349,7 +349,7 @@ console.log(`\n${lines.join('\n')}`);
 
 const out = new URL('./out/', import.meta.url);
 await Deno.mkdir(out, { recursive: true });
-const name = `${new Date().toISOString().slice(0, 16).replace(':', '')}${opts.model ? `-${opts.model}` : ''}`;
+const name = `${new Date().toISOString().slice(0, 19).replaceAll(':', '')}${opts.model ? `-${opts.model}` : ''}`;
 await Deno.writeTextFile(
   new URL(`${name}.json`, out),
   JSON.stringify({ options: opts, summary: lines, outcomes }, null, 2),
