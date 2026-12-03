@@ -170,7 +170,7 @@ export function DotThreadScreen() {
         }}
       />
       <PushSheet
-        dot={dot}
+        dotName={dot.name}
         visible={pushOpen}
         onAllow={allowNotifications}
         onClose={() => setPushOpen(false)}
