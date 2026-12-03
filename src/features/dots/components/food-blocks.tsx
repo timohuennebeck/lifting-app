@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -9,11 +10,41 @@ import { Text } from '@/shared/ui/text';
 import type { Block } from '../lib/blocks';
 import { type MacroKey, MACROS, shareOf } from '../lib/macros';
 
+type LoggedBlock = Extract<Block, { type: 'logged' }>;
 type RemainingBlock = Extract<Block, { type: 'remaining' }>;
 type EntriesBlock = Extract<Block, { type: 'entries' }>;
 type RecapBlock = Extract<Block, { type: 'recap' }>;
 
 const whole = (value: number) => formatNumber(Math.round(value), 0);
+
+/** "484 kcal" or "28 g P". */
+const amountText = (t: TFunction<'dots'>, key: MacroKey, amount: string) =>
+  key === 'kcal' ? `${amount} kcal` : `${amount} g ${t(`blocks.short.${key}`)}`;
+
+/**
+ * "Eingetragen" under an answer that logged food: the energy and macros of what it logged, in
+ * the columns and colours of "Fehlt noch" below it.
+ */
+function Logged({ block }: { block: LoggedBlock }) {
+  const { t } = useTranslation('dots');
+  return (
+    <View className="gap-1.5">
+      <Text className="font-inter text-xs leading-4 text-subtle">{t('blocks.logged')}</Text>
+      <View className="flex-row gap-2">
+        {MACROS.map(({ key, color }) => (
+          <Text
+            key={key}
+            numberOfLines={1}
+            className="min-w-0 flex-1 font-inter-semibold text-caption tabular-nums"
+            style={{ color }}
+          >
+            {amountText(t, key, whole(block.added[key]))}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
+}
 
 /**
  * "Fehlt noch" under an answer that logged food: per macro what is left of the day's target, over
@@ -22,10 +53,8 @@ const whole = (value: number) => formatNumber(Math.round(value), 0);
  */
 function Remaining({ block }: { block: RemainingBlock }) {
   const { t } = useTranslation('dots');
-  const label = (key: MacroKey, left: number) => {
-    const amount = `${left < 0 ? '+' : ''}${whole(Math.abs(left))}`;
-    return key === 'kcal' ? `${amount} kcal` : `${amount} g ${t(`blocks.short.${key}`)}`;
-  };
+  const label = (key: MacroKey, left: number) =>
+    amountText(t, key, `${left < 0 ? '+' : ''}${whole(Math.abs(left))}`);
   return (
     <View className="gap-1.5">
       <Text className="font-inter text-xs leading-4 text-subtle">{t('blocks.remaining')}</Text>
@@ -132,6 +161,8 @@ function Entries({ block }: { block: EntriesBlock }) {
 /** What the app draws with an answer about the user's food. */
 export function FoodBlock({ block }: { block: Block }) {
   switch (block.type) {
+    case 'logged':
+      return <Logged block={block} />;
     case 'remaining':
       return <Remaining block={block} />;
     case 'recap':

@@ -19,6 +19,8 @@ import { PhotoTiles } from './photo-tiles';
 
 export interface ThreadComposerProps {
   dotName: string;
+  /** The calorie dot asks for a meal, any other dot for a message. */
+  asksForFood: boolean;
   value: string;
   onChangeText: (text: string) => void;
   onSend: () => void;
@@ -36,6 +38,7 @@ export interface ThreadComposerProps {
  */
 export function ThreadComposer({
   dotName,
+  asksForFood,
   value,
   onChangeText,
   onSend,
@@ -48,6 +51,8 @@ export function ThreadComposer({
   const [sourceOpen, setSourceOpen] = useState(false);
   const hasContent = value.trim().length > 0 || draft.photos.length > 0;
   const canSend = hasContent && !draft.preparing;
+  let placeholder = asksForFood ? t('chat.placeholder') : t('chat.messageTo', { name: dotName });
+  if (answering) placeholder = t('chat.answering', { name: dotName });
 
   async function take() {
     if ((await draft.take()) === 'denied') {
@@ -99,7 +104,7 @@ export function ThreadComposer({
         value={answering ? '' : value}
         onChangeText={onChangeText}
         maxLength={DOT_MESSAGE_MAX}
-        placeholder={answering ? t('chat.answering', { name: dotName }) : t('chat.placeholder')}
+        placeholder={placeholder}
         resting={answering}
         above={!answering && draft.photos.length ? <PhotoTiles draft={draft} /> : null}
         leading={

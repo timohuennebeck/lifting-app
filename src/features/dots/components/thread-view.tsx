@@ -49,8 +49,8 @@ function UserMessage({ text, photos, onOpenPhoto }: UserMessageProps) {
 }
 
 /**
- * A dot's message: its text, with a day's entries above it and what is left of the day or its
- * recap below.
+ * A dot's message: its text, with a day's entries above it and what it logged, what is left of
+ * the day or its recap below.
  */
 function DotMessage({ text, blocks }: { text: string; blocks: Block[] }) {
   const entries = blocks.filter((block) => block.type === 'entries');
@@ -80,7 +80,7 @@ export interface ThreadViewProps {
   onOpenRoutines: () => void;
   onOpenEdit: () => void;
   onOpenPhoto: (path: string) => void;
-  composer: Omit<ThreadComposerProps, 'dotName'>;
+  composer: Omit<ThreadComposerProps, 'dotName' | 'asksForFood'>;
 }
 
 /**
@@ -212,7 +212,7 @@ export function ThreadView({
       <Gradient from="top" size={FADE} />
       <KeyboardStickyView offset={{ closed: 0, opened: keyboardOffset }}>
         <View className="bg-bg" style={{ paddingBottom: footerInset }}>
-          <ThreadComposer dotName={dot.name} {...composer} />
+          <ThreadComposer dotName={dot.name} asksForFood={dot.builtin} {...composer} />
         </View>
       </KeyboardStickyView>
     </Screen>

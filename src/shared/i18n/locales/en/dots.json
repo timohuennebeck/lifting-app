@@ -85,6 +85,7 @@
   },
   "chat": {
     "placeholder": "Tell me what you ate",
+    "messageTo": "Message {{name}}",
     "answering": "{{name}} is writing …",
     "send": "Send",
     "stop": "Stop answer",
@@ -109,6 +110,7 @@
     "targetsMeta": "{{kcal}} kcal · {{protein}} g protein"
   },
   "blocks": {
+    "logged": "Logged",
     "remaining": "Still missing",
     "eatenToday": "Eaten today",
     "eatenYesterday": "Eaten yesterday",

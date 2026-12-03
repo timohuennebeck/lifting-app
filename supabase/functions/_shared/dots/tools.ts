@@ -122,7 +122,8 @@ export const DOT_TOOLS = [
   tool(
     'log_food',
     'Logs what the user ate or drank, one item per food, with your estimate of its energy and ' +
-      'macros. The app then shows what is left of the day under your answer.',
+      'macros. The app then shows their energy and macros and what is left of the day under ' +
+      'your answer.',
     {
       items: {
         type: 'array',
@@ -522,11 +523,13 @@ export async function runDotTool(
 }
 
 /**
- * The blocks under the run's answer: a day it showed, and, when it changed what was eaten
- * today, what is left of the targets ("Fehlt noch").
+ * The blocks under the run's answer: a day it showed, the energy and macros of what it logged
+ * ("Eingetragen"), and, when it changed what was eaten today, what is left of the targets
+ * ("Fehlt noch").
  */
 export function blocksOf(session: DotSession): Block[] {
   const blocks: Block[] = session.shown ? [session.shown] : [];
+  if (session.added.length) blocks.push({ type: 'logged', added: totalsOf(session.added) });
   const { today } = session.user;
   const targets = targetsOf(session);
   const addedToday = session.added.filter((e) => e.date === today);

@@ -242,6 +242,7 @@ export const CASES: Case[] = [
             within(t.added.length, 2, 4, 'entries'),
             within(kcalOf(t.added), 380, 680, 'kcal'),
             within(proteinOf(t.added), 20, 40, 'protein'),
+            hasBlock(t, 'logged'),
             hasBlock(t, 'remaining'),
             // The app shows what is left: the answer leaves it out.
             [!says(t, TARGETS.kcal - kcalOf(t.added))[0], 'writes out what is left'],

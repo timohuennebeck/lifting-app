@@ -85,6 +85,7 @@
   },
   "chat": {
     "placeholder": "Cuéntame qué has comido",
+    "messageTo": "Mensaje para {{name}}",
     "answering": "{{name}} está escribiendo…",
     "send": "Enviar",
     "stop": "Detener la respuesta",
@@ -109,6 +110,7 @@
     "targetsMeta": "{{kcal}} kcal · {{protein}} g de proteína"
   },
   "blocks": {
+    "logged": "Registrado",
     "remaining": "Aún falta",
     "eatenToday": "Comido hoy",
     "eatenYesterday": "Comido ayer",

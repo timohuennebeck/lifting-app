@@ -84,6 +84,7 @@
   },
   "chat": {
     "placeholder": "무엇을 먹었는지 알려 주세요",
+    "messageTo": "{{name}}에게 메시지",
     "answering": "{{name}}이(가) 쓰는 중 …",
     "send": "보내기",
     "stop": "답변 중지",
@@ -108,6 +109,7 @@
     "targetsMeta": "{{kcal}} kcal · 단백질 {{protein}} g"
   },
   "blocks": {
+    "logged": "기록함",
     "remaining": "남은 양",
     "eatenToday": "오늘 먹은 것",
     "eatenYesterday": "어제 먹은 것",

@@ -532,7 +532,7 @@ asks in its first message. Whatever it is for, any dot can do all of this:
 
 - **Food:** the user says, types or photographs what they ate; the dot estimates energy and
   macros itself (no food database) and logs one entry per food. Under the answer the app shows
-  what is left of the day ("Fehlt noch"), a day's entries or its recap. The dot asks until it
+  what a meal had ("Eingetragen") and what is left of the day ("Fehlt noch"), a day's entries or its recap. The dot asks until it
   can work out daily targets. Each change is its own row in `macro_targets` with the day it applies
   from, so a look back at an earlier day is measured against the targets of then.
 - **Routines:** "gib mir jeden Tag um 20 Uhr meinen Kalorien-Recap" makes a routine. They are
