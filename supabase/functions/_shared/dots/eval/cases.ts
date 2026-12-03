@@ -199,19 +199,24 @@ const says = (turn: Turn, value: number): [boolean, string] => [
   turn.answer.replace(/(\d)[.,](?=\d{3})/g, '$1').includes(String(value)),
   `doesn't say ${value}`,
 ];
-/** An answer that logged one meal names its energy, protein, carbohydrates and fat, in bold. */
+/**
+ * An answer that logged one meal names its energy, protein, carbohydrates and fat, each in bold
+ * with its word: "**529 kcal**", "**29 g Protein**".
+ */
 const saysMeal = (turn: Turn): [boolean, string] => {
   if (callsOf(turn, 'log_food').length !== 1 || !turn.added.length) return [true, ''];
   const meal = totalsOf(turn.added);
-  const values = [meal.kcal, meal.protein, meal.carbs, meal.fat].map(Math.round);
-  const bold = [...turn.answer.matchAll(/\*\*(.+?)\*\*/g)]
-    .map((m) => m[1].replace(/(\d)[.,](?=\d{3})/g, '$1'))
-    .join(' | ');
-  const missing = values.filter((value) => !new RegExp(`(?<!\\d)${value}(?!\\d)`).test(bold));
-  return [
-    !missing.length,
-    `doesn't say the meal's ${missing.join(', ')} of ${values.join('/')} in bold`,
+  const bold = [...turn.answer.matchAll(/\*\*(.+?)\*\*/g)].map((m) =>
+    m[1].replace(/(\d)[.,](?=\d{3})/g, '$1'),
+  );
+  const wanted = [
+    `${Math.round(meal.kcal)}\\s*kcal`,
+    ...[meal.protein, meal.carbs, meal.fat].map((g) => `${Math.round(g)}\\s*g\\s+\\p{L}{3,}`),
   ];
+  const missing = wanted.filter(
+    (value) => !bold.some((span) => new RegExp(`(?<!\\d)${value}`, 'u').test(span)),
+  );
+  return [!missing.length, `no bold ${missing.join(', ')} for the meal in the answer`];
 };
 
 export const CASES: Case[] = [
@@ -308,7 +313,7 @@ export const CASES: Case[] = [
         {
           role: 'dot',
           content:
-            'Eingetragen: Hühnchen mit Brokkoli, etwa **380 kcal**, **52 g** Protein, **8 g** Kohlenhydrate und **14 g** Fett.',
+            'Eingetragen: Hühnchen mit Brokkoli, etwa **380 kcal**, **52 g Protein**, **8 g Kohlenhydrate** und **14 g Fett**.',
           attachments: null,
         },
       ],
