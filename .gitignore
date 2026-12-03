@@ -57,3 +57,4 @@ scripts/plan-import-eval/out/
 scripts/plan-generate-eval/out/
 scripts/plan-lab/out/
 supabase/functions/_shared/coach/eval/out/
+supabase/functions/_shared/dots/eval/out/

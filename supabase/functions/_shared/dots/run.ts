@@ -27,7 +27,15 @@ import { loadCatalog, loadEquipment } from '../plans.ts';
 import { BUILTIN_DOT_NAME } from './builtin.ts';
 import { type DotStreamEvent, runDot } from './chat.ts';
 import { type FoodRow, type Macros, toEntries } from './nutrition.ts';
-import { type DotContext, contextText } from './prompt.ts';
+import {
+  type AppNote,
+  appNote,
+  contextText,
+  type DotContext,
+  historyInput,
+  messageInput,
+  type PastMessage,
+} from './prompt.ts';
 import { isTimeZone, localParts } from './schedule.ts';
 import { blocksOf, type DotSession, type RoutineState } from './tools.ts';
 
@@ -98,12 +106,6 @@ interface TargetRow {
   protein_g: number;
   carbs_g: number;
   fat_g: number;
-}
-
-interface MessageRow {
-  role: 'user' | 'dot';
-  content: string;
-  attachments: string[] | null;
 }
 
 const usageColumns = (usage: CoachUsage, ms: number, model: string) => ({
@@ -185,17 +187,6 @@ async function photoUrl(path: string) {
   const { data, error } = await admin.storage.from(PHOTO_BUCKET).download(path);
   if (error || !data) throw error ?? new Error(`Photo ${path} is missing`);
   return `data:image/jpeg;base64,${encodeBase64(new Uint8Array(await data.arrayBuffer()))}`;
-}
-
-const photosNote = (count: number) => (count ? `[${count} photo${count > 1 ? 's' : ''}]` : '');
-
-/** What the app tells the model to write when the dot writes by itself. */
-function appNote(turn: DotTurn, silentDays: number) {
-  if (turn.kind === 'intro') return '[App: The user just made you. Write your first message.]';
-  if (turn.kind === 'routine') {
-    return `[App: Your routine "${turn.routine!.title}" is due. What to write: ${turn.routine!.instruction}]`;
-  }
-  return `[App: The user has not written to you for ${silentDays} day${silentDays === 1 ? '' : 's'}. Write a check-in.]`;
 }
 
 export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
@@ -317,7 +308,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   ]);
   session.days.set(user.today, today);
 
-  const history = ((recent.data ?? []) as MessageRow[]).reverse();
+  const history = ((recent.data ?? []) as PastMessage[]).reverse();
   const latestWeight = weight.data?.[0];
   const context: DotContext = {
     firstName: profile.first_name,
@@ -335,12 +326,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
     knowsUser: history.some((m) => m.role === 'user'),
   };
 
-  const input: unknown[] = history.map((m) => ({
-    role: m.role === 'dot' ? 'assistant' : 'user',
-    content: [m.content, m.role === 'user' ? photosNote(m.attachments?.length ?? 0) : '']
-      .filter(Boolean)
-      .join(' '),
-  }));
+  const input = historyInput(history);
   if (turn.kind === 'chat') {
     const { text, attachments } = turn.message!;
     let photos: string[];
@@ -350,17 +336,17 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
       console.error('Reading a photo failed', error);
       return { ok: false, error: 'failed', billed: false };
     }
-    input.push({
-      role: 'user',
-      content: [
-        ...(text ? [{ type: 'input_text', text }] : []),
-        ...photos.map((image_url) => ({ type: 'input_image', image_url })),
-      ],
-    });
+    input.push(messageInput(text, photos));
   } else {
     const since = state.data?.last_user_message_at ?? dot.data.created_at;
     const silentDays = Math.max(1, Math.floor((now.getTime() - Date.parse(since)) / 86_400_000));
-    input.push({ role: 'user', content: appNote(turn, silentDays) });
+    const note: AppNote =
+      turn.kind === 'routine'
+        ? { kind: 'routine', ...turn.routine! }
+        : turn.kind === 'intro'
+          ? { kind: 'intro' }
+          : { kind: 'checkin', silentDays };
+    input.push({ role: 'user', content: appNote(note) });
   }
 
   const started = performance.now();

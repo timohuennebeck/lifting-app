@@ -71,6 +71,49 @@ export interface DotContext {
   knowsUser: boolean;
 }
 
+/** A message of the chat as it is saved. */
+export interface PastMessage {
+  role: 'user' | 'dot';
+  content: string;
+  attachments: string[] | null;
+}
+
+const photosNote = (count: number) => (count ? `[${count} photo${count > 1 ? 's' : ''}]` : '');
+
+/** Earlier messages as the model reads them back; of a message's photos only how many. */
+export const historyInput = (history: PastMessage[]): unknown[] =>
+  history.map((m) => ({
+    role: m.role === 'dot' ? 'assistant' : 'user',
+    content: [m.content, m.role === 'user' ? photosNote(m.attachments?.length ?? 0) : '']
+      .filter(Boolean)
+      .join(' '),
+  }));
+
+/** The user's new message with its photos as data URLs. */
+export const messageInput = (text: string, photos: string[]) => ({
+  role: 'user',
+  content: [
+    ...(text ? [{ type: 'input_text', text }] : []),
+    ...photos.map((image_url) => ({ type: 'input_image', image_url })),
+  ],
+});
+
+/** Why a dot writes by itself. */
+export type AppNote =
+  | { kind: 'intro' }
+  | { kind: 'routine'; title: string; instruction: string }
+  | { kind: 'checkin'; silentDays: number };
+
+/** What the app tells the model to write then, in the user's place. */
+export function appNote(note: AppNote) {
+  if (note.kind === 'intro') return '[App: The user just made you. Write your first message.]';
+  if (note.kind === 'routine') {
+    return `[App: Your routine "${note.title}" is due. What to write: ${note.instruction}]`;
+  }
+  const days = note.silentDays;
+  return `[App: The user has not written to you for ${days} day${days === 1 ? '' : 's'}. Write a check-in.]`;
+}
+
 const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 /** "Wednesday" for a calendar day (YYYY-MM-DD). */

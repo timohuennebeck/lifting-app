@@ -1,7 +1,8 @@
 // Which OpenAI model each feature asks, with its reasoning effort and Fast mode, all in one place.
 // A change here reaches the hosted project with a deploy of the functions that use it.
 // npm run plan:lab compares models and efforts for the plan generation; npm run plan:eval checks
-// the reading of plans and spoken exercises, npm run coach:eval the coach.
+// the reading of plans and spoken exercises, npm run coach:eval the coach, npm run dots:eval the
+// dots.
 // Plain TypeScript without Deno APIs, so the plan lab can read it too.
 
 /** How a feature asks OpenAI. */

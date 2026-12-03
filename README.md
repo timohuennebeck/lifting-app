@@ -102,6 +102,7 @@ AI agents: see `AGENTS.md`.
 - `npm run plan:eval` and `npm run plan:generate-eval`: plan import and plan generation tests (see
   below); `npm run plan:lab`: builds a page that compares ways of generating a plan
 - `npm run coach:eval`: tests the coach's answers (see Coach)
+- `npm run dots:eval`: tests the dots' conversations (see Dots)
 - `npm run suggestions:eval`: the live workout's suggestions on simulated lifters (see Set
   suggestions)
 - `npm run apple:ids`: App IDs in the Apple developer account (see Sign in with Apple)
@@ -583,8 +584,14 @@ How it runs:
   bucket (the app removes them, again at the next launch if the phone was offline); the food it
   logged stays with the account.
 - **Testing:** `npm run functions:test` covers the schedule, the tools on a session and the chat
-  loop with OpenAI faked (`_shared/dots/dots.test.ts`). There is no eval against the real
-  model yet.
+  loop with OpenAI faked (`_shared/dots/dots.test.ts`). `npm run dots:eval` (needs Deno and
+  `OPENAI_API_KEY`) holds 24 conversations with the real models
+  (`supabase/functions/_shared/dots/eval/`): a dot's data lives in memory instead of the
+  database, each turn runs with the rules, context and tools of the functions and is saved into
+  that memory. It checks every answer: the right tools with sensible values (a breakfast's
+  calories, targets for the made-up user, a routine's time and weekdays), the user's language and
+  a short answer without lists or emoji. It doesn't cover the functions' own code around a run
+  (limits, saving, push), which needs the database.
 
 The Sätze and Körper tabs became the two pages of one tab, Fortschritt, with the exercise page's
 underlined top tabs (`src/features/progress`); the tab bar is Training, Fortschritt, Dot, Profil.
