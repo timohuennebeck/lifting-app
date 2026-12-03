@@ -199,14 +199,19 @@ const says = (turn: Turn, value: number): [boolean, string] => [
   turn.answer.replace(/(\d)[.,](?=\d{3})/g, '$1').includes(String(value)),
   `doesn't say ${value}`,
 ];
-/** An answer that logged one meal names its energy, protein, carbohydrates and fat. */
+/** An answer that logged one meal names its energy, protein, carbohydrates and fat, in bold. */
 const saysMeal = (turn: Turn): [boolean, string] => {
   if (callsOf(turn, 'log_food').length !== 1 || !turn.added.length) return [true, ''];
   const meal = totalsOf(turn.added);
   const values = [meal.kcal, meal.protein, meal.carbs, meal.fat].map(Math.round);
-  const answer = turn.answer.replace(/(\d)[.,](?=\d{3})/g, '$1');
-  const missing = values.filter((value) => !new RegExp(`(?<!\\d)${value}(?!\\d)`).test(answer));
-  return [!missing.length, `doesn't say the meal's ${missing.join(', ')} of ${values.join('/')}`];
+  const bold = [...turn.answer.matchAll(/\*\*(.+?)\*\*/g)]
+    .map((m) => m[1].replace(/(\d)[.,](?=\d{3})/g, '$1'))
+    .join(' | ');
+  const missing = values.filter((value) => !new RegExp(`(?<!\\d)${value}(?!\\d)`).test(bold));
+  return [
+    !missing.length,
+    `doesn't say the meal's ${missing.join(', ')} of ${values.join('/')} in bold`,
+  ];
 };
 
 export const CASES: Case[] = [
@@ -303,7 +308,7 @@ export const CASES: Case[] = [
         {
           role: 'dot',
           content:
-            'Eingetragen: Hühnchen mit Brokkoli, etwa **380 kcal**, 52 g Protein, 8 g Kohlenhydrate und 14 g Fett.',
+            'Eingetragen: Hühnchen mit Brokkoli, etwa **380 kcal**, **52 g** Protein, **8 g** Kohlenhydrate und **14 g** Fett.',
           attachments: null,
         },
       ],
