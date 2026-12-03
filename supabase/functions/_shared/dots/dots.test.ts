@@ -110,12 +110,12 @@ Deno.test('log_food: adds the entries and shows what is left of the day', async 
   const s = session();
   const result = await runDotTool('log_food', { items: [CHICKEN], date: null, time: null }, s);
   assertEquals(result.logged, [{ id: 'new-1', name: 'Hühnchen mit Brokkoli', kcal: 520 }]);
+  assertEquals(result.logged_total, { kcal: 520, protein_g: 48, carbs_g: 22, fat_g: 24 });
   assertEquals(result.day_total, { kcal: 920, protein_g: 68, carbs_g: 32, fat_g: 29.4 });
   assertEquals(result.remaining, { kcal: 1480, protein_g: 92, carbs_g: 228, fat_g: 40.6 });
   assertEquals(s.added.length, 1);
   assertEquals(s.added[0].time, '13:05');
   assertEquals(blocksOf(s), [
-    { type: 'logged', added: { kcal: 520, protein: 48, carbs: 22, fat: 24.4 } },
     {
       type: 'remaining',
       targets: { kcal: 2400, protein: 160, carbs: 260, fat: 70 },
@@ -139,14 +139,12 @@ Deno.test('log_food: mistakes come back as errors and log nothing', async () => 
   assertEquals(blocksOf(s), []);
 });
 
-Deno.test('log_food: without targets it logs and shows only what it logged', async () => {
+Deno.test('log_food: without targets it logs and shows nothing under the answer', async () => {
   const s = session({ targets: null, targetHistory: [] });
   const result = await runDotTool('log_food', { items: [CHICKEN], date: null, time: '12:30' }, s);
   assertEquals(result.remaining, null);
   assertEquals(s.added[0].time, '12:30');
-  assertEquals(blocksOf(s), [
-    { type: 'logged', added: { kcal: 520, protein: 48, carbs: 22, fat: 24.4 } },
-  ]);
+  assertEquals(blocksOf(s), []);
 });
 
 Deno.test('remove_food: a saved entry is removed, one logged in this run just goes', async () => {

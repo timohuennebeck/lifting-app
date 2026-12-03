@@ -109,7 +109,6 @@
     "targetsMeta": "{{kcal}} kcal · 단백질 {{protein}} g"
   },
   "blocks": {
-    "logged": "기록함",
     "remaining": "남은 양",
     "eatenToday": "오늘 먹은 것",
     "eatenYesterday": "어제 먹은 것",

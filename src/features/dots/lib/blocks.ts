@@ -16,8 +16,6 @@ export interface EntryLine {
 }
 
 export type Block =
-  /** "Eingetragen": the energy and macros of what this answer logged. */
-  | { type: 'logged'; added: Macros }
   /** "Fehlt noch": the day's targets, what was eaten before this answer and what it added. */
   | { type: 'remaining'; targets: Macros; before: Macros; added: Macros }
   /** A day's entries as a list. */
@@ -55,7 +53,6 @@ const isEntryLine = (value: unknown): value is EntryLine =>
 function toBlock(value: unknown): Block | null {
   if (!isObject(value)) return null;
   const { type, date } = value;
-  if (type === 'logged') return isMacros(value.added) ? { type, added: value.added } : null;
   if (type === 'remaining') {
     const { targets, before, added } = value;
     return isMacros(targets) && isMacros(before) && isMacros(added)

@@ -21,8 +21,6 @@ export interface FoodEntry extends Macros {
 
 /** What the app draws under an answer. */
 export type Block =
-  /** "Eingetragen": the energy and macros of what this answer logged. */
-  | { type: 'logged'; added: Macros }
   /** "Fehlt noch": the day's targets, what was eaten before this answer and what it added. */
   | { type: 'remaining'; targets: Macros; before: Macros; added: Macros }
   /** A day's entries as a list. */

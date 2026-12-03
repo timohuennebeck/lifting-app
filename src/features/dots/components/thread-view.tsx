@@ -49,8 +49,8 @@ function UserMessage({ text, photos, onOpenPhoto }: UserMessageProps) {
 }
 
 /**
- * A dot's message: its text, with a day's entries above it and what it logged, what is left of
- * the day or its recap below.
+ * A dot's message: its text, with a day's entries above it and what is left of the day or its
+ * recap below.
  */
 function DotMessage({ text, blocks }: { text: string; blocks: Block[] }) {
   const entries = blocks.filter((block) => block.type === 'entries');

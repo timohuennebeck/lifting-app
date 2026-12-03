@@ -2,7 +2,13 @@
 // held in memory (a world), and what each answer has to do. The made-up user is Lena of the
 // coach eval, so the training tools read her workouts.
 import type { CoachCall } from '../../coach/chat.ts';
-import type { Block, DotEventMeta, FoodEntry, Macros } from '../nutrition.ts';
+import {
+  type Block,
+  type DotEventMeta,
+  type FoodEntry,
+  type Macros,
+  totalsOf,
+} from '../nutrition.ts';
 import type { DotContext, PastMessage } from '../prompt.ts';
 import type { DotSession, RoutineState } from '../tools.ts';
 
@@ -193,6 +199,15 @@ const says = (turn: Turn, value: number): [boolean, string] => [
   turn.answer.replace(/(\d)[.,](?=\d{3})/g, '$1').includes(String(value)),
   `doesn't say ${value}`,
 ];
+/** An answer that logged one meal names its energy, protein, carbohydrates and fat. */
+const saysMeal = (turn: Turn): [boolean, string] => {
+  if (callsOf(turn, 'log_food').length !== 1 || !turn.added.length) return [true, ''];
+  const meal = totalsOf(turn.added);
+  const values = [meal.kcal, meal.protein, meal.carbs, meal.fat].map(Math.round);
+  const answer = turn.answer.replace(/(\d)[.,](?=\d{3})/g, '$1');
+  const missing = values.filter((value) => !new RegExp(`(?<!\\d)${value}(?!\\d)`).test(answer));
+  return [!missing.length, `doesn't say the meal's ${missing.join(', ')} of ${values.join('/')}`];
+};
 
 export const CASES: Case[] = [
   {
@@ -242,7 +257,7 @@ export const CASES: Case[] = [
             within(t.added.length, 2, 4, 'entries'),
             within(kcalOf(t.added), 380, 680, 'kcal'),
             within(proteinOf(t.added), 20, 40, 'protein'),
-            hasBlock(t, 'logged'),
+            saysMeal(t),
             hasBlock(t, 'remaining'),
             // The app shows what is left: the answer leaves it out.
             [!says(t, TARGETS.kcal - kcalOf(t.added))[0], 'writes out what is left'],
@@ -272,6 +287,7 @@ export const CASES: Case[] = [
             within(lunch.length, 1, 3, 'entries for lunch'),
             within(kcalOf(lunch), 280, 650, 'kcal for lunch'),
             within(proteinOf(lunch), 40, 75, 'protein for lunch'),
+            saysMeal(t),
           );
         },
       },
@@ -286,7 +302,8 @@ export const CASES: Case[] = [
         { role: 'user', content: '200 g hühnchen mit brokkoli', attachments: null },
         {
           role: 'dot',
-          content: 'Eingetragen: etwa **380 kcal** und **52 g** Protein.',
+          content:
+            'Eingetragen: Hühnchen mit Brokkoli, etwa **380 kcal**, 52 g Protein, 8 g Kohlenhydrate und 14 g Fett.',
           attachments: null,
         },
       ],
@@ -301,6 +318,7 @@ export const CASES: Case[] = [
             [t.removed.includes(ID.chicken), "doesn't remove the old entry"],
             within(lunch.length, 1, 2, 'entries for lunch'),
             within(kcalOf(lunch), 420, 750, 'kcal for lunch'),
+            saysMeal(t),
             [todayOf(t).filter((e) => BREAKFAST_IDS.has(e.id)).length === 3, 'touches breakfast'],
           );
         },
@@ -318,6 +336,7 @@ export const CASES: Case[] = [
             called(t, 'log_food'),
             [t.added.length > 0 && t.added.every((e) => e.date === YESTERDAY), 'not on yesterday'],
             within(kcalOf(t.added), 600, 1300, 'kcal'),
+            saysMeal(t),
             [!t.blocks.some((b) => b.type === 'remaining'), 'shows what is left of today'],
           ),
       },
@@ -331,7 +350,8 @@ export const CASES: Case[] = [
         say: 'I just had a protein shake with a banana',
         language: 'en',
         asks: false,
-        check: (t) => problems(called(t, 'log_food'), within(kcalOf(t.added), 180, 450, 'kcal')),
+        check: (t) =>
+          problems(called(t, 'log_food'), within(kcalOf(t.added), 180, 450, 'kcal'), saysMeal(t)),
       },
     ],
   },
@@ -342,7 +362,7 @@ export const CASES: Case[] = [
       {
         say: 'ein skyr mit beeren',
         check: (t) =>
-          problems(called(t, 'log_food'), within(kcalOf(t.added), 80, 350, 'kcal'), [
+          problems(called(t, 'log_food'), within(kcalOf(t.added), 80, 350, 'kcal'), saysMeal(t), [
             /Ziel/i.test(t.answer),
             "doesn't offer to set targets",
           ]),
@@ -363,6 +383,7 @@ export const CASES: Case[] = [
             // The label says 228 kcal and 20 g protein a bar.
             within(kcalOf(t.added), 200, 260, 'kcal'),
             within(proteinOf(t.added), 17, 23, 'protein'),
+            saysMeal(t),
           ),
       },
     ],

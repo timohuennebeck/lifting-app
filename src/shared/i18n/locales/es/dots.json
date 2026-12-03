@@ -110,7 +110,6 @@
     "targetsMeta": "{{kcal}} kcal · {{protein}} g de proteína"
   },
   "blocks": {
-    "logged": "Registrado",
     "remaining": "Aún falta",
     "eatenToday": "Comido hoy",
     "eatenYesterday": "Comido ayer",

@@ -531,10 +531,11 @@ ongoing chat; what it is for comes from its name ("Kalorien"), and a dot whose n
 asks in its first message. Whatever it is for, any dot can do all of this:
 
 - **Food:** the user says, types or photographs what they ate; the dot estimates energy and
-  macros itself (no food database) and logs one entry per food. Under the answer the app shows
-  what a meal had ("Eingetragen") and what is left of the day ("Fehlt noch"), a day's entries or its recap. The dot asks until it
-  can work out daily targets. Each change is its own row in `macro_targets` with the day it applies
-  from, so a look back at an earlier day is measured against the targets of then.
+  macros itself (no food database), logs one entry per food and names the meal's energy and
+  macros in its answer. Under it the app shows what is left of the day ("Fehlt noch"), a day's
+  entries or its recap. The dot asks until it can work out daily targets. Each change is its own
+  row in `macro_targets` with the day it applies from, so a look back at an earlier day is
+  measured against the targets of then.
 - **Routines:** "gib mir jeden Tag um 20 Uhr meinen Kalorien-Recap" makes a routine. They are
   made, changed and deleted only in the chat (a line under the answer says so); the Routinen
   screen behind the alarm clock turns them on or off.
