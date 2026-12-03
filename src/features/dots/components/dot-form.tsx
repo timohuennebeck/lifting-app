@@ -14,8 +14,8 @@ import { DotFace } from './dot-face';
 
 /** The shapes to pick from: as large as their ring leaves room for in a 56pt square. */
 const SHAPE_SIZE = 44;
-/** Five squares to a row. */
-const SHAPES_WIDTH = 280;
+/** Four squares to a row. */
+const SHAPES_WIDTH = 224;
 const PENCIL_SIZE = 14;
 
 export interface DotFormProps {

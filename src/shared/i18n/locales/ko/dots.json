@@ -16,7 +16,6 @@
       "triangle": "모양: 삼각형",
       "pentagon": "모양: 오각형",
       "arch": "모양: 아치",
-      "dome": "모양: 돔",
       "flower": "모양: 꽃"
     },
     "colors": {

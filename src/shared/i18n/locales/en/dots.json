@@ -16,7 +16,6 @@
       "triangle": "Shape: triangle",
       "pentagon": "Shape: pentagon",
       "arch": "Shape: arch",
-      "dome": "Shape: dome",
       "flower": "Shape: flower"
     },
     "colors": {
