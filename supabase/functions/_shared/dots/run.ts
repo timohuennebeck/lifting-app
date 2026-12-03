@@ -26,7 +26,7 @@ import { isAppLanguage } from '../plan-events.ts';
 import { loadCatalog, loadEquipment } from '../plans.ts';
 import { BUILTIN_DOT_NAME } from './builtin.ts';
 import { type DotStreamEvent, runDot } from './chat.ts';
-import { type FoodRow, type Macros, toEntries } from './nutrition.ts';
+import { type FoodRow, toEntries } from './nutrition.ts';
 import {
   type AppNote,
   appNote,
@@ -37,7 +37,7 @@ import {
   type PastMessage,
 } from './prompt.ts';
 import { isTimeZone, localParts } from './schedule.ts';
-import { blocksOf, type DotSession, type RoutineState } from './tools.ts';
+import { blocksOf, changesOf, type DotSession, type RoutineState } from './tools.ts';
 
 export const PHOTO_BUCKET = 'dot-photos';
 /** Earlier messages of the chat the model reads back. */
@@ -381,20 +381,6 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
   if (turn.signal?.aborted) return { ok: false, error: 'failed', billed: true };
 
   const blocks = blocksOf(session);
-  const routineItems = session.routineOps.map((op) =>
-    op.op === 'delete'
-      ? { op: 'delete', id: op.id }
-      : {
-          op: op.op,
-          id: op.routine.id,
-          title: op.routine.title,
-          instruction: op.routine.instruction,
-          time: op.routine.time,
-          weekdays: op.routine.weekdays,
-          time_zone: op.routine.timeZone,
-          next_run_at: op.routine.nextRunAt,
-        },
-  );
   const { error } = await admin.rpc('save_dot_reply', {
     p_run_id: turn.runId,
     p_user_id: userId,
@@ -414,30 +400,7 @@ export async function runDotTurn(turn: DotTurn): Promise<DotTurnResult> {
       origin: turn.kind,
       meta: blocks.length ? { blocks } : null,
     },
-    p_events: session.events.map((meta) => ({ id: crypto.randomUUID(), meta })),
-    p_food_add: session.added.map((e) => ({
-      id: e.id,
-      date: e.date,
-      time: e.time,
-      name: e.name,
-      amount: e.amount,
-      kcal: e.kcal,
-      protein_g: e.protein,
-      carbs_g: e.carbs,
-      fat_g: e.fat,
-    })),
-    p_food_remove: session.removed,
-    p_targets: session.newTargets
-      ? {
-          date: user.today,
-          kcal: session.newTargets.kcal,
-          protein_g: session.newTargets.protein,
-          carbs_g: session.newTargets.carbs,
-          fat_g: session.newTargets.fat,
-        }
-      : null,
-    p_purpose: session.newPurpose,
-    p_routines: routineItems,
+    ...changesOf(session),
     // Only the app knows the phone's time zone.
     p_time_zone: isTimeZone(turn.timeZone) ? turn.timeZone : null,
     p_calls: reply.calls,

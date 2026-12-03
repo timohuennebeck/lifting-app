@@ -542,3 +542,47 @@ export function blocksOf(session: DotSession): Block[] {
   }
   return blocks;
 }
+
+/** What the run changed, as save_dot_reply takes it. */
+export function changesOf(session: DotSession) {
+  const targets = session.newTargets;
+  return {
+    p_events: session.events.map((meta) => ({ id: session.newId(), meta })),
+    p_food_add: session.added.map((e) => ({
+      id: e.id,
+      date: e.date,
+      time: e.time,
+      name: e.name,
+      amount: e.amount,
+      kcal: e.kcal,
+      protein_g: e.protein,
+      carbs_g: e.carbs,
+      fat_g: e.fat,
+    })),
+    p_food_remove: session.removed,
+    p_targets: targets
+      ? {
+          date: session.user.today,
+          kcal: targets.kcal,
+          protein_g: targets.protein,
+          carbs_g: targets.carbs,
+          fat_g: targets.fat,
+        }
+      : null,
+    p_purpose: session.newPurpose,
+    p_routines: session.routineOps.map((op) =>
+      op.op === 'delete'
+        ? { op: 'delete', id: op.id }
+        : {
+            op: op.op,
+            id: op.routine.id,
+            title: op.routine.title,
+            instruction: op.routine.instruction,
+            time: op.routine.time,
+            weekdays: op.routine.weekdays,
+            time_zone: op.routine.timeZone,
+            next_run_at: op.routine.nextRunAt,
+          },
+    ),
+  };
+}

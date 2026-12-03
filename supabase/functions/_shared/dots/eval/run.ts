@@ -18,7 +18,7 @@ import { type ModelChoice, MODELS } from '../../models.ts';
 import { runDot } from '../chat.ts';
 import type { Block, DotEventMeta } from '../nutrition.ts';
 import { type AppNote, appNote, contextText, historyInput, messageInput } from '../prompt.ts';
-import { blocksOf, type DotSession } from '../tools.ts';
+import { blocksOf, changesOf, type DotSession } from '../tools.ts';
 import { type Case, CASES, type Step, type Turn, type World } from './cases.ts';
 
 /** $ per million tokens (input, cached input, output), from third-party listings: check OpenAI's page. */
@@ -168,6 +168,8 @@ interface TurnRecord {
   answer: string;
   blocks: Block[];
   events: DotEventMeta[];
+  /** What the function would hand to save_dot_reply. */
+  saved: ReturnType<typeof changesOf>;
   problems: string[];
   seconds: number;
 }
@@ -250,6 +252,7 @@ async function runCase(c: Case, run: number): Promise<Outcome> {
         answer: reply.answer,
         blocks: turn.blocks,
         events: turn.events,
+        saved: changesOf(session),
         problems: [...general(step, reply.answer, reply.calls), ...(step.check?.(turn) ?? [])],
         seconds,
       });
