@@ -185,6 +185,35 @@ interface Outcome {
   error?: string;
 }
 
+/** One turn on a fresh session read from the world: what was said, and the model's reply. */
+async function runStep(step: Step, world: World, model: ModelChoice) {
+  const session = sessionOf(world);
+  const input = historyInput(world.messages.slice(-HISTORY_MESSAGES));
+  let said: string;
+  if (step.say != null) {
+    said = step.say;
+    input.push(messageInput(step.say, await Promise.all((step.photos ?? []).map(photoUrl))));
+  } else {
+    said = appNote(noteOf(step, world));
+    input.push({ role: 'user', content: said });
+  }
+  const started = performance.now();
+  const reply = await runDot({
+    session,
+    context: contextText(session, {
+      ...world.context,
+      knowsUser: world.messages.some((m) => m.role === 'user'),
+    }),
+    input,
+    model: model.name,
+    effort: model.reasoningEffort === 'none' ? null : model.reasoningEffort,
+    fast: model.fast,
+    tools: step.app !== 'checkin',
+    timeoutMs: TIMEOUT_MS,
+  });
+  return { session, said, reply, seconds: (performance.now() - started) / 1000 };
+}
+
 async function runCase(c: Case, run: number): Promise<Outcome> {
   let world = c.world;
   const turns: TurnRecord[] = [];
@@ -202,63 +231,46 @@ async function runCase(c: Case, run: number): Promise<Outcome> {
   });
 
   for (const step of c.steps) {
-    const session = sessionOf(world);
     const model = modelOf(step);
-    const input = historyInput(world.messages.slice(-HISTORY_MESSAGES));
-    let said: string;
-    try {
-      if (step.say != null) {
-        said = step.say;
-        input.push(messageInput(step.say, await Promise.all((step.photos ?? []).map(photoUrl))));
-      } else {
-        said = appNote(noteOf(step, world));
-        input.push({ role: 'user', content: said });
+    let ran: Awaited<ReturnType<typeof runStep>> | null = null;
+    let failure = '';
+    // A request the network dropped is tried once more, from the turn's start.
+    for (let attempt = 0; attempt < 2 && !ran; attempt++) {
+      try {
+        ran = await runStep(step, world, model);
+      } catch (error) {
+        failure = String(error);
       }
-      const started = performance.now();
-      const reply = await runDot({
-        session,
-        context: contextText(session, {
-          ...world.context,
-          knowsUser: world.messages.some((m) => m.role === 'user'),
-        }),
-        input,
-        model: model.name,
-        effort: model.reasoningEffort === 'none' ? null : model.reasoningEffort,
-        fast: model.fast,
-        tools: step.app !== 'checkin',
-        timeoutMs: TIMEOUT_MS,
-      });
-      const seconds = (performance.now() - started) / 1000;
-      usage.push(reply.usage);
-      const spent = costOf(reply.usage, model);
-      cost = cost === null || spent === null ? null : cost + spent;
-      if ('error' in reply) return outcome(`${reply.error} ${reply.detail ?? ''}`.trim());
-
-      world = savedWorld(world, session, step, reply.answer);
-      const turn: Turn = {
-        answer: reply.answer,
-        calls: reply.calls,
-        blocks: blocksOf(session),
-        events: session.events,
-        added: session.added,
-        removed: session.removed,
-        world,
-      };
-      turns.push({
-        said,
-        photos: step.photos ?? [],
-        model: model.name,
-        calls: reply.calls,
-        answer: reply.answer,
-        blocks: turn.blocks,
-        events: turn.events,
-        saved: changesOf(session),
-        problems: [...general(step, reply.answer, reply.calls), ...(step.check?.(turn) ?? [])],
-        seconds,
-      });
-    } catch (error) {
-      return outcome(String(error));
     }
+    if (!ran) return outcome(failure);
+    const { session, said, reply, seconds } = ran;
+    usage.push(reply.usage);
+    const spent = costOf(reply.usage, model);
+    cost = cost === null || spent === null ? null : cost + spent;
+    if ('error' in reply) return outcome(`${reply.error} ${reply.detail ?? ''}`.trim());
+
+    world = savedWorld(world, session, step, reply.answer);
+    const turn: Turn = {
+      answer: reply.answer,
+      calls: reply.calls,
+      blocks: blocksOf(session),
+      events: session.events,
+      added: session.added,
+      removed: session.removed,
+      world,
+    };
+    turns.push({
+      said,
+      photos: step.photos ?? [],
+      model: model.name,
+      calls: reply.calls,
+      answer: reply.answer,
+      blocks: turn.blocks,
+      events: turn.events,
+      saved: changesOf(session),
+      problems: [...general(step, reply.answer, reply.calls), ...(step.check?.(turn) ?? [])],
+      seconds,
+    });
   }
   return outcome();
 }
