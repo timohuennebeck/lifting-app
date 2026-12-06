@@ -70,13 +70,40 @@ function failureOf(status: number, body: ErrorBody) {
   return new DotsError(REFUSALS[body.error ?? ''] ?? 'failed');
 }
 
+/** The function gives up on an answer after 60 s; a call still open after this has hung. */
+const DEADLINE_MS = 90_000;
+
 /**
  * Asks the dots-chat Edge Function, which streams the answer as server-sent events; `onEvent`
  * gets each. Resolves "saved" once the answer is saved, or "exists" when a first message was
  * asked for and the dot has written already. Throws a DotsError with the reason when there
- * is no answer, also when the stream breaks off; once `signal` stops it, the error doesn't matter.
+ * is no answer, also when the stream breaks off or hangs; once `signal` stops it, the error
+ * doesn't matter.
  */
-export async function streamReply(
+export function streamReply(
+  input: ThreadRequest,
+  onEvent: (event: ThreadEvent) => void,
+  signal: AbortSignal,
+) {
+  const call = new AbortController();
+  const stop = () => call.abort();
+  signal.addEventListener('abort', stop);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const hung = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      console.warn(`dots-chat gave no answer within ${DEADLINE_MS / 1000} s`);
+      reject(new DotsError('failed'));
+      call.abort();
+    }, DEADLINE_MS);
+  });
+  // Whichever comes first: the answer, a failure, or the deadline.
+  return Promise.race([ask(input, onEvent, call.signal), hung]).finally(() => {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', stop);
+  });
+}
+
+async function ask(
   input: ThreadRequest,
   onEvent: (event: ThreadEvent) => void,
   signal: AbortSignal,
