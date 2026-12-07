@@ -19,6 +19,7 @@ import type { ThreadMessage } from '../data/dot-thread';
 import type { Dot } from '../data/dots';
 import { useThreadFormat } from '../hooks/use-thread-format';
 import type { Block } from '../lib/blocks';
+import { DOT_COLORS } from '../lib/looks';
 import { threadRows } from '../lib/thread-rows';
 import type { PendingTurn } from '../stores/thread-store';
 import { DotFace } from './dot-face';
@@ -35,15 +36,17 @@ const TYPING_FLASH_MS = 1600;
 interface UserMessageProps {
   text: string;
   photos: string[];
+  /** The dot's colour, which the user's bubbles take on. */
+  color: string;
   onOpenPhoto: (path: string) => void;
 }
 
 /** What the user sent, on the right: the photos above the text's bubble. */
-function UserMessage({ text, photos, onOpenPhoto }: UserMessageProps) {
+function UserMessage({ text, photos, color, onOpenPhoto }: UserMessageProps) {
   return (
     <View className="items-end gap-1.5">
       {photos.length ? <ThreadPhotos paths={photos} onOpen={onOpenPhoto} /> : null}
-      {text ? <QuestionBubble text={text} /> : null}
+      {text ? <QuestionBubble text={text} color={color} /> : null}
     </View>
   );
 }
@@ -84,8 +87,8 @@ export interface ThreadViewProps {
 }
 
 /**
- * A dot's chat (designs "Left-Inline", "Routine-Chat"): the user's messages right, the dot's
- * text left without its face, lines for what it did, and the field below. The header shows who
+ * A dot's chat (designs "Left-Inline", "Routine-Chat"): the user's messages right in the dot's
+ * colour, its text left without its face, lines for what it did, and the field below. The header shows who
  * answers; a tap there edits the dot, the alarm clock opens its routines.
  */
 export function ThreadView({
@@ -102,6 +105,7 @@ export function ThreadView({
   const { t } = useTranslation('dots');
   const format = useThreadFormat();
   const footerInset = useFooterInset();
+  const bubble = DOT_COLORS[dot.color];
   const scrollRef = useRef<Animated.ScrollView>(null);
   const positioned = useRef(false);
   const keyboardOffset = footerInset - 8;
@@ -119,6 +123,7 @@ export function ThreadView({
             key={row.key}
             text={message.text}
             photos={message.photos}
+            color={bubble}
             onOpenPhoto={onOpenPhoto}
           />
         );
@@ -136,6 +141,7 @@ export function ThreadView({
           key={pending.questionId ?? 'question'}
           text={pending.message.text}
           photos={pending.message.photos.map((photo) => photo.path)}
+          color={bubble}
           onOpenPhoto={onOpenPhoto}
         />,
       );
