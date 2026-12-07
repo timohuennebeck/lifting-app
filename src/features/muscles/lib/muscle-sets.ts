@@ -22,8 +22,11 @@ export interface MuscleCount {
   total: number;
 }
 
+/** Sets of exercises a muscle is a primary muscle of, or one it only helps with. */
+export type SetKind = 'primary' | 'secondary';
+
 /** A muscle's role in an exercise; null when it doesn't work it. */
-type Role = 'primary' | 'secondary' | null;
+type Role = SetKind | null;
 
 /** An exercise's muscles by role (`splitMuscles`); none for cardio. */
 export type SplitOf = (exerciseId: string) => { primary: MuscleId[]; secondary: MuscleId[] };

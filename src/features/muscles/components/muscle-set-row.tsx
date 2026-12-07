@@ -8,7 +8,7 @@ import { MUSCLE_IDS, MuscleCrop, type MuscleId } from '@/shared/ui/muscle-map';
 import { PressableScale } from '@/shared/ui/pressable-scale';
 import { Text } from '@/shared/ui/text';
 
-import type { MuscleCount } from '../lib/muscle-sets';
+import type { MuscleCount, SetKind } from '../lib/muscle-sets';
 
 // Stable `selected` arrays, so the memoized crop skips re-rendering with its row.
 const ONLY = Object.fromEntries(MUSCLE_IDS.map((m) => [m, [m]])) as Record<MuscleId, MuscleId[]>;
@@ -19,6 +19,8 @@ export interface MuscleSetRowProps {
   count: MuscleCount | undefined;
   /** The most sets of any muscle: its bar fills the row. */
   max: number;
+  /** Only its primary or only its secondary sets count, in the number and the bar. */
+  only?: SetKind | null;
   onPress: (muscle: MuscleId) => void;
 }
 
@@ -30,13 +32,14 @@ export const MuscleSetRow = memo(function MuscleSetRow({
   muscle,
   count,
   max,
+  only,
   onPress,
 }: MuscleSetRowProps) {
   const { t } = useTranslation('muscles');
   const name = t(`names.${muscle}`);
-  const total = count?.total ?? 0;
-  const primary = count?.primary ?? 0;
-  const secondary = count?.secondary ?? 0;
+  const primary = only === 'secondary' ? 0 : (count?.primary ?? 0);
+  const secondary = only === 'primary' ? 0 : (count?.secondary ?? 0);
+  const total = primary + secondary;
   const lit = total ? ONLY[muscle] : NONE;
 
   return (
