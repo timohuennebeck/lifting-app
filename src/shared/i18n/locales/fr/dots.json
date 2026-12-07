@@ -169,5 +169,12 @@
       "title": "Dot pas encore disponible",
       "message": "Ce Dot n'est pas encore sur le serveur ou a été supprimé. Vérifie ta connexion et réessaie."
     }
+  },
+  "home": {
+    "kai": "Kai",
+    "new": "Nouveau",
+    "news": "Du nouveau de tes Dots",
+    "more_one": "+{{count}} autre Dot",
+    "more_other": "+{{count}} autres Dots"
   }
 }

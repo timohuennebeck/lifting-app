@@ -15,11 +15,12 @@ import { DotFace } from './dot-face';
 export interface DotItemProps {
   dot: DotSummary;
   onOpen: () => void;
-  /** A long press: make it the default, edit or delete it. */
-  onActions: () => void;
+  /** A long press: make it the default, edit or delete it; without it, nothing. */
+  onActions?: () => void;
 }
 
-function longPress(onActions: () => void) {
+function longPress(onActions: (() => void) | undefined) {
+  if (!onActions) return;
   haptics.press();
   onActions();
 }
@@ -62,7 +63,7 @@ export function DotTile({ dot, size, onOpen, onActions }: DotTileProps) {
 
 export interface DotRowProps extends DotItemProps {
   /** The dot the Action button opens. */
-  isDefault: boolean;
+  isDefault?: boolean;
 }
 
 /** A dot in the list: what was last written in its chat and when (design "Dots"). */

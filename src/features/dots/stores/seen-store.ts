@@ -26,10 +26,14 @@ export function markDotSeen(dotId: string, at: string) {
   });
 }
 
+/** Whether a dot wrote after `seenAt`, the newest of its messages the user has seen. */
+export const isUnread = (lastDotAt: string | null, seenAt: string | undefined) =>
+  !!lastDotAt && (!seenAt || lastDotAt > seenAt);
+
 /** True when the dot has written since the user last had its chat open. */
 export function useHasUnread(dotId: string, lastDotAt: string | null) {
   const seenAt = useDotSeenStore((s) => s.seen[dotId]);
-  return !!lastDotAt && (!seenAt || lastDotAt > seenAt);
+  return isUnread(lastDotAt, seenAt);
 }
 
 /** Signing out: the next account starts without marks. */

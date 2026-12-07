@@ -6,9 +6,12 @@ import { isAnswering, useCoachStore } from '../stores/coach-store';
 export const openCoachChat = (chatId: string) =>
   router.push({ pathname: '/coach', params: { chat: chatId } });
 
+/** Kai's card on the Training tab, with its field in focus. */
+export const askKai = () => useCoachStore.setState({ focusCard: true });
+
 /** A new chat starts on the Training tab's card: back there, with its field in focus. */
 export function startNewChat() {
-  useCoachStore.setState({ focusCard: true });
+  askKai();
   router.dismissTo('/');
 }
 

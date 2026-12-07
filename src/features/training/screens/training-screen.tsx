@@ -1,10 +1,13 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { useAnimatedRef } from 'react-native-reanimated';
 
 import { AskCoachCard } from '@/features/coach/components/ask-coach-card';
+import { askKai } from '@/features/coach/lib/open-coach';
+import { useCoachStore } from '@/features/coach/stores/coach-store';
+import { DotsNews, DotsStrip, useHomeDots } from '@/features/dots/components/home-dots';
 import { openPlanEditor, openPlanFlow } from '@/features/plan-flow/hooks/use-plan-flow';
 import { TabScreen } from '@/shared/components/tab-screen';
 import { useCurrentPlan, usePlanStatus, usePlanWeekDone } from '@/shared/data/plans';
@@ -45,12 +48,13 @@ function recentFirst(routines: RoutineSummary[], lastDone: DoneDates, language: 
 
 /**
  * Training, the first tab: the week with its workouts (a finished one opens its summary; a swipe
- * shows earlier and later weeks), the plan's routines (hold one to move it, "Bearbeiten" opens the
- * plan to edit), then the routines outside a plan (Einzeltrainings). Without a plan, or with an
- * empty one, a way to make or fill it.
+ * shows earlier and later weeks), Kai and the dots in a row, the dots' unread messages or else
+ * Kai's card, the plan's routines (hold one to move it, "Bearbeiten" opens the plan to edit), then
+ * the routines outside a plan (Einzeltrainings). Without a plan, or with an empty one, a way to
+ * make or fill it.
  */
 export function TrainingScreen() {
-  const { t, i18n } = useTranslation(['training', 'muscles']);
+  const { t, i18n } = useTranslation(['training', 'muscles', 'dots']);
   // The tab stays mounted: the day comes from a clock so it moves on overnight.
   const today = new Date(useToday());
   const { data: active, isLoading: activeLoading } = useActiveWorkout();
@@ -69,6 +73,16 @@ export function TrainingScreen() {
   const { start, startingId } = useStartRoutine();
   const { create: createRoutine } = useCreateRoutine();
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
+  const { dots, unread } = useHomeDots();
+  // Kai's card makes room for the dots' news. It comes back when Kai is asked for (his face in
+  // the strip, a new chat) until the tab is left, and stays while a question waits in its field.
+  const focused = useIsFocused();
+  const kaiAsked = useCoachStore((s) => s.focusCard);
+  const kaiDraft = useCoachStore((s) => s.draft.trim().length > 0);
+  const [kaiPinned, setKaiPinned] = useState(false);
+  if (kaiAsked && !kaiPinned) setKaiPinned(true);
+  if (!focused && kaiPinned) setKaiPinned(false);
+  const showsKai = unread.length === 0 || kaiPinned || kaiDraft;
 
   const planRoutines = plan ? routines.filter((r) => r.planId === plan.id) : [];
   const library = routines.filter((r) => r.planId === null);
@@ -157,13 +171,20 @@ export function TrainingScreen() {
         ) : null
       }
     >
-      {shown ? <AskCoachCard className="mx-4 mt-3 mb-3" /> : null}
+      {shown ? <DotsStrip dots={dots} onKai={askKai} /> : null}
+      {shown && showsKai ? <AskCoachCard className="mx-4 mt-3 mb-3" /> : null}
+      {shown && !showsKai ? (
+        <View className="pb-1">
+          <SectionTitle first>{t('dots:home.news')}</SectionTitle>
+          <DotsNews unread={unread} />
+        </View>
+      ) : null}
       {loading ? null : (
         <>
           {planShown ? (
             <>
               <SectionTitle
-                first
+                first={showsKai}
                 edit={{
                   label: t('card.edit'),
                   onPress: () => void openPlanEditor(planShown.plan.id),

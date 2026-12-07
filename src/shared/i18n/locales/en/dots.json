@@ -169,5 +169,12 @@
       "title": "Dot not ready",
       "message": "This Dot isn't on the server yet, or was deleted. Check your connection and try again."
     }
+  },
+  "home": {
+    "kai": "Kai",
+    "new": "New",
+    "news": "New from your Dots",
+    "more_one": "+{{count}} more Dot",
+    "more_other": "+{{count}} more Dots"
   }
 }

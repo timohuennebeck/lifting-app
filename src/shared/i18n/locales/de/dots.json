@@ -169,5 +169,12 @@
       "title": "Dot noch nicht bereit",
       "message": "Dieser Dot ist noch nicht auf dem Server oder wurde gelöscht. Prüfe deine Verbindung und versuche es noch einmal."
     }
+  },
+  "home": {
+    "kai": "Kai",
+    "new": "Neu",
+    "news": "Neu von deinen Dots",
+    "more_one": "+{{count}} weiterer Dot",
+    "more_other": "+{{count}} weitere Dots"
   }
 }
