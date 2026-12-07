@@ -175,7 +175,7 @@ export function TrainingScreen() {
       {shown && showsKai ? <AskCoachCard className="mx-4 mt-3 mb-3" /> : null}
       {shown && !showsKai ? (
         <View className="pb-1">
-          <SectionTitle first>{t('dots:home.news')}</SectionTitle>
+          <SectionTitle>{t('dots:home.news')}</SectionTitle>
           <DotsNews unread={unread} />
         </View>
       ) : null}
